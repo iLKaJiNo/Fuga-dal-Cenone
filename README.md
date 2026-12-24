@@ -10,6 +10,8 @@ Napoli, 24 dicembre. Nonna Assunta ha appena cominciato a servire: scappa, schiv
 
 Su computer si usano le frecce; Esc mette in pausa.
 
+Si installa come app dal tasto nella schermata iniziale e poi funziona anche senza rete.
+
 ## Modificarlo
 
 I sorgenti sono in `src/`; `index.html` è generato e contiene tutto.
