@@ -1,0 +1,22 @@
+# Fuga dal Cenone
+
+Napoli, 24 dicembre. Nonna Assunta ha appena cominciato a servire: scappa, schiva i piatti e arriva a mezzanotte senza scoppiare.
+
+**Gioca:** https://ilkajino.github.io/Fuga-dal-Cenone/
+
+- Di lato: cambi corsia
+- In su: salti
+- In giù: scivoli
+
+Su computer si usano le frecce; Esc mette in pausa.
+
+## Modificarlo
+
+I sorgenti sono in `src/`; `index.html` è generato e contiene tutto.
+
+```
+npm install
+npm run build
+```
+
+Usa [three.js](https://threejs.org) (MIT) e i caratteri Chango e Barlow Condensed (SIL OFL).

@@ -1,0 +1,13 @@
+{
+  "name": "fuga-dal-cenone",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "three": "0.188.0",
+    "esbuild": "0.28.2",
+    "@fontsource/chango": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1"
+  }
+}
