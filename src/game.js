@@ -113,7 +113,7 @@ function slide() { P.slide = .68; Snd.play('slide'); }
   el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; id = e.pointerId; sx = e.clientX; sy = e.clientY; done = false; });
   el.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const dx = e.clientX - sx, dy = e.clientY - sy, m = 24; if (Math.max(Math.abs(dx), Math.abs(dy)) < m) return; if (done && performance.now() - done < 110) return; act(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down')); sx = e.clientX; sy = e.clientY; id = null; });
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => id = null);
-  for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll')) e.preventDefault(); }, { passive: false });
+  for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll,#lnk')) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', e => e.preventDefault());
   addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
 }

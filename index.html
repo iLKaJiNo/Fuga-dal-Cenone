@@ -32,13 +32,14 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 #title .sub{margin-top:26px;text-align:center;font-size:20px;text-shadow:0 2px 8px #000a}
 .acts{display:flex;flex-direction:column;gap:16px;align-items:center;width:min(340px,100%)}.acts button{width:100%}#play{font-size:23px;min-height:68px}
 .acts #inst{width:auto;min-height:44px;padding:8px 18px;background:none;box-shadow:none;font:700 19px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px;text-shadow:0 2px 6px #000}
-#ios{justify-content:center;padding:20px;background:#14123ad9;z-index:5}.sheet{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:22px}.sheet h2{font:400 23px/1.1 Chango;color:var(--red)}.sheet ol{margin:14px 0 20px;padding-left:24px;font-size:20px}.sheet li{margin:9px 0}.sheet svg{width:23px;height:23px;vertical-align:-4px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sheet button{width:100%}
+#ios{justify-content:center;padding:20px;background:#14123ad9;z-index:5}.sheet{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:22px}.sheet h2{font:400 23px/1.1 Chango;color:var(--red)}.sheet ol{margin:14px 0 20px;padding-left:24px;font-size:20px}.sheet li{margin:9px 0}.sheet svg{width:23px;height:23px;vertical-align:-4px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sheet button{width:100%}.sheet p{margin:12px 0 18px;font-size:20px}.sheet ol+p{margin-top:-6px}#lnk{overflow-wrap:anywhere;font-size:17px;color:var(--dred);-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.sheet #iosno{margin-top:14px;min-height:44px;background:none;box-shadow:none;color:var(--ink);font:700 18px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px}
 #rec{min-height:22px;font-size:18px;text-shadow:0 2px 6px #000}
 @media (orientation:landscape) and (max-height:560px){#title{align-items:flex-start;padding:24px 40px}#title h1{font-size:15vh}.acts{gap:12px}#title .sub{margin-top:18px;font-size:17px;text-align:left}button{min-height:46px}#play{min-height:52px}}
 </style>
 <div id="title" class="layer" hidden><div><h1>Fuga dal <span>Cenone</span></h1><p class="sub">Arriva a mezzanotte senza scoppiare.</p></div>
 <div class="acts"><p id="rec"></p><button id="play">Scappa!</button><button id="endless" class="alt">Corsa senza fine</button><button id="inst" hidden>Installa il gioco</button></div></div>
-<div id="ios" class="layer" hidden><div class="sheet"><h2>Installa su iPhone</h2><ol><li>Tocca Condividi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2"/></svg> in Safari. Se non lo vedi, è nel menu coi tre puntini.</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi».</li></ol><button id="iosok">Ho capito</button></div></div>
+<div id="ios" class="layer" hidden><div class="sheet"><h2 id="iost"></h2><div id="iosb"></div><button id="iosok"></button><button id="iosno">Gioca qui senza installare</button></div></div>
 
 <style>
 #hud{padding:10px 12px;pointer-events:none;transition:opacity .4s}#hud.off{opacity:0}#hud>*{pointer-events:none}
@@ -5036,7 +5037,7 @@ function slide() { P.slide = .68; Snd.play('slide'); }
   el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; id = e.pointerId; sx = e.clientX; sy = e.clientY; done = false; });
   el.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const dx = e.clientX - sx, dy = e.clientY - sy, m = 24; if (Math.max(Math.abs(dx), Math.abs(dy)) < m) return; if (done && performance.now() - done < 110) return; act(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down')); sx = e.clientX; sy = e.clientY; id = null; });
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => id = null);
-  for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll')) e.preventDefault(); }, { passive: false });
+  for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll,#lnk')) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', e => e.preventDefault());
   addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
 }
@@ -5257,17 +5258,40 @@ let last = 0; function frame(now) { requestAnimationFrame(frame); const raw = (n
 togg(); home(); step(.016); $('load').hidden = true;
 if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);
 
-/* ───────────────────────── INSTALLAZIONE ───────────────────────── */
+/* ───────────────────────── INSTALLAZIONE ─────────────────────────
+   Android fuori da Chrome → schermata "Apri in Chrome"
+   iPhone                  → passaggi per la schermata Home (prima il link in Safari, se serve)
+   Android in Chrome, PC   → tasto Installa nella schermata iniziale                          */
 {
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const web = location.protocol.startsWith('http'), ua = navigator.userAgent;
+  if ('serviceWorker' in navigator && web) navigator.serviceWorker.register('sw.js').catch(() => {});
   const inside = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (apple && !inside) $('inst').hidden = false;
-  if (window.instEv && !inside) $('inst').hidden = false;
-  addEventListener('instready', () => { if (!inside) $('inst').hidden = false; });
+  const apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  const brands = navigator.userAgentData && navigator.userAgentData.brands;
+  const chrome = brands && brands.length ? brands.some(b => b.brand === 'Google Chrome') : /Chrome\//.test(ua) && !/; wv\)|SamsungBrowser|OPR\/|EdgA|Firefox|FBA[NV]|Instagram|YaBrowser|DuckDuckGo|MiuiBrowser|HuaweiBrowser/.test(ua);
+  const safari = /Version\/[\d.]+.*Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|GSA\/|DuckDuckGo|Instagram|FBA[NV]/.test(ua);
+  const url = location.origin + location.pathname, share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2"/></svg>';
+  const VIEWS = {
+    chrome: ['Aprilo in Chrome', '<p>Per installare il gioco e farlo andare al meglio serve Chrome.</p>', 'Apri in Chrome', () => { location.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url + '#qui')};end`; }],
+    menu: ['Installa il gioco', '<ol><li>Apri il menu ⋮ di Chrome.</li><li>Tocca «Installa app» o «Aggiungi a schermata Home».</li></ol><p>Se non lo trovi, forse il gioco è già installato.</p>', 'Ho capito', close],
+    safari: ['Installa su iPhone', `<ol><li>Tocca Condividi ${share}. Se non lo vedi, è nel menu coi tre puntini.</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi».</li></ol>`, 'Ho capito', close],
+    altro: ['Aprilo in Safari', '<ol><li>Copia il link qui sotto.</li><li>Apri Safari e incollalo nella barra in alto.</li><li>Lì ti spiego come installarlo.</li></ol><p id="lnk"></p>', 'Copia il link', copy],
+  };
+  function close() { store.set('install', true); $('ios').hidden = true; }
+  async function copy() { try { await navigator.clipboard.writeText(url); $('iosok').textContent = 'Copiato!'; } catch (e) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('lnk')); s.removeAllRanges(); s.addRange(r); let ok = false; try { ok = document.execCommand('copy'); } catch (x) {} $('iosok').textContent = ok ? 'Copiato!' : 'Tieni premuto il link'; } }
+  function show(k) { const [t, body, b, f] = VIEWS[k]; $('iost').textContent = t; $('iosb').innerHTML = body; if ($('lnk')) $('lnk').textContent = url; $('iosok').textContent = b; $('iosok').onclick = f; $('iosno').hidden = f === close; $('ios').hidden = false; }
+  $('iosno').onclick = close;
+  const view = () => android && !chrome ? 'chrome' : apple ? (safari ? 'safari' : 'altro') : 'menu';
+  if (!inside && web && (android || apple)) {
+    $('inst').hidden = false;
+    // fuori da Chrome si ripropone a ogni apertura; su iPhone solo la prima volta
+    if (location.hash !== '#qui' && ((android && !chrome) || (apple && !store.get('install', false)))) show(view());
+  }
+  const ready = () => { if (!inside) $('inst').hidden = false; };
+  if (window.instEv) ready();
+  addEventListener('instready', ready);
   addEventListener('appinstalled', () => { window.instEv = null; $('inst').hidden = true; });
-  $('inst').onclick = async () => { const e = window.instEv; if (e) { window.instEv = null; $('inst').hidden = true; e.prompt(); } else $('ios').hidden = false; };
-  $('iosok').onclick = () => $('ios').hidden = true;
+  $('inst').onclick = () => { const e = window.instEv; if (e) { window.instEv = null; if (!android) $('inst').hidden = true; e.prompt(); } else show(view()); };
 }
 
 } catch (err) { console.error(err); document.getElementById('load').hidden = false; document.getElementById('load').textContent = 'Questo telefono non riesce ad avviare il 3D.'; }

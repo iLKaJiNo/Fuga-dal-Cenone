@@ -30,13 +30,14 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 #title .sub{margin-top:26px;text-align:center;font-size:20px;text-shadow:0 2px 8px #000a}
 .acts{display:flex;flex-direction:column;gap:16px;align-items:center;width:min(340px,100%)}.acts button{width:100%}#play{font-size:23px;min-height:68px}
 .acts #inst{width:auto;min-height:44px;padding:8px 18px;background:none;box-shadow:none;font:700 19px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px;text-shadow:0 2px 6px #000}
-#ios{justify-content:center;padding:20px;background:#14123ad9;z-index:5}.sheet{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:22px}.sheet h2{font:400 23px/1.1 Chango;color:var(--red)}.sheet ol{margin:14px 0 20px;padding-left:24px;font-size:20px}.sheet li{margin:9px 0}.sheet svg{width:23px;height:23px;vertical-align:-4px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sheet button{width:100%}
+#ios{justify-content:center;padding:20px;background:#14123ad9;z-index:5}.sheet{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:22px}.sheet h2{font:400 23px/1.1 Chango;color:var(--red)}.sheet ol{margin:14px 0 20px;padding-left:24px;font-size:20px}.sheet li{margin:9px 0}.sheet svg{width:23px;height:23px;vertical-align:-4px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sheet button{width:100%}.sheet p{margin:12px 0 18px;font-size:20px}.sheet ol+p{margin-top:-6px}#lnk{overflow-wrap:anywhere;font-size:17px;color:var(--dred);-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.sheet #iosno{margin-top:14px;min-height:44px;background:none;box-shadow:none;color:var(--ink);font:700 18px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px}
 #rec{min-height:22px;font-size:18px;text-shadow:0 2px 6px #000}
 @media (orientation:landscape) and (max-height:560px){#title{align-items:flex-start;padding:24px 40px}#title h1{font-size:15vh}.acts{gap:12px}#title .sub{margin-top:18px;font-size:17px;text-align:left}button{min-height:46px}#play{min-height:52px}}
 </style>
 <div id="title" class="layer" hidden><div><h1>Fuga dal <span>Cenone</span></h1><p class="sub">Arriva a mezzanotte senza scoppiare.</p></div>
 <div class="acts"><p id="rec"></p><button id="play">Scappa!</button><button id="endless" class="alt">Corsa senza fine</button><button id="inst" hidden>Installa il gioco</button></div></div>
-<div id="ios" class="layer" hidden><div class="sheet"><h2>Installa su iPhone</h2><ol><li>Tocca Condividi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2"/></svg> in Safari. Se non lo vedi, è nel menu coi tre puntini.</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi».</li></ol><button id="iosok">Ho capito</button></div></div>
+<div id="ios" class="layer" hidden><div class="sheet"><h2 id="iost"></h2><div id="iosb"></div><button id="iosok"></button><button id="iosno">Gioca qui senza installare</button></div></div>
 
 <style>
 #hud{padding:10px 12px;pointer-events:none;transition:opacity .4s}#hud.off{opacity:0}#hud>*{pointer-events:none}
