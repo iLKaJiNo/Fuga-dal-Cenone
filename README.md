@@ -23,4 +23,8 @@ npm install
 npm run build
 ```
 
+A ogni pubblicazione si alza `version` in `package.json`: da lì arrivano il numero visibile e il nome della cache.
+
 Usa [three.js](https://threejs.org) (MIT) e i caratteri Chango e Barlow Condensed (SIL OFL).
+
+Made by iLKaJiNo

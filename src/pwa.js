@@ -33,3 +33,12 @@
   addEventListener('appinstalled', () => { window.instEv = null; $('inst').hidden = true; });
   $('inst').onclick = () => { const e = window.instEv; if (e) { window.instEv = null; if (!android) $('inst').hidden = true; e.prompt(); } else show(view()); };
 }
+
+/* ───────────────────────── INFORMAZIONI E FIRMA ───────────────────────── */
+$('ver').onclick = async () => {
+  $('info').hidden = false; let t = 'dalla rete';
+  if (!location.protocol.startsWith('http')) t = 'aperta come file';
+  else try { const c = await caches.open('cenone-{{VERSIONE}}'); if (await c.match('./')) t = 'pronta anche senza rete'; } catch (e) {}
+  $('vst').textContent = 'Versione {{VERSIONE}} · ' + t;
+};
+$('infok').onclick = () => $('info').hidden = true;
