@@ -283,13 +283,18 @@ function scenery(dt) {
   const front = G.state === 'title' || (G.state === 'end' && G.endT > .6); U.bend.value.y = lerp(U.bend.value.y, front ? .0006 : .0016, Math.min(1, dt * 2)); U.bend.value.x = lerp(U.bend.value.x, front ? 0 : Math.sin(G.dist * .006) * .0013, Math.min(1, dt * 2));
   TEX.street.offset.y = (G.dist / 14 * 3) % 1; sky.vesuvio.position.x = 18 + Math.sin(G.dist * .006) * 28;
 }
+// spazio libero fra il titolo e il nome: la camera ci fa stare i personaggi interi
+let band = null, shiftY = 0;
+function freeBand() { if (band && G.time - band.at < .4 && G.time >= band.at && band.w === innerWidth && band.h === innerHeight) return band; const t = ($('rec').textContent ? $('rec') : document.querySelector('#title .sub')).getBoundingClientRect().bottom + 8, b = $('plate').getBoundingClientRect().top - 12; band = { at: G.time, w: innerWidth, h: innerHeight, t, b }; $('title').style.setProperty('--ay', Math.round(t + (b - t) * .56) + 'px'); return band; }
+function shiftView(y) { shiftY = y; if (Math.abs(y) < .5) { shiftY = 0; if (cam.view && cam.view.enabled) cam.clearViewOffset(); } else cam.setViewOffset(innerWidth, innerHeight, 0, y, innerWidth, innerHeight); }
 function camera(dt) {
-  const pt = aspect < .8, nar = clamp(1 - aspect, 0, .6); let fov = lerp(52, 66, nar / .55), k = Math.min(1, dt * 3.2);
-  if (G.state === 'title') { const a = Math.sin(G.time * .35) * .35; cp.set((pt ? .9 : 1.3) + a, 1.2, pt ? -5.6 : -4.6); cl.set(pt ? .5 : 1.7, pt ? 1.6 : 1.25, 1); fov = pt ? 58 : 46; k = 1; if (pt) cl.y -= clamp((760 - innerHeight) / 260, 0, 1) * .55; else if (innerHeight < 560) { cl.x = -1.5; cl.y = 1.75; } }
+  const pt = aspect < .8, nar = clamp(1 - aspect, 0, .6); let shy = 0, fov = lerp(52, 66, nar / .55), k = Math.min(1, dt * 3.2);
+  if (G.state === 'title') { const a = Math.sin(G.time * .35) * .35; cp.set((pt ? .9 : 1.3) + a, 1.2, pt ? -5.6 : -4.6); cl.set(pt ? .5 : 1.7, pt ? 1.6 : 1.25, 1); fov = pt ? 58 : 46; k = 1; if (pt) { const B = freeBand(), f = innerHeight / 2 / Math.tan(fov * Math.PI / 360), d = Math.max(2.3 * f / Math.max(120, B.b - B.t), 2.45 * f / (innerWidth * .8)); cp.set(.53 + a * .3, 1.05, -d); cl.set(.53, 1.05, 1); shy = innerHeight / 2 - (B.b - 1.05 * f / d - ((B.b - B.t) - 2.3 * f / d) * .5); } else if (innerHeight < 560) { cl.x = -1.5; cl.y = 1.75; } }
   else if (G.state === 'end' && G.endT > .5) { const a = Math.sin(G.time * .4) * .5; cp.set(P.x * .5 + a, G.end === 'win' ? 1.5 : 2.35, pt ? -7.4 : -5.6); cl.set(P.x * .5, pt ? .1 : .9, 0); k = Math.min(1, dt * 2.6); fov = 56; }
   else { const c = G.caffe > 0 ? 1 : 0; const fx = pt ? .84 : .62; cp.set(P.x * fx, 3.75 + P.y * .22, 6.1 + c * .4); cl.set(P.x * (pt ? .8 : .78), 1.25 + P.y * .25, -6.5); fov += c * 9; k = Math.min(1, dt * (G.time < 1.6 ? 3.4 : 11)); }
   if (camPose.snap) { k = 1; camPose.snap = false; }
   camPose.p.lerp(cp, k); camPose.l.lerp(cl, k); if (Math.abs(cam.fov - fov) > .05) { cam.fov = lerp(cam.fov, fov, Math.min(1, dt * 5)); cam.updateProjectionMatrix(); }
+  if (shiftY || shy) shiftView(lerp(shiftY, shy, k));
   // passando da davanti a dietro la camera gira attorno a chi corre invece di attraversarlo
   cam.position.copy(camPose.p); const r = Math.hypot(cam.position.x - P.x, cam.position.z); if (r < 3.2) { cam.position.x += Math.sqrt(3.2 * 3.2 - Math.min(10, cam.position.z ** 2)) * .9; cam.position.y += (3.2 - r) * .4; }
   if (shake > 0) { cam.position.x += rnd(-1, 1) * shake * .28; cam.position.y += rnd(-1, 1) * shake * .28; } cam.lookAt(camPose.l); sky.position.copy(cam.position);

@@ -80,6 +80,7 @@ function tableStart() {
   T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', `Tieni premuto a destra per ’o cane, a sinistra per ${cu('’o cugino', '’a cugina')}. Lascia prima che ti veda!`); cardT = 3.6; $('cuginoN').textContent = cu('’O cugino', '’A cugina'); T.wait = first ? 3.4 : 2.4; tableHud();
 }
 function tableScene(on) {
+  shiftView(0);
   if (room) room.visible = on; street.visible = sky.visible = !on; for (const [, m] of live) m.visible = !on; for (const x of [ape, table]) x.visible = false; nonnaSay.visible = false;
   if (on) { clearObjs(); heroes.forEach((h, i) => { h.root.visible = i === who || i === T.cug; h.shield.visible = false; }); nonna.root.visible = true; scene.fog.near = 60; scene.fog.far = 200; hemi.color.set('#ffe0b8'); hemi.groundColor.set('#8a5a48'); U.rim.value.set('#ffb070'); U.bend.value.set(0, 0); moon.position.set(-3, 7, -6); shake = 0; }
   else { scene.fog.near = 26; scene.fog.far = 105; moon.position.set(-4, 8, 5); skyS = null; $('hud').classList.remove('tav'); $('eye').style.opacity = 0; $('ask').hidden = true; for (const h of heroes) { h.root.position.set(0, 0, 0); h.body.rotation.set(0, 0, 0); } nonna.head.rotation.y = 0; nonna.root.position.set(1.15, 0, 2); nonna.root.scale.setScalar(1); }
