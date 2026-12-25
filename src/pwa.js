@@ -34,6 +34,26 @@
   $('inst').onclick = () => { const e = window.instEv; if (e) { window.instEv = null; if (!android) $('inst').hidden = true; e.prompt(); } else show(view()); };
 }
 
+/* ───────────────────────── CONDIVIDI ─────────────────────────
+   Dove c'è il pannello di condivisione del telefono si usa quello; altrimenti si copia il testo col link. */
+{
+  const LINK = 'https://ilkajino.github.io/Fuga-dal-Cenone/', n = v => Math.floor(v).toLocaleString('it-IT');
+  const result = () => {
+    const pt = $('btot').textContent + ' punti', pz = `panza al ${Math.round(G.panza)}%`, w = G.end === 'win';
+    if (G.mode === 'table') return w ? `Ho fatto sparire otto piatti sotto ’o naso ’e Nonna! ${pt}, ${pz}.` : `Nonna ha vinto: scoppio al piatto ${T.n + 1} di ${MENU.length}, con ${pt}.`;
+    if (G.mode === 'endless') return `${n(G.dist)} metri di fuga da Nonna! ${pt}.`;
+    return w ? `Nonna seminata, cenone evitato! ${pt}, ${pz}.` : G.end === 'burst' ? `Aggia scuppià! Troppi piatti, ma ${pt}.` : `Nonna m’ha fatto assettà. Ma con ${pt}.`;
+  };
+  async function share(btn, text) {
+    const label = btn.textContent;
+    if (navigator.share) try { await navigator.share({ title: 'Fuga dal Cenone', text, url: LINK }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    let ok = false; try { await navigator.clipboard.writeText(text + ' ' + LINK); ok = true; } catch (e) {}
+    btn.textContent = ok ? 'Copiato!' : 'Non va'; setTimeout(() => btn.textContent = label, 1800);
+  }
+  $('shr').onclick = () => share($('shr'), result() + ' Tu che saje fà?');
+  $('shg').onclick = () => share($('shg'), 'Nonna t’aspetta a tavola. Riesci a scappare dal cenone senza scoppiare?');
+}
+
 /* ───────────────────────── INFORMAZIONI E FIRMA ───────────────────────── */
 $('ver').onclick = async () => {
   $('info').hidden = false; let t = 'dalla rete';
