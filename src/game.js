@@ -189,11 +189,14 @@ function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h
 function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
 $('dots').innerHTML = CAST.map(() => '<i></i>').join(''); $('prev').onclick = () => choose(-1); $('next').onclick = () => choose(1);
 function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestT ? ' · A tavola: ' + save.bestT.toLocaleString('it-IT') : '') : save.bestT ? 'Record a tavola: ' + save.bestT.toLocaleString('it-IT') : ''; }
-function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); } }
+function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); }  const on = Snd.music || Snd.fx; $('vol').setAttribute('aria-pressed', on); $('vol').setAttribute('aria-label', on ? 'Spegni l’audio' : 'Accendi l’audio'); $('vol').classList.toggle('no', !on); }
+$('vol').onclick = () => { const on = !(Snd.music || Snd.fx); Snd.music = Snd.fx = on; store.set('music', on); store.set('fx', on); Snd.vol(); togg(); };
 $('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
 $('mus').onclick = () => { Snd.music = !Snd.music; store.set('music', Snd.music); Snd.vol(); togg(); }; $('sfx').onclick = () => { Snd.fx = !Snd.fx; store.set('fx', Snd.fx); Snd.vol(); togg(); };
 // su iPhone l'audio può restare sospeso dopo una telefonata o un cambio app: lo risveglia il primo tocco
-for (const e of ['pointerup', 'touchend']) document.addEventListener(e, () => { if (Snd.ac && Snd.ac.state !== 'running') Snd.ac.resume().catch(() => {}); });
+// e nel menù la musica parte col primo tocco qualsiasi, già ovattata: prima il browser non lo permette
+const wake = () => { if (!Snd.ac) { Snd.init(); if (Snd.ac && G.state === 'title') Snd.lp.frequency.value = 480; } else if (Snd.ac.state !== 'running') Snd.ac.resume().catch(() => {}); };
+for (const e of ['pointerup', 'touchend', 'keydown']) document.addEventListener(e, wake);
 for (const e of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(e, x => x.preventDefault(), { passive: false });
 addEventListener('pagehide', pause);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); Snd.ac && Snd.ac.suspend().catch(() => {}); } else Snd.ac && Snd.ac.resume().catch(() => {}); });
