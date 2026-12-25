@@ -25,6 +25,8 @@ const Snd = {
     else if (k === 'lane') this.hiss(t, .1, .1, 2200, 'bandpass', o);
     else if (k === 'tok') { const f = [523, 587, 659, 784, 880][a % 5]; T('triangle', f, .16, .28); T('sine', f * 2, .25, .14, 0, .04); }
     else if (k === 'five') [523, 659, 784, 1047, 1319].forEach((f, i) => { T('triangle', f, .3, .28, 0, i * .06); T('sine', f * 2, .25, .1, 0, i * .06); });
+    else if (k === 'mm') { T('triangle', 196, .22, .3, 262); T('sine', 392, .18, .12, 523); }
+    else if (k === 'munch') this.hiss(t, .06, .3, 800 + Math.random() * 500, 'bandpass', o, 3);
     else if (k === 'eat') { for (let i = 0; i < 3; i++) this.hiss(t + i * .1, .07, .5, 700 + i * 250, 'bandpass', o, 3); T('sine', 330, .16, .4, 90, .3); T('sawtooth', 90, .14, .12, 60, .02); }
     else if (k === 'burp') { const A = this.ac, m = A.createOscillator(), g = A.createGain(), f = A.createBiquadFilter(), v = A.createGain(), l = A.createOscillator(), lg = A.createGain(); m.type = 'sawtooth'; m.frequency.setValueAtTime(105, t); m.frequency.linearRampToValueAtTime(135, t + .15); m.frequency.exponentialRampToValueAtTime(58, t + .85); l.type = 'square'; l.frequency.value = 27; lg.gain.value = 28; l.connect(lg); lg.connect(m.frequency); f.type = 'bandpass'; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(850, t + .2); f.frequency.linearRampToValueAtTime(300, t + .85); f.Q.value = 2.2; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(1.5, t + .05); v.gain.setValueAtTime(1.4, t + .55); v.gain.exponentialRampToValueAtTime(.001, t + .9); m.connect(f); f.connect(v); v.connect(o); m.start(t); l.start(t); m.stop(t + .95); l.stop(t + .95); }
     else if (k === 'power') [440, 554, 659, 880].forEach((f, i) => T('square', f, .14, .1, f * 1.02, i * .055));

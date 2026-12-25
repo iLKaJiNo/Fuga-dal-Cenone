@@ -62,7 +62,7 @@ function nonnaSays(t, d = 2) { const b = bubble(g(t)); nonnaSay.geometry = b.ge;
 
 /* stato */
 const G = { state: 'title', mode: 'story', dist: 0, time: 0, speed: 0 };
-const save = { best: store.get('best', 0), bestE: store.get('bestE', 0), done: store.get('done', false), seen: store.get('seen', false) }; Snd.music = store.get('music', true); Snd.fx = store.get('fx', true);
+const save = { best: store.get('best', 0), bestE: store.get('bestE', 0), bestT: store.get('bestT', 0), done: store.get('done', false), seen: store.get('seen', false) }; Snd.music = store.get('music', true); Snd.fx = store.get('fx', true);
 let objs = [], P = {}, camPose = { p: new V3(1.5, 1.35, -4.6), l: new V3(-.1, 1.15, 1.5) }, shake = 0, timeScale = 1;
 
 function clearObjs() { for (const o of objs) scene.remove(o.m); objs = []; }
@@ -167,23 +167,28 @@ function take(o) {
 function finish(kind) { G.end = kind; G.state = 'end'; G.endT = 0; G.shown = false; P.slide = 0; for (const e of ['toast', 'hint', 'pop', 'card']) $(e).hidden = true; $('hud').classList.add('off'); Snd.mode = kind === 'win' ? 'run' : 'idle'; if (kind === 'burst') Snd.play('burst'); if (kind === 'caught') Snd.play('lose'); if (kind === 'win') { Snd.play('bell'); Snd.play('five'); } for (const o of objs) if (o.z > -14) o.dead = true; }
 
 const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone|La fuggitiva del cenone'], [50, 'Nu bravo guaglione|Na brava guagliona'], [70, '’Na bona furchetta'], [101, 'Miracolato di Natale|Miracolata di Natale']];
-function bill() {
-  const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0, tot = Math.floor(G.score) + bonus, key = G.mode === 'story' ? 'best' : 'bestE', rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); if (w) store.set('done', save.done = true);
-  $('bt').textContent = w ? g('Si’ asciuto vivo!|Si’ asciuta viva!') : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!';
-  $('bs').textContent = w ? g(RANKS.find(r => f <= r[0])[1]) : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : g('Nonna t’ha acchiappato |Nonna t’ha acchiappata ') + (G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto'));
-  const L = [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%']]; if (w) L.push(['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]);
-  $('bl').innerHTML = L.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
-  $('bn').textContent = w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.'; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
+function fillBill({ w, tot, key, title, sub, lines, note }) {
+  const rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); $('bt').textContent = g(title); $('bs').textContent = g(sub);
+  $('bl').innerHTML = lines.map(([a, b]) => `<li><span>${g(a)}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
+  $('bn').textContent = note; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
 }
-function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); reset(mode); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
-function pause() { if (G.state !== 'run') return; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
-function resume() { G.state = 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
-function home() { reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
+function bill() {
+  const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0; if (w) store.set('done', save.done = true);
+  const where = G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto');
+  fillBill({ w, tot: Math.floor(G.score) + bonus, key: G.mode === 'story' ? 'best' : 'bestE', title: w ? 'Si’ asciuto vivo!|Si’ asciuta viva!' : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!',
+    sub: w ? RANKS.find(r => f <= r[0])[1] : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : `Nonna t’ha acchiappato ${where}|Nonna t’ha acchiappata ${where}`,
+    lines: [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%'], ...(w ? [['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]] : [])],
+    note: w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.' });
+}
+function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
+function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
+function resume() { G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
+function home() { if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
 let turn = 0;
 function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h.root.visible = i === who); $('hn').textContent = C0.name; $('hp').textContent = C0.perk; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === who)); }
 function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
 $('dots').innerHTML = CAST.map(() => '<i></i>').join(''); $('prev').onclick = () => choose(-1); $('next').onclick = () => choose(1);
-function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestE ? ' · Senza fine: ' + save.bestE.toLocaleString('it-IT') : '') : ''; }
+function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestT ? ' · A tavola: ' + save.bestT.toLocaleString('it-IT') : '') : save.bestT ? 'Record a tavola: ' + save.bestT.toLocaleString('it-IT') : ''; }
 function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); } }
 $('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
 $('mus').onclick = () => { Snd.music = !Snd.music; store.set('music', Snd.music); Snd.vol(); togg(); }; $('sfx').onclick = () => { Snd.fx = !Snd.fx; store.set('fx', Snd.fx); Snd.vol(); togg(); };
@@ -317,15 +322,17 @@ function present(dt) { // tutto ciò che si vede ma non decide
   sweep();
   if (end && G.end === 'win' && rnd() < dt * 3.2) { firework(rnd(-14, 14), rnd(5, 14), rnd(8, 26), 1); if (rnd() < .6) Snd.play('boom'); }
   if (G.state === 'run' && (G.stage === 3 || G.boss) && rnd() < dt * .7) firework(rnd(-34, -8), rnd(16, 28), rnd(-85, -65), 1.8);
-  // particelle
+  particles(dt); camera(dt);
+}
+function particles(dt) {
   for (let i = 0; i < NB; i++) { const p = BP[i]; if (p.l > 0) { p.l -= dt; p.vy -= 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.vz + (G.state === 'run' ? G.speed * .5 : 0)) * dt; if (p.y < .05) { p.y = .05; p.vy *= -.35; p.vx *= .7; } p.r += dt * 9; const s = p.l > 0 ? p.s * Math.min(1, p.l / p.m * 2) : 0; bits.setMatrixAt(i, tm.compose(tv.set(p.x, p.y, p.z), tq.setFromEuler(_e.set(p.r, p.r * .7, 0)), ts.set(s, s, s * .6))); } } bits.instanceMatrix.needsUpdate = true;
   for (let i = 0; i < NS; i++) if (SP.a[i] > 0) { const j = i * 3, l = SP.l[i]; SP.a[i] -= dt / l; SP.v[j + 1] -= SP.g[i] * dt; const dr = SP.z[i] > 1.5 ? 1 - dt * 1.3 : 1; for (let c = 0; c < 3; c++) { SP.v[j + c] *= dr; SP.p[j + c] += SP.v[j + c] * dt; } } for (const n of ['position', 'color', 'a', 'sz']) sg.attributes[n].needsUpdate = true;
-  blobs.count = nb; rings.count = nr; blobs.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true; rings.instanceColor.needsUpdate = true;
-  camera(dt);
+  blobs.count = nb; rings.count = nr; blobs.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true; if (rings.instanceColor) rings.instanceColor.needsUpdate = true;
 }
 function timers(dt) { for (const [n, id] of [['toastT', 'toast'], ['popT', 'pop'], ['cardT', 'card'], ['hintT', 'hint']]) { let v = { toastT, popT, cardT, hintT }[n]; if (v > 0 && (v -= dt) <= 0) $(id).hidden = true; if (n === 'toastT') toastT = v; else if (n === 'popT') popT = v; else if (n === 'cardT') cardT = v; else hintT = v; } }
 function step(dt) {
   if (G.state === 'pause') return;
+  if (G.state === 'table' || G.state === 'tend') return tableFrame(dt);
   if (G.state === 'title') { G.time += dt; G.speed = 8; G.dist += dt * 6.5; G.panza = 12; G.vis = 12; objs.length && clearObjs(); if (G.dist > 400) G.dist = 0; }
   else if (G.state === 'end') { const e = G.endT; G.endT += dt; G.time += dt; const v = G.end === 'win' ? 5 * Math.max(0, 1 - e / 1.2) + 0 : 8 * Math.max(0, 1 - e / .5); G.dist += v * dt; G.speed = Math.max(4, v); if (P.y > 0) P.y = Math.max(0, P.y - dt * 6); P.air = false; P.lt = 1; P.fromX = P.x; P.x = lerp(P.x, 0, Math.min(1, dt * 5)); P.lane = 1; P.squash = lerp(P.squash, 0, dt * 5);
     if (G.end === 'burst' && e < .95 && G.endT >= .95) { shake = calm ? 0 : .7; crumbs(P.x, 1.1, -.6, ['#ffcf4a', '#fff3d9', '#d7263d', '#fff'], 60, 7, .13, 3); burst(P.x, 1.1, -.6, '#ffcf4a', 60, 9, .5); buzz(180); } if (G.end !== 'win' && e < 1.1 && G.endT >= 1.1) nonnaSays(G.end === 'burst' ? 'E ’a frutta secca?!' : 'Mo’ accumminciammo!', 60); if (G.end === 'win' && e < 1.4 && G.endT >= 1.4) crumbs(0, 3, -.5, BULB, 90, 6, .14, 4);
@@ -340,5 +347,5 @@ let dpr = Math.min(2, devicePixelRatio || 1), slowN = 0; const dprMin = Math.min
 function size() { const w = innerWidth, h = innerHeight; aspect = w / h; ren.setPixelRatio(dpr); ren.setSize(w, h, false); cam.aspect = aspect; cam.updateProjectionMatrix(); sparksM.material.uniforms.k.value = h * dpr / 2 / Math.tan(cam.fov * Math.PI / 360) * .5; }
 addEventListener('resize', size); addEventListener('orientationchange', () => setTimeout(size, 300)); size();
 let last = 0; function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1000 || 0; last = now; if (document.hidden) return; if (raw > .026 && raw < .2) slowN++; else slowN = Math.max(0, slowN - .5); if (slowN > 70 && dpr > dprMin) { dpr = Math.max(dprMin, dpr - .35); slowN = 0; size(); } step(Math.min(.045, raw)); ren.render(scene, cam); }
-togg(); home(); step(.016); $('load').hidden = true;
-if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, choose, heroes, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);
+tableInit(); togg(); home(); step(.016); $('load').hidden = true;
+if (window.__TEST) Object.assign(window, { G, P, T, K, press, release, answer, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, choose, heroes, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);

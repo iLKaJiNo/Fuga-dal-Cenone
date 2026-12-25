@@ -225,7 +225,8 @@ const bagGeo = mg(b => { b.rbox('#7a2030', 0, -.78, 0, .34, .26, .16, .05); b.to
 function makeZia(i) { const g = new T3.Group(); g.add(new T3.Mesh(ziaGeo[i], MAT.actor)); g.arms = [-1, 1].map(s => { const a = pivot(g, s * .34, 1.3, 0); a.add(new T3.Mesh(ziaArm[i], MAT.actor)); if (s < 0) a.add(new T3.Mesh(bagGeo, MAT.actor)); a.s = s; return a; }); return g; }
 
 /* ── piatti ── */
-function plate(b, r = .5) { b.lathe('#fffaf0', 0, -.16, 0, [[0, .02], [r * .55, 0], [r * .7, .03], [r, .12], [r * .98, .14], [r * .66, .06], [0, .05]], { d: 24 }); b.tor('#3f7fc4', 0, -.03, 0, r * .9, .016, { rx: Math.PI / 2, d: 24 }); }
+let plateOff = false; // per avere il cibo senza il piatto
+function plate(b, r = .5) { if (plateOff) return; b.lathe('#fffaf0', 0, -.16, 0, [[0, .02], [r * .55, 0], [r * .7, .03], [r, .12], [r * .98, .14], [r * .66, .06], [0, .05]], { d: 24 }); b.tor('#3f7fc4', 0, -.03, 0, r * .9, .016, { rx: Math.PI / 2, d: 24 }); }
 const FOODS = [
   ['vongole', '’E vermicielle cu ’e vongole', b => { plate(b); for (let i = 0; i < 7; i++) b.tor('#ffd65c', Math.cos(i) * .1, .0 + i * .03, Math.sin(i * 2) * .08, .26 - i * .025, .035, { rx: Math.PI / 2 + Math.sin(i * 3) * .25, ry: Math.cos(i * 2) * .2 }); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.ball('#d9c6b4', Math.cos(a) * .27, .12, Math.sin(a) * .25, .11, .05, .09, { rx: .6, ry: a }); b.ball('#f08a4b', Math.cos(a) * .27, .16, Math.sin(a) * .25, .05, .035, .05, { d: 8 }); } for (let i = 0; i < 9; i++) b.box('#2f9e4f', Math.cos(i * 2.4) * .2, .2, Math.sin(i * 2.4) * .2, .045, .02, .03, { ry: i }); }],
   ['scarole', '’A pizza ’e scarole', b => { plate(b); b.cyl('#d98a35', 0, .05, 0, .4, .37, .2, { d: 24 }); b.tor('#eda94c', 0, .15, 0, .36, .06, { rx: Math.PI / 2, d: 22 }); b.cyl('#eebb62', 0, .16, 0, .34, .34, .04, { d: 24 }); for (let i = 0; i < 9; i++) b.ball(i % 3 ? '#2f7d3b' : '#2a1420', Math.cos(i * 2.4) * .21, .19, Math.sin(i * 2.4) * .21, .06, .025, .05, { d: 8 }); }],

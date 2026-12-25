@@ -33,8 +33,9 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 .acts{display:flex;flex-direction:column;gap:16px;align-items:center;width:min(340px,100%)}.acts button{width:100%}#play{font-size:23px;min-height:68px}
 #who{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-top:-10px}#who button{width:48px;height:56px;min-height:0;padding:0;border-radius:15px;background:#14123ad9;box-shadow:none;display:grid;place-items:center}#who button::before{content:"";width:13px;height:13px;border:solid var(--gold);border-width:5px 0 0 5px;transform:translateX(3px) rotate(-45deg)}#who #next::before{transform:translateX(-3px) rotate(135deg)}
 #plate{text-align:center;background:#14123ad9;border-radius:18px;padding:9px 12px 10px;min-height:104px;display:flex;flex-direction:column;justify-content:center}#plate.in{animation:tin .22s}#hn{font:400 23px/1.05 Chango;color:var(--gold)}#hp{font-size:17px;line-height:1.15;margin-top:3px}#dots{display:flex;gap:7px;justify-content:center;margin-top:7px}#dots i{width:8px;height:8px;border-radius:50%;background:#fff3d94d}#dots i.on{background:var(--gold)}
-#modes{width:100%;display:flex;flex-direction:column;gap:16px}
-@media (max-height:760px){#modes{flex-direction:row;gap:10px}#modes button{flex:1;min-height:60px;padding:8px 10px}#modes #play{flex:1.25}#modes #endless{font-size:15px;line-height:1.1}#title .acts{gap:10px}#title{padding-top:16px;padding-bottom:16px}#title .sub{margin-top:16px;font-size:18px}#plate{min-height:86px;padding:6px 10px 7px}#who{margin-top:0}#rec{font-size:16px;min-height:0}}
+#modes{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}#modes #play{grid-column:1/-1}#modes button{padding:8px 6px;font-size:17px}#modes #play{font-size:23px}
+button.gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #c98a1c}button.gold:active{box-shadow:0 2px 0 #c98a1c}
+@media (max-height:760px){#modes{gap:12px 10px}#modes button{min-height:46px}#modes #play{min-height:52px;font-size:21px}#title .acts{gap:10px}#title{padding-top:16px;padding-bottom:16px}#title .sub{margin-top:16px;font-size:18px}#plate{min-height:80px;padding:4px 10px 6px}#who{margin-top:0}#rec{font-size:16px;min-height:0}}
 @media (max-height:620px) and (orientation:portrait){#title h1{font-size:44px}#title .sub{margin-top:13px}#rec{display:none}}
 #foot{display:flex;justify-content:center;align-items:center;gap:18px;width:100%}.acts #ver{width:auto;min-height:44px;padding:4px 10px;background:none;box-shadow:none;font:700 18px/1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:7px;text-shadow:0 2px 6px #000}#info{justify-content:center;padding:20px;background:#14123ad9;z-index:5}#info h2{text-align:center}#info #vst{text-align:center;margin:6px 0 0;font-size:18px}#firma{display:flex;flex-direction:column;align-items:center;text-align:center;margin:20px 0;-webkit-user-select:none;user-select:none}#firma b{font-size:20px;font-weight:700;margin-top:8px}#firma span{font-size:17px;line-height:1.25;color:#7a5a50;margin-top:3px}
 #title h1{-webkit-user-select:none;user-select:none}
@@ -50,8 +51,8 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 @media (orientation:landscape) and (max-height:560px){#title{flex-direction:row;align-items:flex-start;padding:20px 30px}#title h1{font-size:15vh}.acts{gap:9px;align-self:flex-end;margin-top:auto}#who{margin-top:0}#plate{min-height:74px;padding:5px 10px}#dots{margin-top:4px}#rec{display:none}#title .sub{margin-top:18px;font-size:17px;text-align:left}button{min-height:46px}#play{min-height:52px}}
 </style>
 <div id="title" class="layer" hidden><div><h1>Fuga dal <span>Cenone</span></h1><p class="sub">Arriva a mezzanotte senza scoppiare.</p></div>
-<div class="acts"><p id="rec"></p><div id="who"><button id="prev" aria-label="Personaggio precedente"></button><div id="plate" aria-live="polite"><b id="hn"></b><span id="hp"></span><div id="dots" aria-hidden="true"></div></div><button id="next" aria-label="Personaggio successivo"></button></div><div id="modes"><button id="play">Scappa!</button><button id="endless" class="alt">Corsa senza fine</button></div><div id="foot"><button id="inst" hidden>Installa il gioco</button><button id="ver" aria-label="Informazioni, versione 1.5"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjRTNBRTNDIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiNFREYwRTYiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjRURGMEU2Ii8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iI0VERjBFNiIvPjwvZz48L3N2Zz4K" alt="" width="22" height="22">v1.5</button></div></div></div>
-<div id="info" class="layer" hidden><div class="sheet"><h2>Fuga dal Cenone</h2><p id="vst">Versione 1.5</p><div id="firma"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjQTg3MTFBIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiMxRjNBMkUiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjMUYzQTJFIi8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iIzFGM0EyRSIvPjwvZz48L3N2Zz4K" alt="iK" width="56" height="56"><b>Made by iLKaJiNo</b><span>Zero calorie, tanti sensi di colpa.<br>No ads, no tracking, no OGM.</span></div><button id="infok">Chiudi</button></div></div>
+<div class="acts"><p id="rec"></p><div id="who"><button id="prev" aria-label="Personaggio precedente"></button><div id="plate" aria-live="polite"><b id="hn"></b><span id="hp"></span><div id="dots" aria-hidden="true"></div></div><button id="next" aria-label="Personaggio successivo"></button></div><div id="modes"><button id="play">Scappa!</button><button id="table" class="gold">Assettate!</button><button id="endless" class="alt">Senza fine</button></div><div id="foot"><button id="inst" hidden>Installa il gioco</button><button id="ver" aria-label="Informazioni, versione 1.6"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjRTNBRTNDIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiNFREYwRTYiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjRURGMEU2Ii8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iI0VERjBFNiIvPjwvZz48L3N2Zz4K" alt="" width="22" height="22">v1.6</button></div></div></div>
+<div id="info" class="layer" hidden><div class="sheet"><h2>Fuga dal Cenone</h2><p id="vst">Versione 1.6</p><div id="firma"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjQTg3MTFBIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiMxRjNBMkUiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjMUYzQTJFIi8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iIzFGM0EyRSIvPjwvZz48L3N2Zz4K" alt="iK" width="56" height="56"><b>Made by iLKaJiNo</b><span>Zero calorie, tanti sensi di colpa.<br>No ads, no tracking, no OGM.</span></div><button id="infok">Chiudi</button></div></div>
 <div id="bigl" class="layer" hidden role="dialog" aria-label="Biglietto nascosto"><div class="sheet"><h2>Tombola!</h2><div id="cart" aria-hidden="true"></div><p><b>Made by iLKaJiNo</b>, fra ’o primmo e ’o sicondo.<br>Buon Natale, e buona digestione.</p><button id="biglk">Chiudi</button></div></div>
 <div id="ios" class="layer" hidden><div class="sheet"><h2 id="iost"></h2><div id="iosb"></div><button id="iosok"></button><button id="iosno">Gioca qui senza installare</button></div></div>
 
@@ -76,6 +77,14 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 #toast{position:absolute;top:29%;text-align:center;padding:0 14px;text-shadow:0 3px 0 var(--dred),0 4px 16px #000b;pointer-events:none}#ta{font:400 clamp(25px,7.6vw,42px)/1.05 Chango;display:block}#tb{font-size:21px;text-shadow:0 2px 8px #000}#toast[data-c=good] #ta{color:var(--gold)}#toast.in{animation:tin .28s cubic-bezier(.2,1.8,.4,1)}@keyframes tin{0%{transform:scale(.4);opacity:0}}
 #pop{position:absolute;left:14px;bottom:22px;display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;text-shadow:0 2px 8px #000;pointer-events:none}#pn{width:52px;height:52px;border-radius:50%;background:#ffe9b8;border:4px solid var(--red);color:var(--dred);font:400 20px/44px Chango;text-align:center;text-shadow:none}#pop.in #pn{animation:pp .22s}
 #hint{position:absolute;bottom:15%;padding:13px 20px 14px;border-radius:20px;background:#14123ad9;text-align:center;font-size:22px;pointer-events:none}#hi{display:block;font:700 46px/.95 "Barlow Condensed";color:var(--gold);animation:nud .7s ease-in-out infinite alternate}@keyframes nud{to{transform:scale(1.25)}}
+/* a tavola */
+#dish,#pads{display:none}.tav #slots{display:none}.tav #dish{display:block;text-align:right}.tav .bl{text-shadow:0 1px 3px #2a1420,0 0 8px #2a1420}
+.tav #pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:760px;margin:auto}
+.pad{--v:0;position:relative;overflow:hidden;border-radius:18px;background:#14123ad9;padding:11px 10px 12px;text-align:center;font-size:17px;line-height:1.15;box-shadow:inset 0 0 0 2px #fff3d940}.pad::before{content:"";position:absolute;inset:0;background:#2f8f5b;transform-origin:left;transform:scaleX(var(--v))}.pad>*{position:relative;display:block}.pad b{font:400 20px/1.1 Chango}.pad.on{box-shadow:inset 0 0 0 4px var(--gold)}.pad.no::before{background:#a8324a}
+#eye{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 26px #e01e37,inset 0 0 0 7px #e01e37}#eye.w{box-shadow:inset 0 0 70px 14px #ffb92e}
+.tav #toast{top:auto;bottom:27%}.tav #hint{bottom:112px;padding:9px 18px 11px}.tav #hi:empty{display:none}
+#ask{--v:1;position:absolute;left:12px;right:12px;bottom:14px;max-width:460px;margin:auto;background:var(--paper);color:var(--ink);border-radius:22px;padding:18px 16px 20px;display:grid;gap:14px;pointer-events:auto!important;overflow:hidden;z-index:2}#ask::before{content:"";position:absolute;left:0;top:0;height:8px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--v))}#ask p{font:400 24px/1.1 Chango;text-align:center;color:var(--red)}#ask button{font:700 20px/1.15 "Barlow Condensed",sans-serif;background:var(--night);color:var(--paper);box-shadow:0 5px 0 #0a0820;min-height:58px;width:100%}#ask.in{animation:up .3s cubic-bezier(.2,1.2,.4,1)}
+@media (orientation:landscape) and (max-height:560px){.tav #belt,.tav .bl{width:34vw;align-self:flex-start;margin-left:4px}.tav #belt{margin-top:6px}.tav #pads{display:flex;justify-content:space-between}.tav .pad{width:180px;padding:8px}.tav #hint{bottom:14px}#ask{padding:14px 14px 16px;gap:9px;bottom:8px}#ask p{font-size:19px}#ask button{min-height:44px;font-size:18px}.tav #toast{bottom:22%}}
 /* la portata: un menu di trattoria */
 #card{position:absolute;top:27%;width:min(330px,82vw);background:var(--paper);color:var(--ink);padding:18px 18px 20px;text-align:center;border-radius:4px;box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--red),0 18px 40px #0008;pointer-events:none;transform:rotate(-2deg)}#card.in{animation:cin 2.9s both}@keyframes cin{0%{transform:translateY(-60vh) rotate(9deg)}14%{transform:rotate(-2deg)}88%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(-14vh) rotate(-7deg);opacity:0}}
 #ck{font:400 34px/1 Chango;color:var(--red)}#cn{font-weight:700;font-size:22px;margin:7px 0 3px}#cd{font-size:19px;line-height:1.2}
@@ -84,11 +93,14 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 @media (orientation:landscape) and (max-height:560px){#toast{top:36%}#card{top:20%}#belt{margin-top:0}#hint{bottom:5%}}
 </style>
 <div id="kiss"><svg viewBox="0 0 100 62" style="left:8%;top:34%;rotate:-18deg"><path d="M2 28C16 20 26 3 38 5c6 1 9 5 12 5s6-4 12-5c12-2 22 15 36 23-14 1-26-3-34-2-7 1-9 3-14 3s-7-2-14-3c-8-1-20 3-34 2Z"/><path d="M8 34c12 0 20-2 27-1 6 1 10 3 15 3s9-2 15-3c7-1 15 1 27 1-10 14-24 24-42 24S18 48 8 34Z"/></svg><svg viewBox="0 0 100 62" style="right:5%;top:50%;rotate:14deg"><path d="M2 28C16 20 26 3 38 5c6 1 9 5 12 5s6-4 12-5c12-2 22 15 36 23-14 1-26-3-34-2-7 1-9 3-14 3s-7-2-14-3c-8-1-20 3-34 2Z"/><path d="M8 34c12 0 20-2 27-1 6 1 10 3 15 3s9-2 15-3c7-1 15 1 27 1-10 14-24 24-42 24S18 48 8 34Z"/></svg><svg viewBox="0 0 100 62" style="left:32%;top:68%;rotate:-6deg"><path d="M2 28C16 20 26 3 38 5c6 1 9 5 12 5s6-4 12-5c12-2 22 15 36 23-14 1-26-3-34-2-7 1-9 3-14 3s-7-2-14-3c-8-1-20 3-34 2Z"/><path d="M8 34c12 0 20-2 27-1 6 1 10 3 15 3s9-2 15-3c7-1 15 1 27 1-10 14-24 24-42 24S18 48 8 34Z"/></svg></div>
+<div id="eye"></div>
 <div id="hud" class="layer" hidden>
  <div class="top"><button id="pb" aria-label="Pausa"></button><div id="clk">20:30</div><div class="pts"><b id="sc">0</b><span id="mx">×1</span></div></div>
  <div id="belt"><div class="fill"></div><u style="left:19%"></u><u style="left:37%"></u><u style="left:55%"></u><u style="left:73%"></u><u style="left:91%"></u><div class="buckle"></div></div>
- <div class="bl"><span>Panza&nbsp; <span id="pz">0%</span></span><div id="slots" aria-label="Tombola"></div></div>
+ <div class="bl"><span>Panza&nbsp; <span id="pz">0%</span></span><div id="slots" aria-label="Tombola"></div><span id="dish"></span></div>
  <div id="bossbar" hidden><span>Nonna Assunta</span></div><div id="pw" hidden></div>
+ <div id="pads"><div id="cugino" class="pad"><b>’O cugino</b><span id="cuginoS"></span></div><div id="cane" class="pad"><b>’O cane</b><span id="caneS"></span></div></div>
+ <div id="ask" hidden><p id="aq"></p><button id="a1"></button><button id="a2" class="alt"></button></div>
  <div id="toast" hidden><span id="ta"></span><span id="tb"></span></div>
  <div id="card" hidden><p id="ck"></p><p id="cn"></p><p id="cd"></p></div>
  <div id="hint" hidden><span id="hi"></span><span id="ht"></span></div>
@@ -4719,7 +4731,8 @@ const bagGeo = mg(b => { b.rbox('#7a2030', 0, -.78, 0, .34, .26, .16, .05); b.to
 function makeZia(i) { const g = new T3.Group(); g.add(new T3.Mesh(ziaGeo[i], MAT.actor)); g.arms = [-1, 1].map(s => { const a = pivot(g, s * .34, 1.3, 0); a.add(new T3.Mesh(ziaArm[i], MAT.actor)); if (s < 0) a.add(new T3.Mesh(bagGeo, MAT.actor)); a.s = s; return a; }); return g; }
 
 /* ── piatti ── */
-function plate(b, r = .5) { b.lathe('#fffaf0', 0, -.16, 0, [[0, .02], [r * .55, 0], [r * .7, .03], [r, .12], [r * .98, .14], [r * .66, .06], [0, .05]], { d: 24 }); b.tor('#3f7fc4', 0, -.03, 0, r * .9, .016, { rx: Math.PI / 2, d: 24 }); }
+let plateOff = false; // per avere il cibo senza il piatto
+function plate(b, r = .5) { if (plateOff) return; b.lathe('#fffaf0', 0, -.16, 0, [[0, .02], [r * .55, 0], [r * .7, .03], [r, .12], [r * .98, .14], [r * .66, .06], [0, .05]], { d: 24 }); b.tor('#3f7fc4', 0, -.03, 0, r * .9, .016, { rx: Math.PI / 2, d: 24 }); }
 const FOODS = [
   ['vongole', '’E vermicielle cu ’e vongole', b => { plate(b); for (let i = 0; i < 7; i++) b.tor('#ffd65c', Math.cos(i) * .1, .0 + i * .03, Math.sin(i * 2) * .08, .26 - i * .025, .035, { rx: Math.PI / 2 + Math.sin(i * 3) * .25, ry: Math.cos(i * 2) * .2 }); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.ball('#d9c6b4', Math.cos(a) * .27, .12, Math.sin(a) * .25, .11, .05, .09, { rx: .6, ry: a }); b.ball('#f08a4b', Math.cos(a) * .27, .16, Math.sin(a) * .25, .05, .035, .05, { d: 8 }); } for (let i = 0; i < 9; i++) b.box('#2f9e4f', Math.cos(i * 2.4) * .2, .2, Math.sin(i * 2.4) * .2, .045, .02, .03, { ry: i }); }],
   ['scarole', '’A pizza ’e scarole', b => { plate(b); b.cyl('#d98a35', 0, .05, 0, .4, .37, .2, { d: 24 }); b.tor('#eda94c', 0, .15, 0, .36, .06, { rx: Math.PI / 2, d: 22 }); b.cyl('#eebb62', 0, .16, 0, .34, .34, .04, { d: 24 }); for (let i = 0; i < 9; i++) b.ball(i % 3 ? '#2f7d3b' : '#2a1420', Math.cos(i * 2.4) * .21, .19, Math.sin(i * 2.4) * .21, .06, .025, .05, { d: 8 }); }],
@@ -4950,6 +4963,8 @@ const Snd = {
     else if (k === 'lane') this.hiss(t, .1, .1, 2200, 'bandpass', o);
     else if (k === 'tok') { const f = [523, 587, 659, 784, 880][a % 5]; T('triangle', f, .16, .28); T('sine', f * 2, .25, .14, 0, .04); }
     else if (k === 'five') [523, 659, 784, 1047, 1319].forEach((f, i) => { T('triangle', f, .3, .28, 0, i * .06); T('sine', f * 2, .25, .1, 0, i * .06); });
+    else if (k === 'mm') { T('triangle', 196, .22, .3, 262); T('sine', 392, .18, .12, 523); }
+    else if (k === 'munch') this.hiss(t, .06, .3, 800 + Math.random() * 500, 'bandpass', o, 3);
     else if (k === 'eat') { for (let i = 0; i < 3; i++) this.hiss(t + i * .1, .07, .5, 700 + i * 250, 'bandpass', o, 3); T('sine', 330, .16, .4, 90, .3); T('sawtooth', 90, .14, .12, 60, .02); }
     else if (k === 'burp') { const A = this.ac, m = A.createOscillator(), g = A.createGain(), f = A.createBiquadFilter(), v = A.createGain(), l = A.createOscillator(), lg = A.createGain(); m.type = 'sawtooth'; m.frequency.setValueAtTime(105, t); m.frequency.linearRampToValueAtTime(135, t + .15); m.frequency.exponentialRampToValueAtTime(58, t + .85); l.type = 'square'; l.frequency.value = 27; lg.gain.value = 28; l.connect(lg); lg.connect(m.frequency); f.type = 'bandpass'; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(850, t + .2); f.frequency.linearRampToValueAtTime(300, t + .85); f.Q.value = 2.2; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(1.5, t + .05); v.gain.setValueAtTime(1.4, t + .55); v.gain.exponentialRampToValueAtTime(.001, t + .9); m.connect(f); f.connect(v); v.connect(o); m.start(t); l.start(t); m.stop(t + .95); l.stop(t + .95); }
     else if (k === 'power') [440, 554, 659, 880].forEach((f, i) => T('square', f, .14, .1, f * 1.02, i * .055));
@@ -4963,6 +4978,189 @@ const Snd = {
     else if (k === 'bell') for (let i = 0; i < 6; i++) { T('sine', i % 2 ? 392 : 523, 1.5, .28, 0, i * .55); T('sine', (i % 2 ? 392 : 523) * 2.76, .8, .1, 0, i * .55); }
     else if (k === 'lose') [392, 370, 349, 262].forEach((f, i) => { T('sawtooth', f, i === 3 ? .9 : .26, .16, f * .96, i * .27); T('square', f / 2, i === 3 ? .9 : .26, .1, f * .48, i * .27); }); },
 };
+
+/* ───────────────────────── «ASSETTATE!»: a tavola con Nonna ─────────────────────────
+   Tieni premuto per far sparire il cibo (destra = 'o cane, sinistra = 'o cugino), lascia prima che Nonna si giri.
+   T.st: 'away' ai fornelli · 'warn' sta per girarsi (o finge) · 'look' guarda · 'serve' arriva il piatto · 'ask' domanda della zia */
+const T = {}, MENU = [1, 4, 0, 6, 5, 2, 3, 7], HIDE = { ciro: 1, nunzia: 1.2, tonino: .85, pulcinella: 1.3 }, FAME = { ciro: 1, nunzia: 1.18, tonino: .84, pulcinella: 1.35 }; // velocità di mano e appetito
+
+const TQ = {
+  warn: ['Mmh?', 'Che è stu rummore?', 'Guagliù…'], look: ['Magna, magna.', 'Te piace?', 'Mastica buono!', 'Staje magnanno?'], fake: ['’O ssale…', 'Addò sta ’o mestolo?', 'Niente, niente.'],
+  beck: ['TE VECO!', '’O CANE?!', 'E CHE È, SCHIFO?!'], serve: ['N’atu poco!', 'Chest’è leggero!', 'E mo’ vene ’o bello!', 'Fatto cu ’e mmane meje!'],
+};
+const ZD = [ // domanda, risposta furba, risposta che ti rovina
+  ['Ma quando ti sposi?', 'Quanno se fredda ’o brodo, zi’.', 'Mi sono lasciato ieri.|Mi sono lasciata ieri.'],
+  ['Quanto guadagni?', 'Meno ’e Nonna a tombola.', 'Aspetta, ti mostro la busta paga.'],
+  ['E ’o posto fisso?', 'È chisto, vicino a te!', 'Sto valutando nuove opportunità.'],
+  ['E ’nu figlio, quanno?', 'Zi’, assaggia ’e struffole!', 'Stiamo bene anche così.'],
+  ['Te veco sciupato!|Te veco sciupata!', 'È ’a luce, zi’.', 'Sono a dieta.'],
+  ['Tuo cugino s’è laureato!', 'E stu rraù chi l’ha fatto? Na poesia!', 'Io no, e allora?'],
+  ['Ancora in affitto staje?', 'Zi’, che bella pelliccia!', 'Eh, con questi mutui…'],
+  ['Perché nun me chiamme maje?', 'Te stevo chiammanno mo’ mo’!', 'Ho sempre il silenzioso.'],
+];
+let room = null, plateM, foodM, dog, askZia, morsels;
+
+function makeRoom() {
+  room = new T3.Group(); scene.add(room);
+  const floor = canvasTex(256, 256, g => { g.fillStyle = '#f0e2c4'; g.fillRect(0, 0, 256, 256); for (const [x, y] of [[0, 0], [128, 128]]) { g.fillStyle = '#c8683f'; g.fillRect(x, y, 128, 128); } for (const [x, y] of [[64, 192], [192, 64]]) { g.fillStyle = '#3f7fc4'; for (let i = 0; i < 4; i++) { g.save(); g.translate(x, y); g.rotate(i * Math.PI / 2); g.beginPath(); g.ellipse(0, -26, 11, 24, 0, 0, TAU); g.fill(); g.restore(); } g.fillStyle = '#ffcf4a'; g.beginPath(); g.arc(x, y, 11, 0, TAU); g.fill(); } g.strokeStyle = 'rgba(60,20,20,.25)'; g.lineWidth = 3; for (const k of [0, 128, 256]) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 256); g.moveTo(0, k); g.lineTo(256, k); g.stroke(); } });
+  floor.wrapS = floor.wrapT = T3.RepeatWrapping; floor.repeat.set(8, 7);
+  const fl = new T3.Mesh(new T3.PlaneGeometry(12, 10.5), patch(new T3.MeshLambertMaterial({ map: floor }), 'plain')); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -3.3); room.add(fl);
+  const b = new Build(), R = seeded(25), Pi = Math.PI;
+  // pareti e cucina rialzata
+  b.wall('#dfa565', 0, 3.2, 4.4, 12, 6.4, { ry: Pi }); for (const s of [-1, 1]) b.wall('#d19656', s * 6, 3.2, -1, 12, 6.4, { ry: -s * Pi / 2 });
+  b.box('#b5613a', 0, .24, 3.1, 12, .48, 2.7); b.box('#f0e2c4', 0, .5, 1.78, 12, .07, .12);
+  for (let i = 0; i < 24; i++) for (let k = 0; k < 4; k++) b.box((i + k) % 2 ? '#fff6e6' : '#5b9bd0', -5.75 + i * .5, .75 + k * .5, 4.36, .47, .47, .05);
+  b.box('#7a4a28', 0, 2.78, 4.33, 12, .12, .14);
+  // fornelli, cappa, pentolone
+  b.push(-.8, .48, 3.75); b.rbox('#fffaf0', 0, .45, 0, 1.7, .9, .9, .05); b.box('#2a1420', 0, .42, -.46, 1.1, .5, .02); b.box('#ff9a3c', 0, .4, -.475, .9, .32, .01, { glow: 1.1 }); for (let i = 0; i < 4; i++) b.cyl('#d7263d', -.5 + i * .33, .8, -.47, .06, .06, .05, { rx: Pi / 2 }); b.box('#3a3044', 0, .92, 0, 1.7, .05, .9);
+  b.cyl('#c9cbda', -.25, 1.2, 0, .46, .44, .55, { d: 22 }); b.tor('#eef0f7', -.25, 1.47, 0, .46, .035, { rx: Pi / 2 }); b.cyl('#c4261d', -.25, 1.45, 0, .43, .43, .04, { glow: .3 }); b.cyl('#c97a3f', .52, 1.04, 0, .3, .26, .2, { d: 18 }); b.cap('#7a4a28', .95, 1.08, -.1, .035, .4, { rz: Pi / 2 });
+  b.lathe('#c97a3f', 0, 2.0, .1, [[1.0, 0], [1.0, .12], [.35, .95], [.35, 2.4]], { d: 4, ry: Pi / 4 }); b.lamp('#ffb45a', 0, 1.9, -.6, 5, 1.6, 0); b.pop();
+  // mensole con rami e barattoli
+  for (const [x, w] of [[1.55, 2.2], [-3.4, 2.2]]) { b.box('#7a4a28', x, 3.3, 4.1, w, .08, .5); for (let i = 0; i < 6; i++) { const X = x - w / 2 + .25 + i * .34; if (i % 2) { b.cyl('#d9ecef', X, 3.53, 4.1, .11, .11, .36); b.cyl(['#e01e37', '#ffcf4a', '#7a9d2c'][i >> 1], X, 3.48, 4.1, .095, .095, .24, { glow: .15 }); b.cyl('#d7263d', X, 3.74, 4.1, .12, .12, .06); } else { b.ball('#c97a3f', X, 3.5, 4.1, .15, .16, .15); b.cyl('#c97a3f', X, 3.66, 4.1, .08, .1, .06); } } for (let i = 0; i < 3; i++) { const X = x - .7 + i * .7; for (let k = 0; k < 5; k++) b.ball(i === 1 ? '#c4261d' : '#fff3e2', X + (k % 2 ? .06 : -.06), 3.12 - k * .13, 3.95, .08, .09, .08, { d: 8 }); } }
+  // finestra col Vesuvio
+  b.box('#fff3e2', 1.6, 2.0 + .2, 4.33, 1.9, .1, .12); b.push(1.6, 1.65, 4.28); b.box('#fff3e2', 0, 0, 0, 1.7, 1.35, .1); b.box('#1b2c7a', 0, 0, -.06, 1.5, 1.15, .02, { glow: .8 }); b.add(new T3.CircleGeometry(.62, 3, Pi / 2), '#3a3f8f', -.1, -.33, -.08, { ry: Pi, sy: .75, sx: 1.2, glow: .6 }); b.ball('#fff3c4', .45, .3, -.08, .1, .1, .02, { glow: 1.6 }); for (let i = 0; i < 9; i++) b.ball('#ffcf4a', -.62 + i * .155, -.5 + (i % 2) * .05, -.09, .016, .016, .01, { glow: 2.4, d: 5 }); b.box('#fff3e2', 0, 0, -.09, .06, 1.2, .03); b.pop();
+  // orologio fermo a un quarto a mezzanotte
+  b.push(-3.3, 2.0, 4.25); b.cyl('#7a4a28', 0, 0, 0, .42, .42, .1, { rx: Pi / 2, d: 24 }); b.cyl('#fffaf0', 0, 0, -.06, .35, .35, .04, { rx: Pi / 2, d: 24 }); b.box('#2a1420', .02, .1, -.1, .04, .2, .02); b.box('#2a1420', .13, 0, -.1, .27, .03, .02); b.pop();
+  // albero di Natale
+  b.push(2.7, 0, .9); b.cyl('#b5613a', 0, .22, 0, .32, .26, .44); for (let i = 0; i < 4; i++) b.cyl(i % 2 ? '#2f7d46' : '#286b3c', 0, .85 + i * .5, 0, .04, .95 - i * .19, .75, { d: 12 }); for (let i = 0; i < 34; i++) { const t = i / 34, a = i * 2.4, r = .92 * (1 - t) + .06; b.ball(BULB[i % 5], Math.cos(a) * r, .58 + t * 2.05, Math.sin(a) * r, .055, .055, .055, { glow: i % 2 ? 2.2 : .4, d: 7 }); } b.ball('#ffe27a', 0, 2.8, 0, .13, .13, .06, { glow: 2.6 }); b.lamp('#ffcf8a', 0, 1.6, -.9, 3.4, 1.1, 1.6); b.pop();
+  // lucine e lampadario
+  for (let i = 0; i <= 40; i++) { const x = -6 + i * .3; b.ball(BULB[i % 5], x, 4.35 - Math.abs(Math.sin(i * .39)) * .35, 4.2, .06, .075, .06, { glow: 2.2, d: 6 }); }
+  b.lamp('#ffd08a', 0, 3.4, -1.2, 8, .8, 0);
+  const g = new T3.Mesh(b.geom(.15), MAT.world), h = new T3.Mesh(b.haloGeom(), MAT.halo); room.add(g, h);
+  // sedie
+  for (const x of [0, 1.3]) room.add(mk(q => { q.rbox('#8a4f2a', x, .52, .18, .8, .08, .7, .03); q.rbox('#8a4f2a', x, 1.28, .56, .8, .22, .07, .03); q.rbox('#8a4f2a', x, .92, .56, .8, .14, .07, .03); for (const s of [-1, 1]) { q.box('#6b3e22', x + s * .36, .72, .56, .07, 1.35, .07); q.box('#6b3e22', x + s * .36, .26, -.1, .07, .52, .07); } }, MAT.world));
+  // tavola
+  room.add(mk(q => { q.push(.35, 0, -1.42); q.rbox('#fff3e2', 0, .76, 0, 3.7, .1, 1.35, .03); for (let i = 0; i < 13; i++) q.box(i % 2 ? '#d7263d' : '#fff3e2', -1.7 + i * .283, .47, -.665, .284, .58, .03); q.box('#d7263d', 0, .815, 0, 3.6, .012, .3);
+    for (const [x, z, k] of [[1.08, .28, 5], [-1.35, .3, 2], [.62, -.42, 3], [-.95, -.45, 7], [1.5, -.35, 1]]) { q.push(x, .9, z, { s: .66 }); FOODS[k][2](q); q.pop(); }
+    for (const x of [-.55, .28]) { q.cyl('#fff', x, .93, .42, .035, .035, .26); q.ball('#ffc04a', x, 1.12, .42, .035, .07, .035, { glow: 2.4, d: 8 }); } q.cyl('#2c6b3f', .62, 1.02, .4, .08, .09, .4); q.cyl('#2c6b3f', .62, 1.3, .4, .03, .05, .2); q.box('#fff3d9', .62, 1.0, .31, .12, .15, .01); q.cyl('#e8d9b0', -.62, .9, -.25, .07, .05, .16); q.cyl('#a01c30', -.62, .92, -.25, .062, .055, .1, { glow: .15 }); q.pop(); }, MAT.world));
+  // piatto di chi gioca
+  plateM = mk(q => plate(q, .5)); foodM = new T3.Mesh(new T3.BufferGeometry(), MAT.actor); room.add(plateM, foodM); plateOff = true; T.geo = FOODS.map(f => mg(f[2])); plateOff = false;
+  morsels = Array.from({ length: 14 }, (_, i) => { const m = mk(q => q.ball(['#f2a92c', '#d7452a', '#2f9e4f', '#ffd65c'][i % 4], 0, 0, 0, .07, .06, .07, { d: 7 })); m.visible = false; m.t = 1; room.add(m); return m; });
+  dog = makeDog(); room.add(dog.root); askZia = CAST.length && ZIE.map((_, i) => { const z = makeZia(i); z.visible = false; room.add(z); return z; });
+}
+function makeDog() { // Babà, meticcio
+  const R = new T3.Group(), D = { root: R }, A = '#c98a4b', W = '#fff3e2', K = '#6b3e22'; D.body = pivot(R, 0, 0, 0);
+  D.body.add(mk(b => { b.ball(A, 0, .36, .12, .27, .33, .31); b.ball(W, 0, .42, -.09, .19, .27, .14); for (const s of [-1, 1]) { b.cap(A, s * .13, .2, -.17, .068, .28); b.ball(W, s * .13, .05, -.21, .085, .06, .11); b.ball(A, s * .24, .16, .18, .12, .16, .2); b.ball(W, s * .25, .05, .02, .08, .06, .13); } b.ball(K, .13, .55, .22, .13, .14, .13); }));
+  D.head = pivot(D.body, 0, .76, -.08); D.head.add(mk(b => { b.ball(A, 0, .06, 0, .23, .22, .22); b.ball(W, 0, -.01, -.19, .125, .095, .15); b.ball(W, 0, .14, -.14, .05, .12, .09); b.ball('#1d1218', 0, .045, -.33, .055, .04, .04); eyes(b, .1, -.17, .1, .05); b.box(K, -.1, .2, -.185, .09, .022, .02, { rz: .3 }); b.box(K, .1, .2, -.185, .09, .022, .02, { rz: -.3 }); }));
+  D.jaw = pivot(D.head, 0, -.05, -.1); D.jaw.add(mk(b => { b.ball(W, 0, -.03, -.09, .095, .04, .12); b.ball('#e8566a', 0, -.01, -.13, .055, .022, .11); }));
+  D.ears = [-1, 1].map(s => { const e = pivot(D.head, s * .19, .17, .02); e.add(mk(b => b.ball(K, s * .04, -.1, 0, .06, .15, .09))); e.s = s; return e; });
+  D.tail = pivot(D.body, 0, .22, .4); D.tail.add(mk(b => { b.cap(A, 0, .12, .1, .05, .24, { rx: .7 }); b.ball(W, 0, .25, .2, .06); }));
+  D.body.add(mk(b => { b.tor('#d7263d', 0, .6, -.06, .19, .035, { rx: Math.PI / 2 - .2 }); b.ball('#ffcf4a', 0, .55, -.25, .045); })); return D;
+}
+
+/* stato e regole */
+// difficoltà: [primo piatto, ultimo piatto]. Tarata con giocatori simulati: vince circa metà di chi ha riflessi medi
+const K = { size: [1.3, 2.7], away: [2.2, 1.3], warn: [.5, .3], look: [1.1, 1.8], eat: [5.8, 9.6], fake: [.15, .3], beck: 19, more: .7, clean: 4, pilo: 3, zia: [5, 12] };
+const kk = k => lerp(K[k][0], K[k][1], tHard());
+const tHard = () => T.n / (MENU.length - 1);
+function tableStart() {
+  if (!room) makeRoom(); const first = !store.get('tvista', false); store.set('tvista', true);
+  Object.assign(G, { state: 'table', mode: 'table', time: 0, panza: 12, vis: 12, score: 0, mult: 1, corno: false, caffe: 0, end: '', speed: 0, dist: 0 });
+  Object.assign(T, { n: -1, food: 0, st: 'serve', t: 0, dur: 0, hold: '', lock: false, full: { cane: 0, cugino: 0 }, stuffed: { cane: false, cugino: false }, beck: 0, zie: 0, zieOk: 0, sayCug: 0, hid: 0, dogAte: 0, clean: true, away: 0, angry: 0, asks: [2, 4, 6], ask: null, endT: 0, end: '', shown: false, rot: Math.PI, chew: 0, tut: first ? 0 : 2, zs: [...ZD].sort(() => Math.random() - .5), feed: 0, fly: null, zia: null, snitch: 0 });
+  T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', 'Tieni premuto a destra per ’o cane, a sinistra per ’o cugino. Lascia prima che ti veda!'); cardT = 3.6; T.wait = first ? 3.4 : 2.4; tableHud();
+}
+function tableScene(on) {
+  if (room) room.visible = on; street.visible = sky.visible = !on; for (const [, m] of live) m.visible = !on; for (const x of [ape, table]) x.visible = false; nonnaSay.visible = false;
+  if (on) { clearObjs(); heroes.forEach((h, i) => { h.root.visible = i === who || i === T.cug; h.shield.visible = false; }); nonna.root.visible = true; scene.fog.near = 60; scene.fog.far = 200; hemi.color.set('#ffe0b8'); hemi.groundColor.set('#8a5a48'); U.rim.value.set('#ffb070'); U.bend.value.set(0, 0); moon.position.set(-3, 7, -6); shake = 0; }
+  else { scene.fog.near = 26; scene.fog.far = 105; moon.position.set(-4, 8, 5); skyS = null; $('hud').classList.remove('tav'); $('eye').style.opacity = 0; $('ask').hidden = true; for (const h of heroes) { h.root.position.set(0, 0, 0); h.body.rotation.set(0, 0, 0); } nonna.head.rotation.y = 0; nonna.root.position.set(1.15, 0, 2); nonna.root.scale.setScalar(1); }
+}
+function tableHud() { set('clk', 't', Math.min(MENU.length, Math.max(1, T.n + 1)) + '/' + MENU.length); set('sc', 't', Math.floor(G.score).toLocaleString('it-IT')); set('mx', 't', '×' + G.mult); set('belt', 'w', (G.vis / 100).toFixed(3)); set('pz', 't', Math.round(G.panza) + '%'); set('dish', 't', T.n >= 0 && T.n < MENU.length ? FOODS[MENU[T.n]][1] : ''); $('belt').classList.toggle('hot', G.panza >= 70); for (const k of ['cane', 'cugino']) { $(k).classList.toggle('on', T.hold === k); $(k).classList.toggle('no', T.stuffed[k]); set(k, 'w', T.full[k].toFixed(2)); set(k + 'S', 't', T.stuffed[k] ? 'È sazio' : k === 'cane' ? 'Lento ma muto' : 'Veloce ma fa ’a spia'); } }
+function go(st, dur) { T.st = st; T.t = 0; T.dur = dur; }
+function serve() { T.n++; T.clean = true; if (T.n >= MENU.length) return tableEnd('win'); T.size = kk('size'); T.food = T.size; foodM.geometry = T.geo[MENU[T.n]]; T.fly = 0; go('serve', .95); Snd.play('throw'); tSay(pick(TQ.serve), 1.3); }
+function goAway() { go('away', T.tut < 2 ? 3.4 : kk('away') * rnd(.6, 1.4)); }
+function tSay(t, d) { nonnaSays(t, d); }
+function addPanza(v) { G.panza = clamp(G.panza + v * (FAME[C0.id] || 1), 0, 100); if (G.panza >= 100) tableEnd('burst'); }
+function caught() {
+  T.beck++; T.clean = false; T.lock = true; G.mult = 1; T.angry = 1; T.food = Math.min(3.4, T.food + K.more); shake = calm ? 0 : .5; buzz([70, 40, 70]); Snd.play('hit'); tSay(pick(TQ.beck), 1.6); toast('T’ha visto!|T’ha vista!'.split('|')[C0.fem ? 1 : 0], 'Doppia porzione', 'bad'); crumbs(0, 1.2, -1.3, ['#ffcf4a', '#d7263d', '#fff3d9'], 16, 3, .1); go('look', 1.9); addPanza(K.beck);
+}
+function tableEnd(k) { if (T.end) return; T.end = k; G.end = k; G.state = 'tend'; T.endT = 0; T.hold = ''; $('ask').hidden = true; $('hint').hidden = $('card').hidden = true; $('eye').style.opacity = 0; $('hud').classList.add('off'); Snd.muffle(false); if (k === 'win') { Snd.play('five'); Snd.play('bell'); tSay('Mo’ ’o ccafè!', 60); } else { Snd.mode = 'idle'; Snd.play('burst'); } }
+function askNow() { const q = T.zs[T.zie % T.zs.length], z = T.zia = askZia[Math.floor(rnd(4))]; z.visible = true; T.ask = { q, flip: rnd() < .5, t: 0 }; go('ask', 6.5); $('aq').textContent = g(q[0]); const a = [q[1], q[2]]; if (T.ask.flip) a.reverse(); $('a1').textContent = g(a[0]); $('a2').textContent = g(a[1]); $('ask').hidden = false; anim($('ask'), 'in'); Snd.play('kiss'); T.hold = ''; }
+function answer(i) { if (T.st !== 'ask' || !T.ask || T.ask.done) return; const ok = i >= 0 && (i === 0) !== T.ask.flip; T.ask.done = true; T.zie++; $('ask').hidden = true; if (ok) { T.zieOk = T.zieOk + 1; G.score += 300 * G.mult; G.panza = Math.max(0, G.panza - K.zia[0]); toast('Zia sistemata!', 'Panza −' + K.zia[0] + '%', 'good'); Snd.play('five'); burst(-1.45, 1.6, .2, '#ffcf4a', 24, 3.5, .3); } else { toast(i < 0 ? 'E che, si’ muto?|E che, si’ muta?'.split('|')[C0.fem ? 1 : 0] : 'Uh Maronna!', 'Magna, ca te passa', 'bad'); Snd.play('hit'); addPanza(K.zia[1]); if (T.end) return; } go('bye', .8); }
+function tableStep(dt) {
+  G.time += dt; G.vis = lerp(G.vis, G.panza, Math.min(1, dt * 6)); shake = Math.max(0, shake - dt * 1.4); T.angry = Math.max(0, T.angry - dt * .55); T.chew = Math.max(0, T.chew - dt);
+  if (T.wait > 0) { T.wait -= dt; if (T.wait <= 0) serve(); tableHud(); return; }
+  T.t += dt; const h = tHard(), eating = T.food > 0;
+  for (const k of ['cane', 'cugino']) { if (T.hold !== k || T.stuffed[k]) T.full[k] = Math.max(0, T.full[k] - dt * (k === 'cane' ? .15 : .12)); if (T.stuffed[k] && T.full[k] < .4) T.stuffed[k] = false; }
+  // nascondere
+  const can = T.hold && !T.lock && !T.stuffed[T.hold] && eating && ['away', 'warn', 'look'].includes(T.st); T.act = can ? T.hold : '';
+  if (can) {
+    const k = T.hold, r = (k === 'cane' ? .5 : .78) * (HIDE[C0.id] || 1) * dt, d = Math.min(r, T.food); T.food -= d; T.hid += d; if (k === 'cane') T.dogAte += d; G.score += d * 260 * G.mult; T.full[k] += dt * (k === 'cane' ? .3 : .42); T.feed -= dt;
+    if (T.feed <= 0) { T.feed = .11; const m = morsels.find(m => m.t >= 1); if (m) { m.t = 0; m.k = k; } Snd.play('munch'); }
+    if (T.full[k] >= 1) { T.full[k] = 1; T.stuffed[k] = true; toast(k === 'cane' ? 'Babà è sazio!' : 'Il cugino è sazio!', k === 'cane' ? 'Prova col cugino' : 'Prova col cane'); Snd.play('burp'); }
+    if (k === 'cugino' && T.st === 'away' && T.t > .5 && rnd() < dt * lerp(.16, .34, h)) { go('warn', .6); T.fake = false; T.snitch = 1.4; Snd.play('mm'); }
+    if (T.st === 'look' && T.t > .13) return caught();
+  }
+  T.snitch = Math.max(0, T.snitch - dt);
+  if (eating && T.food <= .001 && T.st !== 'serve') { T.food = 0; if (T.clean) { G.mult = Math.min(8, G.mult + 1); G.panza = Math.max(0, G.panza - K.clean); G.score += 200 * G.mult; toast('Piatto pulito!', 'Punti ×' + G.mult + ', panza −' + K.clean + '%', 'good'); Snd.play('five'); } else { toast('Piatto finito', 'Pure troppo'); Snd.play('tok', 2); } T.lock = !!T.hold; T.act = ''; go('done', .9); }
+  // Nonna
+  if (T.st === 'away' && T.t > T.dur) { T.fake = T.tut >= 2 && T.n > 0 && rnd() < kk('fake'); go('warn', kk('warn') * (T.tut < 2 ? 1.5 : 1)); Snd.play('mm'); if (rnd() < .5) tSay(pick(TQ.warn), .7); if (T.tut === 1) hint(['', 'Lascia! Sta per girarsi!', '!']), T.tut = 2; }
+  else if (T.st === 'warn' && T.t > T.dur) { if (T.fake) { tSay(pick(TQ.fake), .9); goAway(); } else { if (T.rel && G.time - T.rel < .24) { G.score += 150 * G.mult; G.panza = Math.max(0, G.panza - K.pilo); toast('Pe’ nu pilo!', 'Panza −' + K.pilo + '%', 'good'); T.rel = 0; } go('look', kk('look') * rnd(.8, 1.25)); Snd.muffle(true); if (rnd() < .4) tSay(pick(TQ.look), 1.1); } }
+  else if (T.st === 'look') { if (T.food > 0) { T.chew = .2; T.food = Math.max(.02, T.food - dt * .13); addPanza(dt * kk('eat')); if (T.end) return; T.crunch = (T.crunch || 0) - dt; if (T.crunch <= 0) { T.crunch = .42; Snd.play('munch'); } } if (T.t > T.dur) { Snd.muffle(false); goAway(); } }
+  else if (T.st === 'serve' && T.t > T.dur) { P.squash = .2; crumbs(0, .95, -1.35, ['#ffcf4a', '#fff3d9'], 8, 1.6, .06, 1); goAway(); T.dur += .5; if (!T.tut) { T.tut = 1; hint(['', 'Tieni premuto a destra: ’o cane mangia', '']); hintT = 2.8; } }
+  else if (T.st === 'done' && T.t > T.dur) { if (T.asks.includes(T.n + 1)) { askNow(); } else serve(); }
+  else if (T.st === 'ask' && T.t > T.dur) answer(-1);
+  else if (T.st === 'bye' && T.t > T.dur) { if (T.zia) T.zia.visible = false; T.zia = null; serve(); }
+  if (T.st === 'ask') $('ask').style.setProperty('--v', clamp(1 - T.t / T.dur, 0, 1));
+  if (!T.end) tableHud();
+}
+function press(k) { if (G.state !== 'table') return; T.hold = k; if (!T.lock) T.rel = 0; }
+function release() { if (T.hold && !T.lock && T.st === 'warn' && !T.fake) T.rel = G.time; T.hold = ''; T.lock = false; }
+
+/* pose */
+function sit(C, x, f, o = {}) {
+  const t = G.time, R = C.root, sq = o.squash || 0, big = o.big || 1; R.position.set(x, 0, .12); R.rotation.set(0, o.ry || 0, 0); R.visible = true; C.body.rotation.set(o.lean || 0, 0, o.roll || 0); C.body.scale.set(1, 1, 1); C.body.position.set(0, .12 + f * .1 + Math.sin(t * 2.2 + x) * .012 + (o.y || 0), 0);
+  C.torso.scale.set(C.girth * lerp(1, 2.05, f) * (1 + sq * .3) * big, lerp(1, 1.32, f) * (1 - sq * .3) * lerp(1, big, .5), C.girth * lerp(1, 2.0, f) * (1 + sq * .3) * big); C.torso.position.set(0, .88 + f * .03, 0); C.skin.position.y = lerp(-.12, -.235, f); C.head.scale.setScalar(1 + f * .13); C.neck.position.y = 1.22 + f * .06 + (big - 1) * .3; const sp = f * .27 + (C.girth - 1) * .28;
+  C.arms.forEach(a => { a.a.position.x = a.s * (.27 + sp); const w = o.arm && o.arm[a.s]; a.a.rotation.set(...(w ? w[0] : [.75, 0, a.s * .3])); a.f.rotation.set(...(w ? w[1] : [.95, 0, a.s * -.3])); }); C.legs.forEach(l => { l.a.position.x = l.s * (.13 + f * .09); l.a.rotation.set(1.45, 0, 0); l.f.rotation.set(-1.4, 0, 0); });
+  C.head.rotation.set(o.hx || 0, o.hy || 0, o.hz || 0); C.hat.rotation.set(-.35, Math.sin(t * 2 + x) * .12, 0); C.cape.position.z = .2 + f * .16; const a = C.cape.geometry.attributes.position, p = C.cape0; for (let i = 0; i < a.count; i++) { const d = -p[i * 3 + 1]; a.setXYZ(i, p[i * 3], -d, d * .12); } a.needsUpdate = true;
+}
+function tableDraw(dt) {
+  nb = nr = 0; const t = G.time, end = G.state === 'tend', win = T.end === 'win', f = G.vis / 100, warnK = T.st === 'warn' ? Math.min(1, T.t / .16) : 0, look = T.st === 'look' && !end; P.squash = lerp(P.squash, 0, Math.min(1, dt * 9));
+  // Nonna ai fornelli o girata
+  const target = end ? 0 : look ? 0 : T.st === 'warn' ? Math.PI * lerp(1, .62, warnK) : T.st === 'serve' && T.t < .5 ? .3 : T.st === 'ask' || T.st === 'bye' ? .5 : Math.PI; T.rot = lerp(T.rot, target, Math.min(1, dt * (look ? 22 : 11)));
+  nonna.root.visible = true; nonna.root.position.set(-.8, .5, 2.75 - T.angry * .35 - (look ? .15 : 0)); nonna.root.scale.setScalar(1.12); nonna.root.rotation.y = T.rot; animNonna(nonna, dt, 'stand'); nonna.body.rotation.x = look ? -.16 - T.angry * .12 : 0; const away = T.rot > 2; if (away) { nonna.arms[1].a.rotation.set(1.35, 0, -.15 + Math.sin(t * 5) * .25); nonna.arms[0].a.rotation.set(.9, 0, .5); } else if (look && !T.angry) { nonna.arms[0].a.rotation.set(.35, 0, -.9); nonna.arms[1].a.rotation.set(1.9, 0, .2); } nonna.head.rotation.y = T.st === 'warn' ? -.5 * warnK : 0;
+  if (away && rnd() < .25) spark(-1.05 + rnd(-.3, .3), 2.1, 3.7, rnd(-.1, .1), rnd(.4, .9), 0, '#8a7a88', 1.1, .7);
+  // chi gioca
+  const big = T.end === 'burst' ? lerp(1, 1.5, smooth(T.endT / .9)) * (1 + Math.sin(T.endT * 22) * .04 * Math.max(0, 1 - T.endT)) : 1, act = T.act && !end; let arm = null, hx = 0, hy = 0, y = 0;
+  if (win) { arm = {}; for (const s of [-1, 1]) arm[s] = [[0, 0, s * (2.6 + Math.sin(t * 11) * .2)], [0, 0, 0]]; y = Math.abs(Math.sin(t * 6)) * .16; }
+  else if (act) { const s = T.act === 'cane' ? -1 : 1; arm = { [s]: [[.75, 0, s * (1.0 + Math.sin(t * 24) * .22)], [.25, 0, 0]] }; hy = s * -.18 + Math.sin(t * 7) * .1; hx = -.12; }
+  else if (T.chew > 0) { const k = (Math.sin(t * 9) + 1) / 2; arm = { 1: [[lerp(.8, 1.35, k), 0, -.15], [lerp(.8, 2.0, k), 0, -.5]] }; hx = .1 + Math.sin(t * 18) * .05; }
+  else if (T.st === 'ask') hy = .5;
+  sit(hero, 0, f, { squash: P.squash, big, arm, hx, hy, y }); blob(0, .1, 1.7); blob(1.3, .1, 1.5); blob(.35, -1.4, 4.6, 2.2);
+  // il cugino
+  const cf = .12 + T.full.cugino * .5, ce = T.act === 'cugino' && !end, spy = T.snitch > 0; sit(heroes[T.cug], 1.3, cf, { ry: -.18, hx: ce ? .1 + Math.sin(t * 20) * .07 : 0, hy: spy ? -.9 : ce ? .35 : Math.sin(t * .7) * .3, arm: spy ? { '-1': [[1.2, 0, -1.9], [.2, 0, 0]] } : null }); if (T.snitch > 1.36) { cugSay('Nonnaaa! Guarda!'); }
+  // Babà
+  const eat = T.act === 'cane' && !end; dog.root.position.set(aspect < .8 ? -.98 : -1.75, 0, -2.45); dog.root.rotation.y = aspect < .8 ? -.25 : -.45; dog.root.scale.setScalar(1.05); dog.body.scale.set(1 + T.full.cane * .32, 1, 1 + T.full.cane * .22); dog.body.position.y = eat ? Math.abs(Math.sin(t * 13)) * .05 : 0; dog.tail.rotation.y = Math.sin(t * (eat ? 26 : T.stuffed.cane ? 2 : 9)) * .7; dog.head.rotation.set(T.stuffed.cane ? -.25 : eat ? .28 + Math.sin(t * 20) * .1 : .12, T.stuffed.cane ? 0 : -.35, T.stuffed.cane ? Math.sin(t * 2) * .12 : 0); dog.jaw.rotation.x = eat ? -.25 - Math.abs(Math.sin(t * 18)) * .45 : -.12 - Math.abs(Math.sin(t * 5)) * .1; dog.ears.forEach(e => e.rotation.z = e.s * (.12 + Math.abs(Math.sin(t * (eat ? 13 : 2))) * .3)); blob(dog.root.position.x, -2.4, 1.2);
+  // piatto
+  let px = 0, py = .97, pz = -1.38, sc = 1.02; if (T.st === 'serve') { const k = clamp(T.t / .62, 0, 1); px = lerp(-.8, 0, k); pz = lerp(2.3, -1.38, k); py = lerp(2.0, .97, k) + Math.sin(k * Math.PI) * 1.5; const w = clamp((T.t - .62) / .25, 0, 1); sc *= 1 + Math.sin(w * Math.PI) * .16; }
+  const vis = T.n >= 0 && T.n < MENU.length && T.st !== 'ask' && T.st !== 'bye' && !win && !(T.st === 'done' && T.t > .6); plateM.visible = vis; foodM.visible = vis && T.food > .03; plateM.position.set(px, py, pz); plateM.scale.setScalar(sc); const fs = Math.cbrt(Math.min(3.4, T.food) / 1.25) * sc; foodM.position.set(px, py + (fs - 1) * .02, pz); foodM.scale.set(fs * 1.05, fs * lerp(.8, 1.15, clamp(T.food / 1.6, 0, 1)), fs * 1.05); plateM.rotation.y = foodM.rotation.y = T.st === 'serve' ? T.t * 6 : 0;
+  for (const m of morsels) { if (m.t >= 1) { m.visible = false; continue; } m.t += dt * 3; const d = m.k === 'cane', k = Math.min(1, m.t), ex = d ? dog.root.position.x + .06 : 1.26, ey = d ? .72 : 1.42, ez = d ? -2.8 : -.2; m.visible = true; m.position.set(lerp(0, ex, k), lerp(1.05, ey, k) + Math.sin(k * Math.PI) * .5, lerp(-1.4, ez, k)); m.rotation.set(t * 9, t * 7, 0); }
+  // la zia che chiede
+  if (T.zia) { const z = T.zia, k = T.st === 'bye' ? 1 - smooth(T.t / .6) : smooth(T.t / .4), a = t; z.position.set(lerp(-3.4, -1.3, k), Math.abs(Math.sin(a * 5)) * .05, -.1); z.rotation.set(0, Math.PI - .35, Math.sin(a * 4) * .05); z.arms.forEach(A => A.rotation.set(-1.0 + Math.sin(a * 5) * .15, 0, A.s * .5)); blob(z.position.x, -.1, 1.5); }
+  if (nonnaSay.visible) { sayT -= dt; if (sayT <= 0) nonnaSay.visible = false; if (T.sayCug > 0) nonnaSay.position.set(aspect < .8 ? .72 : 1.2, 2.2, -.3); else nonnaSay.position.set(aspect < .8 ? -.45 : -.8, 2.5, 2.2); nonnaSay.scale.setScalar(T.sayCug > 0 ? .75 : 1); nonnaSay.quaternion.copy(cam.quaternion); } T.sayCug = Math.max(0, (T.sayCug || 0) - dt);
+  $('eye').style.opacity = look ? .95 : T.st === 'warn' && !end ? .4 * warnK : 0; $('eye').classList.toggle('w', T.st === 'warn');
+  // camera
+  const pt = aspect < .8, z = pt ? lerp(-9.5, -7.6, clamp((aspect - .45) / .25, 0, 1)) : -6.3; cam.position.set(Math.sin(t * .3) * .12 + (end ? Math.sin(t * .5) * .4 : 0), pt ? 3.0 : 2.7, z + (end ? 1 : 0)); if (shake > 0) { cam.position.x += rnd(-1, 1) * shake * .2; cam.position.y += rnd(-1, 1) * shake * .2; } const low = !pt && innerHeight < 560, fv = pt ? 44 : low ? 46 : 40; if (cam.fov !== fv) { cam.fov = fv; cam.updateProjectionMatrix(); } cam.lookAt(pt ? .12 : 0, pt ? (end ? lerp(1.32, .35, smooth((T.endT - 1.2) / 1.2)) : 1.32) : low ? 1.55 : 1.4, 0);
+  particles(dt);
+}
+function cugSay(t) { if (T.sayCug > 0) return; nonnaSays(t, 1.2); T.sayCug = 1.2; }
+function tableFrame(dt) {
+  if (G.state === 'table') tableStep(dt);
+  else { const e = T.endT; T.endT += dt; G.time += dt; shake = Math.max(0, shake - dt * 1.4); if (T.end === 'burst') { G.vis = lerp(G.vis, 100, dt * 5); if (e < .95 && T.endT >= .95) { shake = calm ? 0 : .7; crumbs(0, 1.1, -.6, ['#ffcf4a', '#fff3d9', '#d7263d', '#fff'], 60, 6, .12, 3); burst(0, 1.1, -.6, '#ffcf4a', 60, 7, .45); buzz(180); tSay('E ’a frutta secca?!', 60); } } else if (rnd() < dt * 7) crumbs(rnd(-2, 2), 3.6, rnd(-1.5, .5), BULB, 10, 2, .1, 0); if (!T.shown && T.endT > 2.7) { T.shown = true; tableBill(); } }
+  tableDraw(dt); timers(dt);
+}
+const RANKT = [[15, 'Fantasma d’ ’a tavulata'], [35, 'Mano lesta, faccia tosta'], [60, 'Complice d’ ’o cane'], [85, 'Ha salvato la faccia, non la cinta'], [101, 'Miracolato di Natale|Miracolata di Natale']];
+function tableBill() {
+  const w = T.end === 'win', f = Math.round(G.panza), bonus = w ? 3000 + (100 - f) * 50 : 0; fillBill({ w, tot: Math.floor(G.score) + bonus, key: 'bestT', title: w ? 'Te si’ aizato!|Te si’ aizata!' : 'Aggia scuppià!', sub: w ? RANKT.find(r => f <= r[0])[1] : `Hai ceduto al piatto ${T.n + 1} di ${MENU.length}. Babà ti ringrazia.`,
+    lines: [['Piatti superati', (w ? MENU.length : T.n) + ' su ' + MENU.length], ['Mangiato da Babà', Math.round(T.dogAte / Math.max(.01, T.hid) * 100) + '%'], ['Volte che Nonna t’ha visto|Volte che Nonna t’ha vista', T.beck], ['Zie sistemate', T.zieOk + ' su ' + T.zie], ['Panza finale', f + '%'], ...(w ? [['Mancia di Nonna', '+' + bonus.toLocaleString('it-IT')]] : [])], note: w ? 'Nonna crede che hai mangiato tutto. Domani raddoppia.' : 'Coperto, pane e sensi di colpa inclusi.' });
+}
+function tableInit() {
+  const el = $('stage'), side = e => e.clientX < innerWidth / 2 ? 'cugino' : 'cane'; let id = null;
+  el.addEventListener('pointerdown', e => { if (G.state !== 'table' || e.target.closest('button')) return; id = e.pointerId; press(side(e)); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerId === id) { id = null; release(); } }); addEventListener('blur', release);
+  addEventListener('keydown', e => { if (G.state !== 'table' || e.repeat) return; if (T.st === 'ask') { if (e.key === '1') answer(0); if (e.key === '2') answer(1); return; } const k = { ArrowLeft: 'cugino', a: 'cugino', ArrowRight: 'cane', d: 'cane', ' ': 'cane' }[e.key]; if (k && !e.target.closest?.('button')) { e.preventDefault(); press(k); } });
+  addEventListener('keyup', e => { if (['ArrowLeft', 'ArrowRight', ' ', 'a', 'd'].includes(e.key)) release(); });
+  $('a1').onclick = () => answer(0); $('a2').onclick = () => answer(1); $('table').onclick = () => start('table');
+}
 
 /* ───────────────────────── GIOCO ───────────────────────── */
 const $ = id => document.getElementById(id);
@@ -5028,7 +5226,7 @@ function nonnaSays(t, d = 2) { const b = bubble(g(t)); nonnaSay.geometry = b.ge;
 
 /* stato */
 const G = { state: 'title', mode: 'story', dist: 0, time: 0, speed: 0 };
-const save = { best: store.get('best', 0), bestE: store.get('bestE', 0), done: store.get('done', false), seen: store.get('seen', false) }; Snd.music = store.get('music', true); Snd.fx = store.get('fx', true);
+const save = { best: store.get('best', 0), bestE: store.get('bestE', 0), bestT: store.get('bestT', 0), done: store.get('done', false), seen: store.get('seen', false) }; Snd.music = store.get('music', true); Snd.fx = store.get('fx', true);
 let objs = [], P = {}, camPose = { p: new V3(1.5, 1.35, -4.6), l: new V3(-.1, 1.15, 1.5) }, shake = 0, timeScale = 1;
 
 function clearObjs() { for (const o of objs) scene.remove(o.m); objs = []; }
@@ -5133,23 +5331,28 @@ function take(o) {
 function finish(kind) { G.end = kind; G.state = 'end'; G.endT = 0; G.shown = false; P.slide = 0; for (const e of ['toast', 'hint', 'pop', 'card']) $(e).hidden = true; $('hud').classList.add('off'); Snd.mode = kind === 'win' ? 'run' : 'idle'; if (kind === 'burst') Snd.play('burst'); if (kind === 'caught') Snd.play('lose'); if (kind === 'win') { Snd.play('bell'); Snd.play('five'); } for (const o of objs) if (o.z > -14) o.dead = true; }
 
 const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone|La fuggitiva del cenone'], [50, 'Nu bravo guaglione|Na brava guagliona'], [70, '’Na bona furchetta'], [101, 'Miracolato di Natale|Miracolata di Natale']];
-function bill() {
-  const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0, tot = Math.floor(G.score) + bonus, key = G.mode === 'story' ? 'best' : 'bestE', rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); if (w) store.set('done', save.done = true);
-  $('bt').textContent = w ? g('Si’ asciuto vivo!|Si’ asciuta viva!') : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!';
-  $('bs').textContent = w ? g(RANKS.find(r => f <= r[0])[1]) : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : g('Nonna t’ha acchiappato |Nonna t’ha acchiappata ') + (G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto'));
-  const L = [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%']]; if (w) L.push(['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]);
-  $('bl').innerHTML = L.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
-  $('bn').textContent = w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.'; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
+function fillBill({ w, tot, key, title, sub, lines, note }) {
+  const rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); $('bt').textContent = g(title); $('bs').textContent = g(sub);
+  $('bl').innerHTML = lines.map(([a, b]) => `<li><span>${g(a)}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
+  $('bn').textContent = note; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
 }
-function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); reset(mode); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
-function pause() { if (G.state !== 'run') return; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
-function resume() { G.state = 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
-function home() { reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
+function bill() {
+  const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0; if (w) store.set('done', save.done = true);
+  const where = G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto');
+  fillBill({ w, tot: Math.floor(G.score) + bonus, key: G.mode === 'story' ? 'best' : 'bestE', title: w ? 'Si’ asciuto vivo!|Si’ asciuta viva!' : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!',
+    sub: w ? RANKS.find(r => f <= r[0])[1] : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : `Nonna t’ha acchiappato ${where}|Nonna t’ha acchiappata ${where}`,
+    lines: [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%'], ...(w ? [['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]] : [])],
+    note: w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.' });
+}
+function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
+function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
+function resume() { G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
+function home() { if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
 let turn = 0;
 function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h.root.visible = i === who); $('hn').textContent = C0.name; $('hp').textContent = C0.perk; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === who)); }
 function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
 $('dots').innerHTML = CAST.map(() => '<i></i>').join(''); $('prev').onclick = () => choose(-1); $('next').onclick = () => choose(1);
-function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestE ? ' · Senza fine: ' + save.bestE.toLocaleString('it-IT') : '') : ''; }
+function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestT ? ' · A tavola: ' + save.bestT.toLocaleString('it-IT') : '') : save.bestT ? 'Record a tavola: ' + save.bestT.toLocaleString('it-IT') : ''; }
 function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); } }
 $('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
 $('mus').onclick = () => { Snd.music = !Snd.music; store.set('music', Snd.music); Snd.vol(); togg(); }; $('sfx').onclick = () => { Snd.fx = !Snd.fx; store.set('fx', Snd.fx); Snd.vol(); togg(); };
@@ -5283,15 +5486,17 @@ function present(dt) { // tutto ciò che si vede ma non decide
   sweep();
   if (end && G.end === 'win' && rnd() < dt * 3.2) { firework(rnd(-14, 14), rnd(5, 14), rnd(8, 26), 1); if (rnd() < .6) Snd.play('boom'); }
   if (G.state === 'run' && (G.stage === 3 || G.boss) && rnd() < dt * .7) firework(rnd(-34, -8), rnd(16, 28), rnd(-85, -65), 1.8);
-  // particelle
+  particles(dt); camera(dt);
+}
+function particles(dt) {
   for (let i = 0; i < NB; i++) { const p = BP[i]; if (p.l > 0) { p.l -= dt; p.vy -= 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.vz + (G.state === 'run' ? G.speed * .5 : 0)) * dt; if (p.y < .05) { p.y = .05; p.vy *= -.35; p.vx *= .7; } p.r += dt * 9; const s = p.l > 0 ? p.s * Math.min(1, p.l / p.m * 2) : 0; bits.setMatrixAt(i, tm.compose(tv.set(p.x, p.y, p.z), tq.setFromEuler(_e.set(p.r, p.r * .7, 0)), ts.set(s, s, s * .6))); } } bits.instanceMatrix.needsUpdate = true;
   for (let i = 0; i < NS; i++) if (SP.a[i] > 0) { const j = i * 3, l = SP.l[i]; SP.a[i] -= dt / l; SP.v[j + 1] -= SP.g[i] * dt; const dr = SP.z[i] > 1.5 ? 1 - dt * 1.3 : 1; for (let c = 0; c < 3; c++) { SP.v[j + c] *= dr; SP.p[j + c] += SP.v[j + c] * dt; } } for (const n of ['position', 'color', 'a', 'sz']) sg.attributes[n].needsUpdate = true;
-  blobs.count = nb; rings.count = nr; blobs.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true; rings.instanceColor.needsUpdate = true;
-  camera(dt);
+  blobs.count = nb; rings.count = nr; blobs.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true; if (rings.instanceColor) rings.instanceColor.needsUpdate = true;
 }
 function timers(dt) { for (const [n, id] of [['toastT', 'toast'], ['popT', 'pop'], ['cardT', 'card'], ['hintT', 'hint']]) { let v = { toastT, popT, cardT, hintT }[n]; if (v > 0 && (v -= dt) <= 0) $(id).hidden = true; if (n === 'toastT') toastT = v; else if (n === 'popT') popT = v; else if (n === 'cardT') cardT = v; else hintT = v; } }
 function step(dt) {
   if (G.state === 'pause') return;
+  if (G.state === 'table' || G.state === 'tend') return tableFrame(dt);
   if (G.state === 'title') { G.time += dt; G.speed = 8; G.dist += dt * 6.5; G.panza = 12; G.vis = 12; objs.length && clearObjs(); if (G.dist > 400) G.dist = 0; }
   else if (G.state === 'end') { const e = G.endT; G.endT += dt; G.time += dt; const v = G.end === 'win' ? 5 * Math.max(0, 1 - e / 1.2) + 0 : 8 * Math.max(0, 1 - e / .5); G.dist += v * dt; G.speed = Math.max(4, v); if (P.y > 0) P.y = Math.max(0, P.y - dt * 6); P.air = false; P.lt = 1; P.fromX = P.x; P.x = lerp(P.x, 0, Math.min(1, dt * 5)); P.lane = 1; P.squash = lerp(P.squash, 0, dt * 5);
     if (G.end === 'burst' && e < .95 && G.endT >= .95) { shake = calm ? 0 : .7; crumbs(P.x, 1.1, -.6, ['#ffcf4a', '#fff3d9', '#d7263d', '#fff'], 60, 7, .13, 3); burst(P.x, 1.1, -.6, '#ffcf4a', 60, 9, .5); buzz(180); } if (G.end !== 'win' && e < 1.1 && G.endT >= 1.1) nonnaSays(G.end === 'burst' ? 'E ’a frutta secca?!' : 'Mo’ accumminciammo!', 60); if (G.end === 'win' && e < 1.4 && G.endT >= 1.4) crumbs(0, 3, -.5, BULB, 90, 6, .14, 4);
@@ -5306,8 +5511,8 @@ let dpr = Math.min(2, devicePixelRatio || 1), slowN = 0; const dprMin = Math.min
 function size() { const w = innerWidth, h = innerHeight; aspect = w / h; ren.setPixelRatio(dpr); ren.setSize(w, h, false); cam.aspect = aspect; cam.updateProjectionMatrix(); sparksM.material.uniforms.k.value = h * dpr / 2 / Math.tan(cam.fov * Math.PI / 360) * .5; }
 addEventListener('resize', size); addEventListener('orientationchange', () => setTimeout(size, 300)); size();
 let last = 0; function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1000 || 0; last = now; if (document.hidden) return; if (raw > .026 && raw < .2) slowN++; else slowN = Math.max(0, slowN - .5); if (slowN > 70 && dpr > dprMin) { dpr = Math.max(dprMin, dpr - .35); slowN = 0; size(); } step(Math.min(.045, raw)); ren.render(scene, cam); }
-togg(); home(); step(.016); $('load').hidden = true;
-if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, choose, heroes, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);
+tableInit(); togg(); home(); step(.016); $('load').hidden = true;
+if (window.__TEST) Object.assign(window, { G, P, T, K, press, release, answer, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, choose, heroes, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);
 
 /* ───────────────────────── INSTALLAZIONE ─────────────────────────
    Android fuori da Chrome → schermata "Apri in Chrome"
@@ -5349,8 +5554,8 @@ if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause
 $('ver').onclick = async () => {
   $('info').hidden = false; let t = 'dalla rete';
   if (!location.protocol.startsWith('http')) t = 'aperta come file';
-  else try { const c = await caches.open('cenone-1.5'); if (await c.match('./')) t = 'pronta anche senza rete'; } catch (e) {}
-  $('vst').textContent = 'Versione 1.5 · ' + t;
+  else try { const c = await caches.open('cenone-1.6'); if (await c.match('./')) t = 'pronta anche senza rete'; } catch (e) {}
+  $('vst').textContent = 'Versione 1.6 · ' + t;
 };
 $('infok').onclick = () => $('info').hidden = true;
 

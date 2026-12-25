@@ -12,7 +12,9 @@ Su computer si usano le frecce; Esc mette in pausa.
 
 Si installa come app dal tasto nella schermata iniziale (su Android da Chrome, su iPhone da Safari) e poi funziona anche senza rete.
 
-Si può correre con Ciro, Nunzia, Zio Tonino o Pulcinella: ognuno ha un pregio e un difetto.
+Ci sono tre modalità: la fuga, la corsa senza fine e «Assettate!», dove si resta a tavola e si fa sparire il cibo quando Nonna è girata.
+
+Si può giocare con Ciro, Nunzia, Zio Tonino o Pulcinella: ognuno ha un pregio e un difetto.
 
 ## Modificarlo
 
