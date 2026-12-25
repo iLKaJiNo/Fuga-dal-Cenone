@@ -4,10 +4,12 @@ const store = { get(k, d) { try { const v = localStorage.getItem('fugacenone.' +
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
 
-const ZQ = ['Ma quando ti sposi?', 'E ’o posto fisso?', 'Quanto guadagni?', 'E ’nu figlio, quanno?', 'Te veco sciupato!', 'Vien’ ccà, fatte vasà!', 'T’aggio visto nascere!', 'E ’a fidanzata?', 'Comme si’ fatto gruosso!', 'Tuo cugino s’è laureato!', 'Nun me chiamme maje!', 'Ancora in affitto staje?', 'Te ricuorde ’e me?', 'Ma che lavoro è, ’o digitale?'];
-const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’a parmigiana!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!'] };
+// battute con due forme: maschile|femminile
+const g = s => { const [m, f] = s.split('|'); return f && C0.fem ? f : m; };
+const ZQ = ['Ma quando ti sposi?', 'E ’o posto fisso?', 'Quanto guadagni?', 'E ’nu figlio, quanno?', 'Te veco sciupato!|Te veco sciupata!', 'Vien’ ccà, fatte vasà!', 'T’aggio visto nascere!', 'E ’a fidanzata?|E ’o fidanzato?', 'Comme si’ fatto gruosso!|Comme si’ fatta grossa!', 'Tuo cugino s’è laureato!', 'Nun me chiamme maje!', 'Ancora in affitto staje?', 'Te ricuorde ’e me?', 'Ma che lavoro è, ’o digitale?'];
+const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’a parmigiana!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!|MAGNA, PICCERÈ!'] };
 const HITQ = { Z: 'M’ha fatt’ na capa tanta!', C: 'Maronna, ’o capitone!', E: 'Maronna, ’o capitone!', T: '’O servizio buono!', K: '’E mandarine!', B: 'Chi l’ha miso ccà?!', M: 'Vaje contromano!', L: '’E mutande d’ ’a nonna!' };
-const EATQ = ['Gnam. Tradito dalla forchetta.', 'E chi ’o digerisce, mo’?', 'Uno ne tira n’ato.', '’A cinta ha chiesto pietà.', 'Era pure buono, mannaggia.'];
+const EATQ = ['Gnam. Tradito dalla forchetta.|Gnam. Tradita dalla forchetta.', 'E chi ’o digerisce, mo’?', 'Uno ne tira n’ato.', '’A cinta ha chiesto pietà.', 'Era pure buono, mannaggia.'];
 
 // Schemi: 3 corsie | gettoni (o = a terra, a = ad arco sopra il salto). Ogni riga ha sempre almeno una via d'uscita.
 const ROWS = [
@@ -52,10 +54,11 @@ function burst(x, y, z, col, n = 20, pw = 4, size = .35) { for (let i = 0; i < n
 function firework(x, y, z, s = 1) { const c = pick(BULB), c2 = pick(BULB), n = 64; for (let i = 0; i < n; i++) { const a = Math.acos(1 - 2 * (i + .5) / n), b = i * 2.4, v = (i % 3 ? 11 : 6) * s; spark(x, y, z, Math.sin(a) * Math.cos(b) * v, Math.cos(a) * v, Math.sin(a) * Math.sin(b) * v, i % 3 ? c : c2, rnd(1.1, 1.8), 2.6 * s, 3.2); } spark(x, y, z, 0, 0, 0, '#fff', .25, 16 * s); }
 
 /* personaggi in scena */
-const ciro = makeCiro(), nonna = makeNonna(), ape = makeApe(), nonnaApe = makeNonna(), table = endTable();
-scene.add(ciro.root, nonna.root, ape, table); ape.add(nonnaApe.root); nonnaApe.root.position.set(.4, .8, .75); nonnaApe.root.rotation.y = Math.PI; ape.scale.setScalar(1.2); ape.visible = table.visible = false;
+const heroes = CAST.map(makeActor); let who = Math.max(0, CAST.findIndex(c => c.id === store.get('chi', 'ciro'))), hero = heroes[who], C0 = CAST[who];
+const nonna = makeNonna(), ape = makeApe(), nonnaApe = makeNonna(), table = endTable();
+scene.add(...heroes.map(h => h.root), nonna.root, ape, table); ape.add(nonnaApe.root); nonnaApe.root.position.set(.4, .8, .75); nonnaApe.root.rotation.y = Math.PI; ape.scale.setScalar(1.2); ape.visible = table.visible = false;
 const nonnaSay = new T3.Mesh(new T3.PlaneGeometry(.01, .01), MAT.halo); nonnaSay.visible = false; nonnaSay.renderOrder = 9; scene.add(nonnaSay); let sayT = 0;
-function nonnaSays(t, d = 2) { const b = bubble(t); nonnaSay.geometry = b.ge; nonnaSay.material = b.m; nonnaSay.visible = true; sayT = d; }
+function nonnaSays(t, d = 2) { const b = bubble(g(t)); nonnaSay.geometry = b.ge; nonnaSay.material = b.m; nonnaSay.visible = true; sayT = d; }
 
 /* stato */
 const G = { state: 'title', mode: 'story', dist: 0, time: 0, speed: 0 };
@@ -66,7 +69,7 @@ function clearObjs() { for (const o of objs) scene.remove(o.m); objs = []; }
 function reset(mode) {
   clearObjs(); $('bossbar').hidden = true; Object.assign(G, { state: 'run', mode, dist: 0, time: 0, speed: 11.5, panza: 0, vis: 0, threat: 1, threatHold: 1.2, score: 0, mult: 1, row: [], cinq: 0, ate: 0, dodged: 0, toks: 0, stage: -1, nextRow: 44, nextPan: 210, tut: 0, last: '', boss: 0, bossT: 0, shot: 0, shots: 0, wave: 0, caffe: 0, corno: false, inv: 0, slow: 0, endT: 0, end: '', lines: 0, lastNum: -1, hintsLeft: true });
   Object.assign(P, { lane: 1, x: 0, fromX: 0, lt: 1, y: 0, vy: 0, air: false, slide: 0, buf: 0, bufS: 0, squash: 0, flash: 0, changed: 9, tilt: 0 });
-  ape.visible = table.visible = false; ciro.root.visible = nonna.root.visible = true; ciro.root.rotation.set(0, 0, 0); ciro.torso.scale.setScalar(1); for (const [, m] of live) scene.remove(m); live.clear(); timeScale = 1; hudAll(); nonnaSays(pick(NQ.start), 2.2);
+  ape.visible = table.visible = false; wear(); nonna.root.visible = true; hero.root.rotation.set(0, 0, 0); hero.torso.scale.setScalar(1); for (const [, m] of live) scene.remove(m); live.clear(); timeScale = 1; hudAll(); nonnaSays(pick(NQ.start), 2.2);
 }
 
 /* ostacoli */
@@ -74,7 +77,7 @@ const laneX = l => (l - 1) * LANE;
 function put(t, lane, s, ex = {}) {
   let m; const o = { t, lane, s, x: laneX(lane), y: 0, age: rnd(6), ...ex };
   if (t === 'F' || t === 'H') { o.n = ex.n ?? Math.floor(rnd(8)); m = new T3.Mesh(foodGeo[o.n], MAT.actor); m.scale.setScalar(1.25); o.y = t === 'F' ? .72 : 1.72; }
-  else if (t === 'Z') { o.v = Math.floor(rnd(4)); m = makeZia(o.v); o.q = pick(ZQ); const b = bubble(o.q), bm = new T3.Mesh(b.ge, b.m); bm.position.set(0, 2.15, .1); bm.renderOrder = 8; bm.visible = false; m.add(bm); m.bub = bm; }
+  else if (t === 'Z') { o.v = Math.floor(rnd(4)); m = makeZia(o.v); o.q = g(pick(ZQ)); const b = bubble(o.q), bm = new T3.Mesh(b.ge, b.m); bm.position.set(0, 2.15, .1); bm.renderOrder = 8; bm.visible = false; m.add(bm); m.bub = bm; }
   else if (t === 'E') { m = makeEel(); o.ph = lane === 0 ? 0 : Math.PI; }
   else if (t === 'P') { m = new T3.Group(); m.add(new T3.Mesh(panaroGeo, MAT.actor)); const it = m.it = new T3.Mesh(itemGeo[o.k], MAT.actor); it.position.y = .12; it.scale.setScalar(1.15); m.add(it); o.y = 2.55; }
   else if (t === 'o') { let i; do i = Math.floor(rnd(NK.length)); while (i === G.lastNum); G.lastNum = i; o.i = i; m = makeToken(i); o.y = ex.y || .85; }
@@ -100,12 +103,13 @@ function direct() {
 
 /* comandi */
 function act(a) {
+  if (G.state === 'title' && $('ios').hidden && (a === 'left' || a === 'right')) return choose(a === 'left' ? 1 : -1);
   if (G.state !== 'run') return;
   if (a === 'left' || a === 'right') { const n = clamp(P.lane + (a === 'left' ? -1 : 1), 0, 2); if (n !== P.lane) { P.fromX = P.x; P.lane = n; P.lt = 0; P.changed = 0; Snd.play('lane'); } else P.tilt = a === 'left' ? .2 : -.2; }
   if (a === 'up') { if (P.air) P.buf = .18; else jump(); }
   if (a === 'down') { if (P.air) { P.vy = Math.min(P.vy, -15); P.bufS = .35; } else slide(); }
 }
-function jumpSpec() { const f = G.panza / 100, H = lerp(2.0, 1.45, f), T = lerp(.72, .64, f); return { g: 8 * H / T / T, v: 4 * H / T }; }
+function jumpSpec() { const f = G.panza / 100, H = lerp(2.0, 1.45, f) * C0.jump, T = lerp(.72, .64, f) * Math.sqrt(C0.jump); return { g: 8 * H / T / T, v: 4 * H / T }; }
 function jump() { const j = jumpSpec(); P.vy = j.v; P.g = j.g; P.air = true; P.slide = 0; P.squash = -.18; Snd.play('jump'); }
 function slide() { P.slide = .68; Snd.play('slide'); }
 {
@@ -115,7 +119,7 @@ function slide() { P.slide = .68; Snd.play('slide'); }
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => id = null);
   for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll,#lnk')) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', e => e.preventDefault());
-  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
+  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (G.state === 'title' && $('ios').hidden && (k === 'left' || k === 'right') && !e.target.closest?.('.sheet')) { e.preventDefault(); choose(k === 'left' ? -1 : 1); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
 }
 
 /* interfaccia */
@@ -134,7 +138,7 @@ function power() { const e = $('pw'); const t = G.caffe > 0 ? '’O ccafè!' : G
 
 /* eventi di gioco */
 function eat(o) {
-  G.ate++; G.panza = Math.min(100, G.panza + 15); G.inv = .45; P.squash = .35; P.gnam = .5; Snd.play('eat'); buzz(30); crumbs(P.x, P.y + 1.3, -.4, ['#ffcf4a', '#fff3d9', '#d7263d', '#2f9e4f'], 14, 2.5, .09, 1.5); toast(FOODS[o.n][1], pick(EATQ), 'bad'); hud();
+  G.ate++; G.panza = Math.min(100, G.panza + C0.food); G.inv = .45; P.squash = .35; P.gnam = .5; Snd.play('eat'); buzz(30); crumbs(P.x, P.y + 1.3, -.4, ['#ffcf4a', '#fff3d9', '#d7263d', '#2f9e4f'], 14, 2.5, .09, 1.5); toast(FOODS[o.n][1], g(pick(EATQ)), 'bad'); hud();
   if (G.panza >= 100) finish('burst');
 }
 function stumble(o) {
@@ -162,11 +166,11 @@ function take(o) {
 }
 function finish(kind) { G.end = kind; G.state = 'end'; G.endT = 0; G.shown = false; P.slide = 0; for (const e of ['toast', 'hint', 'pop', 'card']) $(e).hidden = true; $('hud').classList.add('off'); Snd.mode = kind === 'win' ? 'run' : 'idle'; if (kind === 'burst') Snd.play('burst'); if (kind === 'caught') Snd.play('lose'); if (kind === 'win') { Snd.play('bell'); Snd.play('five'); } for (const o of objs) if (o.z > -14) o.dead = true; }
 
-const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone'], [50, 'Nu bravo guaglione'], [70, '’Na bona furchetta'], [101, 'Miracolato di Natale']];
+const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone|La fuggitiva del cenone'], [50, 'Nu bravo guaglione|Na brava guagliona'], [70, '’Na bona furchetta'], [101, 'Miracolato di Natale|Miracolata di Natale']];
 function bill() {
   const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0, tot = Math.floor(G.score) + bonus, key = G.mode === 'story' ? 'best' : 'bestE', rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); if (w) store.set('done', save.done = true);
-  $('bt').textContent = w ? 'Si’ asciuto vivo!' : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!';
-  $('bs').textContent = w ? RANKS.find(r => f <= r[0])[1] : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : 'Nonna t’ha acchiappato ' + (G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto'));
+  $('bt').textContent = w ? g('Si’ asciuto vivo!|Si’ asciuta viva!') : G.end === 'burst' ? 'Aggia scuppià!' : 'Assettate e magna!';
+  $('bs').textContent = w ? g(RANKS.find(r => f <= r[0])[1]) : G.end === 'burst' ? 'Il bottone dei pantaloni è stato ritrovato a Pozzuoli.' : g('Nonna t’ha acchiappato |Nonna t’ha acchiappata ') + (G.mode === 'endless' ? `dopo ${Math.floor(G.dist)} metri.` : G.boss ? 'a un minuto da mezzanotte.' : `alle ${clock()}, durante il ${STAGES[G.stage].name.toLowerCase()}.`.replace('il antipasto', 'l’antipasto'));
   const L = [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%']]; if (w) L.push(['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]);
   $('bl').innerHTML = L.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
   $('bn').textContent = w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.'; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
@@ -175,7 +179,11 @@ function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; 
 function pause() { if (G.state !== 'run') return; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
 function resume() { G.state = 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
 function home() { reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
-function titleInfo() { $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestE ? ' · Senza fine: ' + save.bestE.toLocaleString('it-IT') : '') : ''; }
+let turn = 0;
+function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h.root.visible = i === who); $('hn').textContent = C0.name; $('hp').textContent = C0.perk; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === who)); }
+function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
+$('dots').innerHTML = CAST.map(() => '<i></i>').join(''); $('prev').onclick = () => choose(-1); $('next').onclick = () => choose(1);
+function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestE ? ' · Senza fine: ' + save.bestE.toLocaleString('it-IT') : '') : ''; }
 function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); } }
 $('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
 $('mus').onclick = () => { Snd.music = !Snd.music; store.set('music', Snd.music); Snd.vol(); togg(); }; $('sfx').onclick = () => { Snd.fx = !Snd.fx; store.set('fx', Snd.fx); Snd.vol(); togg(); };
@@ -207,8 +215,8 @@ function update(dt) {
     const st = stageAt(G.dist); if (st !== G.stage) { G.stage = st; const S = STAGES[st]; if (!G.boss) card(S.name, S.place, S.dish); Snd.up = [0, 0, 2, 3][st]; Snd.tempo = [1, 1.05, 1.09, 1.14][st]; }
     if (G.mode === 'story' && !G.boss && G.dist >= STORY) { G.boss = 1; G.bossT = 0; G.wave = 0; G.apeX = 0; G.apeZ = -60; G.shot = 2; ape.visible = true; $('bossbar').hidden = false; Snd.play('horn'); card('Ammazzacaffè', 'Nonna Assunta', 'Resisti fino a mezzanotte!'); }
     if (G.boss) bossStep(dt); else direct(); if (G.state !== 'run') return;
-    // Ciro
-    P.changed += dt; P.lt = Math.min(1, P.lt + dt / lerp(.15, .23, G.panza / 100)); P.x = lerp(P.fromX, laneX(P.lane), smooth(P.lt)); P.buf = Math.max(0, P.buf - dt); P.bufS = Math.max(0, P.bufS - dt);
+    // chi corre
+    P.changed += dt; P.lt = Math.min(1, P.lt + dt / (lerp(.15, .23, G.panza / 100) * C0.lane)); P.x = lerp(P.fromX, laneX(P.lane), smooth(P.lt)); P.buf = Math.max(0, P.buf - dt); P.bufS = Math.max(0, P.bufS - dt);
     if (P.air) { P.vy -= P.g * dt; P.y += P.vy * dt; if (P.y <= 0) { P.y = 0; P.air = false; P.squash = .14 + G.panza * .002; if (P.bufS) { P.bufS = 0; slide(); } else if (P.buf) { P.buf = 0; jump(); } else if (G.panza > 60) shake = calm ? 0 : Math.max(shake, .14); crumbs(P.x, .1, .1, ['#8a84a6', '#6d6480'], 4, 1.4, .07, .8); } }
     if (P.slide > 0) { P.slide -= dt; if (rnd() < .5) spark(P.x + rnd(-.3, .3), .1, .2, rnd(-1, 1), rnd(.5, 2), rnd(2, 6), '#ffd28a', .3, .16, 6); }
     if (G.caffe > 0) for (let i = 0; i < 2; i++) spark(P.x + rnd(-.4, .4), P.y + rnd(.2, 1.7), .4, 0, rnd(0, 1), rnd(6, 14), pick(['#ffd9a0', '#ff9a3c']), .4, .3);
@@ -242,11 +250,11 @@ function collide(dt) {
 function sweep() { objs = objs.filter(o => { const gone = o.dead || o.z > 9; if (gone) scene.remove(o.m); return !gone; }); }
 
 /* animazione dei personaggi */
-function animCiro(dt) {
-  const f = G.vis / 100, t = G.time, w = t * lerp(13, 10, f) * clamp(G.speed / 14, .75, 1.35), C = ciro, end = G.state === 'end', R = C.root;
+function animHero(dt) {
+  const f = G.vis / 100, t = G.time, w = t * lerp(13, 10, f) * clamp(G.speed / 14, .75, 1.35), C = hero, end = G.state === 'end', R = C.root;
   R.position.set(P.x, P.y, 0); const sq = P.squash, big = G.end === 'burst' && end ? lerp(1, 1.55, smooth(G.endT / .9)) * (1 + Math.sin(G.endT * 22) * .04 * Math.max(0, 1 - G.endT)) : 1;
-  C.torso.scale.set(lerp(1, 2.05, f) * (1 + sq * .3) * big, lerp(1, 1.32, f) * (1 - sq * .3) * lerp(1, big, .5), lerp(1, 2.15, f) * (1 + sq * .3) * big); C.torso.position.set(0, .88 + f * .03, -f * .1); C.skin.position.y = lerp(-.12, -.235, f); C.skin.scale.set(lerp(.9, .95, f), 1, lerp(.9, .95, f));
-  C.head.scale.setScalar(1 + f * .13); C.neck.position.y = 1.22 + f * .06 + (big > 1 ? (big - 1) * .3 : 0); const sp = f * .27; C.arms.forEach(a => a.a.position.x = a.s * (.27 + sp)); C.legs.forEach(l => l.a.position.x = l.s * (.13 + f * .09)); C.body.scale.set(1 + sq * .15, 1 - sq * .22, 1 + sq * .15);
+  C.torso.scale.set(C.girth * lerp(1, 2.05, f) * (1 + sq * .3) * big, lerp(1, 1.32, f) * (1 - sq * .3) * lerp(1, big, .5), C.girth * lerp(1, 2.15, f) * (1 + sq * .3) * big); C.torso.position.set(0, .88 + f * .03, -f * .1); C.skin.position.y = lerp(-.12, -.235, f); C.skin.scale.set(lerp(.9, .95, f), 1, lerp(.9, .95, f));
+  C.head.scale.setScalar(1 + f * .13); C.neck.position.y = 1.22 + f * .06 + (big > 1 ? (big - 1) * .3 : 0); const sp = f * .27 + (C.girth - 1) * .28; C.arms.forEach(a => a.a.position.x = a.s * (.27 + sp)); C.legs.forEach(l => l.a.position.x = l.s * (.13 + f * .09)); C.body.scale.set(1 + sq * .15, 1 - sq * .22, 1 + sq * .15);
   let bob = Math.abs(Math.sin(w)) * .09, lean = -.16, lr = 0; C.root.rotation.set(0, 0, 0);
   if (end && G.end === 'win' && G.endT > 1.2) { const j = Math.abs(Math.sin(G.endT * 6)); bob = j * .4; lean = 0; C.arms.forEach(a => { a.a.rotation.set(0, 0, a.s * (2.6 + Math.sin(G.endT * 12) * .2)); a.f.rotation.set(0, 0, 0); }); C.legs.forEach(l => { l.a.rotation.set(0, 0, l.s * j * .3); l.f.rotation.set(0, 0, 0); }); }
   else if (end && G.endT > .9 && G.end !== 'win') { lean = 0; bob = .12 + f * .22 + Math.sin(t * 2.2) * .012; C.arms.forEach(a => { a.a.rotation.set(.9, 0, a.s * .35); a.f.rotation.set(.8, 0, 0); }); C.legs.forEach(l => { l.a.rotation.set(1.45, 0, 0); l.f.rotation.set(-1.4, 0, 0); }); }
@@ -254,10 +262,11 @@ function animCiro(dt) {
   else if (P.air) { const u = clamp(P.vy / 8, -1, 1); bob = 0; C.legs.forEach(l => { l.a.rotation.set(l.s > 0 ? 1.15 : -.35, 0, 0); l.f.rotation.set(l.s > 0 ? -1.3 : -.9, 0, 0); }); C.arms.forEach(a => { a.a.rotation.set(-.2 + u * .4, 0, a.s * (1.3 + u * .5)); a.f.rotation.set(.4, 0, 0); }); }
   else { C.legs.forEach(l => { const a = Math.sin(w + (l.s > 0 ? 0 : Math.PI)); l.a.rotation.set(a * lerp(.95, .6, f), 0, 0); l.f.rotation.set(-Math.max(0, Math.cos(w + (l.s > 0 ? 0 : Math.PI))) * 1.35 - .15, 0, 0); }); C.arms.forEach(a => { const s = Math.sin(w + (a.s > 0 ? Math.PI : 0)); a.a.rotation.set(s * .9, 0, a.s * (.18 + f * .5)); a.f.rotation.set(1.35, 0, 0); }); }
   C.body.position.set(0, bob - lr * .42, 0); C.body.rotation.set(lean + lr * 1.15, 0, Math.sin(w) * lerp(.03, .09, f)); const vx = (laneX(P.lane) - P.x); C.root.rotation.z = clamp(-vx * .16, -.3, .3) + P.tilt; C.root.rotation.y = clamp(-vx * .22, -.45, .45);
+  if (G.state === 'title') { turn *= Math.max(0, 1 - dt * 6); C.root.rotation.y += turn * Math.PI * 1.2; }
   C.head.rotation.set(-lean * .7 - lr * .75, Math.sin(w * .5) * .06, 0); C.hat.rotation.set(-.35 + Math.sin(w * 2) * .16 - clamp(P.vy * .05, -.5, .5) * (P.air ? 1 : 0), Math.sin(w) * .25, 0);
   R.visible = !(G.state === 'run' && G.inv > .5 && G.caffe <= 0 && Math.floor(t * 14) % 2);
   // tovagliolo
-  const a = C.cape.geometry.attributes.position, o = C.cape0, lift = end && G.endT > .9 ? .1 : G.state === 'title' ? .8 : .72; for (let i = 0; i < a.count; i++) { const x = o[i * 3], d = -o[i * 3 + 1], k = d / .78; const wv = Math.sin(t * 15 - k * 5 + x * 4) * .07 * k; a.setXYZ(i, x * (1 + k * .35), -d * Math.cos(lift * (.4 + k * .6)) + wv, d * Math.sin(lift * (.4 + k * .6)) + wv * .6 + Math.abs(x) * -.18 * (1 - k)); } a.needsUpdate = true; C.cape.geometry.computeVertexNormals(); C.cape.position.z = .2 + f * .16;
+  const a = C.cape.geometry.attributes.position, o = C.cape0, lift = end && G.endT > .9 ? .1 : G.state === 'title' ? .8 : .72; for (let i = 0; i < a.count; i++) { const x = o[i * 3], d = -o[i * 3 + 1], k = d / .78; const wv = Math.sin(t * 15 - k * 5 + x * 4) * .07 * k; a.setXYZ(i, x * (1 + k * .35), -d * Math.cos(lift * (.4 + k * .6)) + wv, d * Math.sin(lift * (.4 + k * .6)) + wv * .6 + Math.abs(x) * -.18 * (1 - k)); } a.needsUpdate = true; C.cape.geometry.computeVertexNormals(); C.cape.position.z = .2 + f * .16 + (C.girth - 1) * .12;
   C.shield.visible = !!G.corno && !end; if (G.corno) { C.shield.position.set(Math.cos(t * 3) * .95, 1.35 + Math.sin(t * 5) * .1, Math.sin(t * 3) * .7); C.shield.rotation.y = t * 4; }
 }
 function animNonna(N, dt, mode) { const t = G.time, w = t * 11; if (mode === 'run') { N.legs.forEach(l => l.a.rotation.x = Math.sin(w + (l.s > 0 ? 0 : Math.PI)) * .8); N.body.position.y = Math.abs(Math.sin(w)) * .1; N.body.rotation.set(-.14, 0, Math.sin(w) * .07); N.arms[0].a.rotation.set(1.6 + Math.sin(w) * .3, 0, -.2); N.arms[1].a.rotation.set(2.1 + Math.sin(t * 9) * .55, 0, .15); } else if (mode === 'throw') { const k = G.throwA = Math.max(0, (G.throwA || 0) - dt * 2.6); N.body.position.y = Math.abs(Math.sin(t * 7)) * .05; N.arms[0].a.rotation.set(.7 + Math.sin(k * Math.PI) * 2.1, 0, -.3); N.arms[1].a.rotation.set(1.9 + Math.sin(t * 8) * .4, 0, .3); N.body.rotation.set(Math.sin(k * Math.PI) * -.25, 0, Math.sin(t * 5) * .05); } else { N.legs.forEach(l => l.a.rotation.x = 0); N.body.position.y = Math.abs(Math.sin(t * 4)) * .05; N.body.rotation.set(0, 0, Math.sin(t * 4) * .05); N.arms[0].a.rotation.set(1.2, 0, .3); N.arms[1].a.rotation.set(2 + Math.sin(t * 7) * .35, 0, .2); } N.head.rotation.z = Math.sin(t * 5) * .06; }
@@ -271,18 +280,18 @@ function scenery(dt) {
 }
 function camera(dt) {
   const pt = aspect < .8, nar = clamp(1 - aspect, 0, .6); let fov = lerp(52, 66, nar / .55), k = Math.min(1, dt * 3.2);
-  if (G.state === 'title') { const a = Math.sin(G.time * .35) * .35; cp.set((pt ? .9 : 1.3) + a, 1.2, pt ? -5.6 : -4.6); cl.set(pt ? .5 : 1.7, pt ? 1.6 : 1.25, 1); fov = pt ? 58 : 46; k = 1; }
+  if (G.state === 'title') { const a = Math.sin(G.time * .35) * .35; cp.set((pt ? .9 : 1.3) + a, 1.2, pt ? -5.6 : -4.6); cl.set(pt ? .5 : 1.7, pt ? 1.6 : 1.25, 1); fov = pt ? 58 : 46; k = 1; if (pt) cl.y -= clamp((760 - innerHeight) / 260, 0, 1) * .55; else if (innerHeight < 560) { cl.x = -1.5; cl.y = 1.75; } }
   else if (G.state === 'end' && G.endT > .5) { const a = Math.sin(G.time * .4) * .5; cp.set(P.x * .5 + a, G.end === 'win' ? 1.5 : 2.35, pt ? -7.4 : -5.6); cl.set(P.x * .5, pt ? .1 : .9, 0); k = Math.min(1, dt * 2.6); fov = 56; }
   else { const c = G.caffe > 0 ? 1 : 0; const fx = pt ? .84 : .62; cp.set(P.x * fx, 3.75 + P.y * .22, 6.1 + c * .4); cl.set(P.x * (pt ? .8 : .78), 1.25 + P.y * .25, -6.5); fov += c * 9; k = Math.min(1, dt * (G.time < 1.6 ? 3.4 : 11)); }
   if (camPose.snap) { k = 1; camPose.snap = false; }
   camPose.p.lerp(cp, k); camPose.l.lerp(cl, k); if (Math.abs(cam.fov - fov) > .05) { cam.fov = lerp(cam.fov, fov, Math.min(1, dt * 5)); cam.updateProjectionMatrix(); }
-  // passando da davanti a dietro la camera gira attorno a Ciro invece di attraversarlo
+  // passando da davanti a dietro la camera gira attorno a chi corre invece di attraversarlo
   cam.position.copy(camPose.p); const r = Math.hypot(cam.position.x - P.x, cam.position.z); if (r < 3.2) { cam.position.x += Math.sqrt(3.2 * 3.2 - Math.min(10, cam.position.z ** 2)) * .9; cam.position.y += (3.2 - r) * .4; }
   if (shake > 0) { cam.position.x += rnd(-1, 1) * shake * .28; cam.position.y += rnd(-1, 1) * shake * .28; } cam.lookAt(camPose.l); sky.position.copy(cam.position);
 }
 function present(dt) { // tutto ciò che si vede ma non decide
   nb = nr = 0; const t = G.time, end = G.state === 'end';
-  placeChunks(); scenery(dt); animCiro(dt); blob(P.x, .05 - (end ? .1 : 0), lerp(1.1, 1.9, G.vis / 100) * (1 - P.y * .16));
+  placeChunks(); scenery(dt); animHero(dt); blob(P.x, .05 - (end ? .1 : 0), lerp(1.1, 1.9, G.vis / 100) * (1 - P.y * .16));
   // Nonna
   const front = G.state === 'title'; let nv = true;
   if (front) { nonna.root.position.set(1.15, 0, 2.1 + Math.sin(t * .8) * .25); nonna.root.rotation.y = .1; animNonna(nonna, dt, 'run'); }
@@ -332,4 +341,4 @@ function size() { const w = innerWidth, h = innerHeight; aspect = w / h; ren.set
 addEventListener('resize', size); addEventListener('orientationchange', () => setTimeout(size, 300)); size();
 let last = 0; function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1000 || 0; last = now; if (document.hidden) return; if (raw > .026 && raw < .2) slowN++; else slowN = Math.max(0, slowN - .5); if (slowN > 70 && dpr > dprMin) { dpr = Math.max(dprMin, dpr - .35); slowN = 0; size(); } step(Math.min(.045, raw)); ren.render(scene, cam); }
 togg(); home(); step(.016); $('load').hidden = true;
-if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);
+if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause, ren, scene, cam, put, save, STORY, objsRef: () => objs, putR: putRow, chunks, choose, heroes, HX, TOP, BOT, laneX, camPose, home, stageAt }); else requestAnimationFrame(frame);

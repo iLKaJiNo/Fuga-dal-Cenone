@@ -127,30 +127,58 @@ const SKIN = '#f3b98c', SKIN2 = '#e08f6a';
 function eyes(b, y, z, dx, r, ink = '#2a1420') { for (const s of [-1, 1]) { b.ball('#fffdf6', s * dx, y, z, r, r * 1.25, r * .5); b.ball(ink, s * dx, y - r * .1, z - r * .38, r * .52, r * .7, r * .3, { d: 8 }); } }
 function pivot(parent, x, y, z) { const g = new T3.Group(); g.position.set(x, y, z); parent.add(g); return g; }
 
-function makeCiro() {
-  const R = new T3.Group(), body = pivot(R, 0, 0, 0), C = { root: R, body };
-  C.torso = pivot(body, 0, .86, 0);
-  C.torso.add(mk(b => {
-    b.ball('#d7263d', 0, 0, 0, .3, .35, .25, { d: 24 });
-    // maglione natalizio
+const brows = (b, col, y = .118, tilt = -.18, w = .1) => { for (const s of [-1, 1]) b.box(col, s * .095, y, -.222, w, .028, .03, { rz: s * tilt }); };
+const mouth = b => { b.ball('#7a2230', 0, -.125, -.205, .06, .035, .03); b.ball('#fff', 0, -.112, -.216, .045, .013, .02); };
+const nose = (b, r = .045, c = SKIN2) => b.ball(c, 0, -.04, -.245, r, r * .9, r * .9);
+const hoop = (b, c, y, R, r = .022) => b.tor(c, 0, y, 0, R, r, { rx: Math.PI / 2, sy: .83 });
+// Il cast. lane = tempo per cambiare corsia, jump = altezza del salto, food = panza per piatto
+const CAST = [
+  { id: 'ciro', name: 'Ciro', perk: 'Equilibrato. Per quanto può esserlo un nipote.', lane: 1, jump: 1, food: 15,
+    shirt: '#d7263d', sleeve: '#c01f35', cuff: '#fff3d9', pants: '#2f6f9f', shoe: '#fffaf0', sole: '#d7263d',
+    torso: b => {
     b.tor('#fff3d9', 0, .1, 0, .283, .022, { rx: Math.PI / 2, sy: .83 }); b.tor('#1f8a5b', 0, .03, 0, .297, .022, { rx: Math.PI / 2, sy: .83 }); b.tor('#fff3d9', 0, -.04, 0, .297, .022, { rx: Math.PI / 2, sy: .83 });
     for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; b.ball('#fff3d9', Math.cos(a) * .285, -.13, Math.sin(a) * .238, .022, .03, .02, { d: 6 }); }
+    },
+    head: b => { brows(b, '#4a2716'); b.ball('#4a2716', 0, .02, .045, .258, .25, .225, { d: 18 }); nose(b); mouth(b); b.tor('#fffaf0', 0, .165, .02, .225, .062, { rx: Math.PI / 2 - .12 }); b.lathe('#d7263d', 0, .17, .02, [[.235, 0], [.225, .09], [.16, .2], [.08, .27], [0, .29]], { rx: .12 }); },
+    swing: b => { b.cap('#d7263d', 0, .02, .08, .085, .14, { rx: 1.2 }); b.cap('#c01f35', 0, -.03, .22, .06, .12, { rx: 1.8 }); b.ball('#fffaf0', 0, -.09, .32, .085); } },
+  { id: 'nunzia', name: 'Nunzia', fem: true, perk: 'Svelta: cambia corsia in un lampo. Ma ’e struffole ’a tentano.', lane: .68, jump: 1, food: 17,
+    shirt: '#128a86', sleeve: '#0e726f', cuff: '#ffcf4a', pants: '#5b2d6e', shoe: '#ffcf4a', sole: '#fffaf0',
+    torso: b => { hoop(b, '#ffcf4a', .1, .283); hoop(b, '#fff3d9', -.13, .283); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; b.ball(i % 2 ? '#ff8fa3' : '#fff3d9', Math.cos(a) * .3, -.015, Math.sin(a) * .25, .032, .032, .02, { d: 7 }); } },
+    head: b => { brows(b, '#241019', .125, .1, .085); nose(b, .036); b.ball('#c4233c', 0, -.125, -.212, .055, .032, .03); b.ball('#fff', 0, -.115, -.232, .036, .01, .015);
+      for (const s of [-1, 1]) { b.box('#241019', s * .15, .075, -.215, .055, .016, .02, { rz: s * .5 }); b.tor('#ffcf4a', s * .265, -.115, .01, .035, .01, { ry: Math.PI / 2 }); }
+      b.ball('#2b141d', 0, .045, .05, .275, .255, .235, { d: 18 }); for (let i = 0; i < 15; i++) { const a = i / 14 * Math.PI; b.ball('#2b141d', Math.cos(a) * .265, -.02 + Math.sin(a) * .25, -.045 + Math.sin(a * 3) * .02, .075, .075, .08, { d: 9 }); }
+      b.tor('#d7263d', 0, .02, .02, .285, .024, { arc: Math.PI }); for (const s of [-1, 1]) { b.push(s * .13, .29, .02, { rz: s * -.35 }); b.cap('#a86a32', 0, .1, 0, .025, .2); b.cap('#a86a32', s * .06, .13, 0, .02, .09, { rz: s * -.9 }); b.cap('#a86a32', s * -.03, .2, 0, .018, .06, { rz: s * .7 }); b.pop(); } },
+    swingAt: [0, .1, .24], swing: b => { b.tor('#ffcf4a', 0, 0, .03, .07, .03); b.ball('#2b141d', 0, -.05, .13, .12, .12, .12); b.ball('#2b141d', 0, -.19, .19, .115, .14, .11); b.ball('#2b141d', 0, -.34, .2, .085, .12, .08); b.ball('#2b141d', 0, -.46, .18, .045, .07, .045); } },
+  { id: 'tonino', name: 'Zio Tonino', perk: 'Stommaco ’e fierro: ingrassa meno. Però zompa poco.', lane: 1, jump: .93, food: 10, girth: 1.18,
+    shirt: '#2e6b3f', sleeve: '#f4ecdc', shirt2: '#fffaf0', cuff: '#d9cdb8', pants: '#5a4636', shoe: '#6b2f1c', sole: '#2a1420',
+    torso: b => { b.ball('#fffaf0', 0, .13, -.1, .15, .2, .165); for (let i = 0; i < 3; i++) b.ball('#ffcf4a', 0, -.06 - i * .085, -.248 + i * i * .012, .02, .02, .015, { d: 7 }); for (const s of [-1, 1]) b.rbox('#245532', s * .15, -.12, -.205, .11, .03, .03, .012, { ry: s * -.5 }); b.box('#ffcf4a', .1, -.09, -.235, .1, .012, .012, { rz: .4 }); },
+    head: b => { brows(b, '#8d8a96', .12, .16, .11); nose(b, .068, '#e2604e'); for (const s of [-1, 1]) { b.ball('#a9a6b4', s * .06, -.105, -.232, .075, .034, .035, { rz: s * .3 }); b.ball('#a9a6b4', s * .13, -.09, -.21, .035, .022, .025, { rz: s * -.5 }); b.ball('#a9a6b4', s * .215, .02, .05, .07, .12, .13); b.rbox('#d7263d', s * .07, -.235, -.21, .1, .085, .04, .015, { rz: s * .2 }); } b.ball('#a9a6b4', 0, 0, .1, .235, .19, .17); b.ball('#a01c30', 0, -.235, -.225, .028, .028, .028);
+      b.ball('#7a5c3e', 0, .17, .02, .285, .12, .275, { d: 18 }); b.ball('#8d6c4a', 0, .2, .01, .25, .11, .24, { d: 18 }); b.ball('#6a4e33', 0, .13, -.21, .19, .028, .12); b.ball('#6a4e33', 0, .31, .01, .03, .02, .03); } },
+  { id: 'pulcinella', name: 'Pulcinella', perk: 'Zompa cchiù in alto ’e tutte. Ma tene famma ’a quattuciento anne.', lane: 1, jump: 1.15, food: 18,
+    shirt: '#fbf7ee', sleeve: '#efe8da', cuff: '#e4dccb', pants: '#f3ecdf', shoe: '#2a1a1e', sole: '#120b10',
+    torso: b => { b.lathe('#efe8da', 0, -.4, 0, [[.34, 0], [.325, .06], [.27, .2]], { sz: .85 }); hoop(b, '#2a1a1e', -.17, .283, .024); for (let i = 0; i < 3; i++) b.ball('#d7263d', 0, .13 - i * .1, -.245 - (i === 1 ? .008 : 0), .03, .03, .02, { d: 8 }); },
+    head: b => { b.ball('#1c1318', 0, .035, -.06, .245, .125, .2, { d: 18 }); eyes(b, .035, -.243, .09, .046); b.push(0, -.015, -.27, { rx: -.55 }); b.ball('#1c1318', 0, 0, 0, .042, .05, .085); b.pop(); b.ball('#1c1318', 0, -.065, -.325, .024, .042, .028); b.ball('#1c1318', .075, .125, -.225, .024, .024, .02, { d: 8 }); mouth(b);
+      b.ball('#fbf7ee', 0, .04, .07, .262, .24, .215, { d: 18 }); b.tor('#e4dccb', 0, .165, .02, .215, .045, { rx: Math.PI / 2 - .12 }); b.lathe('#fbf7ee', 0, .17, .02, [[.225, 0], [.215, .13], [.17, .27], [.125, .36]], { rx: .12 }); },
+    swingAt: [0, .5, .065], swing: b => { b.cap('#fbf7ee', 0, .03, .03, .115, .1, { rx: .5 }); b.ball('#efe8da', 0, .06, .13, .085, .07, .09); } },
+];
+
+function makeActor(L) {
+  const R = new T3.Group(), body = pivot(R, 0, 0, 0), C = { root: R, body, girth: L.girth || 1 };
+  C.torso = pivot(body, 0, .86, 0);
+  C.torso.add(mk(b => {
+    b.ball(L.shirt, 0, 0, 0, .3, .35, .25, { d: 24 }); L.torso(b);
   }));
   C.skin = mk(b => b.ball(SKIN, 0, 0, 0, .29, .16, .25, { d: 20 })); C.skin.position.y = -.2; C.torso.add(C.skin);
   C.neck = pivot(body, 0, 1.2, 0);
   C.head = pivot(C.neck, 0, .2, 0);
   C.head.add(mk(b => {
     b.ball(SKIN, 0, 0, 0, .25, .25, .235, { d: 22 });
-    for (const s of [-1, 1]) { b.ball(SKIN, s * .25, -.02, .01, .05, .07, .04); b.ball('#ee8f78', s * .15, -.08, -.185, .05, .035, .03); b.box('#4a2716', s * .095, .118, -.222, .1, .028, .03, { rz: s * -.18 }); }
-    b.ball('#4a2716', 0, .02, .045, .258, .25, .225, { d: 18 });
-    eyes(b, .03, -.215, .09, .055); b.ball(SKIN2, 0, -.04, -.245, .045, .04, .04);
-    b.ball('#7a2230', 0, -.125, -.205, .06, .035, .03); b.ball('#fff', 0, -.112, -.216, .045, .013, .02);
-    // cappello
-    b.tor('#fffaf0', 0, .165, .02, .225, .062, { rx: Math.PI / 2 - .12 }); b.lathe('#d7263d', 0, .17, .02, [[.235, 0], [.225, .09], [.16, .2], [.08, .27], [0, .29]], { rx: .12 });
+    for (const s of [-1, 1]) { b.ball(SKIN, s * .25, -.02, .01, .05, .07, .04); b.ball('#ee8f78', s * .15, -.08, -.185, .05, .035, .03); }
+    eyes(b, .03, -.215, .09, .055); L.head(b);
   }));
-  C.hat = pivot(C.head, 0, .39, .06); C.hat.add(mk(b => { b.cap('#d7263d', 0, .02, .08, .085, .14, { rx: 1.2 }); b.cap('#c01f35', 0, -.03, .22, .06, .12, { rx: 1.8 }); b.ball('#fffaf0', 0, -.09, .32, .085); }));
-  C.arms = [-1, 1].map(s => { const a = pivot(body, s * .27, 1.1, 0); a.add(mk(b => b.cap('#c01f35', 0, -.13, 0, .078, .2))); const f = pivot(a, 0, -.27, 0); f.add(mk(b => { b.cap('#d7263d', 0, -.09, 0, .068, .15); b.tor('#fff3d9', 0, -.18, 0, .06, .022, { rx: Math.PI / 2 }); b.ball(SKIN, 0, -.25, 0, .075); })); return { a, f, s }; });
-  C.legs = [-1, 1].map(s => { const a = pivot(body, s * .13, .64, 0); a.add(mk(b => b.cap('#2f6f9f', 0, -.13, 0, .1, .18))); const f = pivot(a, 0, -.29, 0); f.add(mk(b => { b.cap('#2f6f9f', 0, -.1, 0, .08, .15); b.rbox('#fffaf0', 0, -.27, -.05, .17, .12, .32, .055); b.rbox('#d7263d', 0, -.325, -.05, .18, .05, .34, .02); })); return { a, f, s }; });
+  C.hat = pivot(C.head, ...(L.swingAt || [0, .39, .06])); if (L.swing) C.hat.add(mk(L.swing));
+  C.arms = [-1, 1].map(s => { const a = pivot(body, s * .27, 1.1, 0); a.add(mk(b => b.cap(L.sleeve, 0, -.13, 0, .078, .2))); const f = pivot(a, 0, -.27, 0); f.add(mk(b => { b.cap(L.shirt2 || L.shirt, 0, -.09, 0, .068, .15); b.tor(L.cuff, 0, -.18, 0, .06, .022, { rx: Math.PI / 2 }); b.ball(SKIN, 0, -.25, 0, .075); })); return { a, f, s }; });
+  C.legs = [-1, 1].map(s => { const a = pivot(body, s * .13, .64, 0); a.add(mk(b => b.cap(L.pants, 0, -.13, 0, .1, .18))); const f = pivot(a, 0, -.29, 0); f.add(mk(b => { b.cap(L.pants, 0, -.1, 0, .08, .15); b.rbox(L.shoe, 0, -.27, -.05, .17, .12, .32, .055); b.rbox(L.sole, 0, -.325, -.05, .18, .05, .34, .02); })); return { a, f, s }; });
   // il tovagliolo ancora al collo, che svolazza come un mantello
   const cg = new T3.PlaneGeometry(.62, .78, 5, 6); cg.translate(0, -.39, 0); C.cape = new T3.Mesh(cg, MAT.cloth); C.cape.position.set(0, 1.23, .2); C.cape.frustumCulled = false; body.add(C.cape); C.cape0 = cg.attributes.position.array.slice();
   body.add(mk(b => { b.tor('#fffaf0', 0, 1.2, 0, .17, .05, { rx: Math.PI / 2 }); b.ball('#fffaf0', 0, 1.2, .2, .07); }));

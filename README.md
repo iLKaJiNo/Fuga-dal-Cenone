@@ -12,6 +12,8 @@ Su computer si usano le frecce; Esc mette in pausa.
 
 Si installa come app dal tasto nella schermata iniziale (su Android da Chrome, su iPhone da Safari) e poi funziona anche senza rete.
 
+Si può correre con Ciro, Nunzia, Zio Tonino o Pulcinella: ognuno ha un pregio e un difetto.
+
 ## Modificarlo
 
 I sorgenti sono in `src/`; `index.html` è generato e contiene tutto.
