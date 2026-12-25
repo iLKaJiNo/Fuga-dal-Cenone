@@ -103,7 +103,7 @@ function direct() {
 
 /* comandi */
 function act(a) {
-  if (G.state === 'title' && $('ios').hidden && $('info').hidden && (a === 'left' || a === 'right')) return choose(a === 'left' ? 1 : -1);
+  if (G.state === 'title' && $('ios').hidden && $('info').hidden && $('bigl').hidden && (a === 'left' || a === 'right')) return choose(a === 'left' ? 1 : -1);
   if (G.state !== 'run') return;
   if (a === 'left' || a === 'right') { const n = clamp(P.lane + (a === 'left' ? -1 : 1), 0, 2); if (n !== P.lane) { P.fromX = P.x; P.lane = n; P.lt = 0; P.changed = 0; Snd.play('lane'); } else P.tilt = a === 'left' ? .2 : -.2; }
   if (a === 'up') { if (P.air) P.buf = .18; else jump(); }
@@ -119,7 +119,7 @@ function slide() { P.slide = .68; Snd.play('slide'); }
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => id = null);
   for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll,#lnk')) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', e => e.preventDefault());
-  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (G.state === 'title' && $('ios').hidden && $('info').hidden && (k === 'left' || k === 'right') && !e.target.closest?.('.sheet')) { e.preventDefault(); choose(k === 'left' ? -1 : 1); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
+  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (G.state === 'title' && $('ios').hidden && $('info').hidden && $('bigl').hidden && (k === 'left' || k === 'right') && !e.target.closest?.('.sheet')) { e.preventDefault(); choose(k === 'left' ? -1 : 1); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
 }
 
 /* interfaccia */

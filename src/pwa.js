@@ -42,3 +42,23 @@ $('ver').onclick = async () => {
   $('vst').textContent = 'Versione {{VERSIONE}} · ' + t;
 };
 $('infok').onclick = () => $('info').hidden = true;
+
+/* ───────────────────────── IL RITO ─────────────────────────
+   Sette tocchi sul titolo o sulla firma: una cartella della tombola che si riempie di fagioli fino al 25. Niente suoni. */
+{
+  const CART = [[4, 0, 22, 0, 48, 0, 60, 0, 82], [0, 10, 25, 32, 0, 55, 0, 77, 0], [7, 14, 0, 37, 0, 0, 65, 0, 90]];
+  const ORD = [55, 4, 90, 14, 32, 60, 7, 82, 37, 10, 48, 77, 22, 65]; // il 25 esce per ultimo
+  let n = 0, last = 0, back = false;
+  const open = () => {
+    $('cart').innerHTML = CART.flat().map(v => v === 25 ? '<i class="n">25</i>' : v ? `<i class="f" style="--d:${(.35 + ORD.indexOf(v) * .14).toFixed(2)}s;--r:${v * 37 % 50 - 25}deg">${v}</i>` : '<i class="v"></i>').join('');
+    $('bigl').hidden = false; try { history.pushState({ bigl: 1 }, ''); back = true; } catch (e) { back = false; }
+  };
+  const shut = () => { if ($('bigl').hidden) return; $('bigl').hidden = true; if (back) { back = false; history.back(); } };
+  addEventListener('popstate', () => { back = false; $('bigl').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  $('biglk').onclick = shut;
+  for (const el of [document.querySelector('#title h1'), $('firma')]) el.addEventListener('pointerup', () => {
+    const t = performance.now(); n = t - last < 1200 ? n + 1 : 1; last = t; if (n < 7) return;
+    n = 0; buzz([60, 90, 60]); open();
+  });
+}

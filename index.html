@@ -37,6 +37,12 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 @media (max-height:760px){#modes{flex-direction:row;gap:10px}#modes button{flex:1;min-height:60px;padding:8px 10px}#modes #play{flex:1.25}#modes #endless{font-size:15px;line-height:1.1}#title .acts{gap:10px}#title{padding-top:16px;padding-bottom:16px}#title .sub{margin-top:16px;font-size:18px}#plate{min-height:86px;padding:6px 10px 7px}#who{margin-top:0}#rec{font-size:16px;min-height:0}}
 @media (max-height:620px) and (orientation:portrait){#title h1{font-size:44px}#title .sub{margin-top:13px}#rec{display:none}}
 #foot{display:flex;justify-content:center;align-items:center;gap:18px;width:100%}.acts #ver{width:auto;min-height:44px;padding:4px 10px;background:none;box-shadow:none;font:700 18px/1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:7px;text-shadow:0 2px 6px #000}#info{justify-content:center;padding:20px;background:#14123ad9;z-index:5}#info h2{text-align:center}#info #vst{text-align:center;margin:6px 0 0;font-size:18px}#firma{display:flex;flex-direction:column;align-items:center;text-align:center;margin:20px 0;-webkit-user-select:none;user-select:none}#firma b{font-size:20px;font-weight:700;margin-top:8px}#firma span{font-size:17px;line-height:1.25;color:#7a5a50;margin-top:3px}
+#title h1{-webkit-user-select:none;user-select:none}
+#bigl{justify-content:center;padding:16px;background:#14123ae6;z-index:6}#bigl .sheet{width:min(430px,100%);padding:20px 16px;text-align:center}#bigl h2{font-size:32px;animation:tin .3s 2.75s backwards}#bigl p{font-size:19px;line-height:1.3}
+#cart{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:5px;margin:16px 0;background:var(--red);border-radius:8px}#cart i{position:relative;aspect-ratio:1/1.12;display:grid;place-items:center;background:#ffe9b8;border-radius:3px;font:400 clamp(12px,3.9vw,18px)/1 Chango;color:var(--dred)}#cart i.v{background:#e8566a}
+#cart i::after{content:none}#cart i.f::after{content:"";position:absolute;left:16%;top:25%;width:68%;height:46%;border-radius:52% 48% 46% 54%/62% 58% 42% 38%;background:#7a4326;box-shadow:inset -3px -4px 0 #57301b,inset 3px 3px 0 #a8683f;rotate:var(--r);animation:fag .24s var(--d) cubic-bezier(.3,1.5,.5,1) backwards}@keyframes fag{0%{transform:translateY(-46px);opacity:0}}
+#cart i.n{background:var(--gold);border-radius:50%;aspect-ratio:1;align-self:center;box-shadow:inset 0 0 0 2px #ffe9b8,0 0 0 2px #c98a1c;z-index:1;scale:1.32;animation:nat .55s 2.45s cubic-bezier(.2,1.9,.4,1) backwards}@keyframes nat{0%{scale:1;background:#ffe9b8;border-radius:3px;box-shadow:none}45%{scale:2.1}}
+@media (orientation:landscape) and (max-height:560px){#bigl .sheet{padding:12px 16px;width:min(400px,100%)}#bigl h2{font-size:22px}#cart{margin:8px 0}#cart i{aspect-ratio:1/.8;font-size:14px}#bigl p{font-size:16px;margin:6px 0 10px}#bigl button{min-height:42px}}
 .acts #inst{width:auto;min-height:44px;padding:8px 18px;background:none;box-shadow:none;font:700 19px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px;text-shadow:0 2px 6px #000}
 #ios{justify-content:center;padding:20px;background:#14123ad9;z-index:5}.sheet{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:22px}.sheet h2{font:400 23px/1.1 Chango;color:var(--red)}.sheet ol{margin:14px 0 20px;padding-left:24px;font-size:20px}.sheet li{margin:9px 0}.sheet svg{width:23px;height:23px;vertical-align:-4px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sheet button{width:100%}.sheet p{margin:12px 0 18px;font-size:20px}.sheet ol+p{margin-top:-6px}#lnk{overflow-wrap:anywhere;font-size:17px;color:var(--dred);-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .sheet #iosno{margin-top:14px;min-height:44px;background:none;box-shadow:none;color:var(--ink);font:700 18px/1 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px}
@@ -44,8 +50,9 @@ button.alt{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 #c9a978}b
 @media (orientation:landscape) and (max-height:560px){#title{flex-direction:row;align-items:flex-start;padding:20px 30px}#title h1{font-size:15vh}.acts{gap:9px;align-self:flex-end;margin-top:auto}#who{margin-top:0}#plate{min-height:74px;padding:5px 10px}#dots{margin-top:4px}#rec{display:none}#title .sub{margin-top:18px;font-size:17px;text-align:left}button{min-height:46px}#play{min-height:52px}}
 </style>
 <div id="title" class="layer" hidden><div><h1>Fuga dal <span>Cenone</span></h1><p class="sub">Arriva a mezzanotte senza scoppiare.</p></div>
-<div class="acts"><p id="rec"></p><div id="who"><button id="prev" aria-label="Personaggio precedente"></button><div id="plate" aria-live="polite"><b id="hn"></b><span id="hp"></span><div id="dots" aria-hidden="true"></div></div><button id="next" aria-label="Personaggio successivo"></button></div><div id="modes"><button id="play">Scappa!</button><button id="endless" class="alt">Corsa senza fine</button></div><div id="foot"><button id="inst" hidden>Installa il gioco</button><button id="ver" aria-label="Informazioni, versione 1.4"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjRTNBRTNDIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiNFREYwRTYiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjRURGMEU2Ii8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iI0VERjBFNiIvPjwvZz48L3N2Zz4K" alt="" width="22" height="22">v1.4</button></div></div></div>
-<div id="info" class="layer" hidden><div class="sheet"><h2>Fuga dal Cenone</h2><p id="vst">Versione 1.4</p><div id="firma"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjQTg3MTFBIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiMxRjNBMkUiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjMUYzQTJFIi8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iIzFGM0EyRSIvPjwvZz48L3N2Zz4K" alt="iK" width="56" height="56"><b>Made by iLKaJiNo</b><span>Zero calorie, tanti sensi di colpa.<br>No ads, no tracking, no OGM.</span></div><button id="infok">Chiudi</button></div></div>
+<div class="acts"><p id="rec"></p><div id="who"><button id="prev" aria-label="Personaggio precedente"></button><div id="plate" aria-live="polite"><b id="hn"></b><span id="hp"></span><div id="dots" aria-hidden="true"></div></div><button id="next" aria-label="Personaggio successivo"></button></div><div id="modes"><button id="play">Scappa!</button><button id="endless" class="alt">Corsa senza fine</button></div><div id="foot"><button id="inst" hidden>Installa il gioco</button><button id="ver" aria-label="Informazioni, versione 1.5"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjRTNBRTNDIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiNFREYwRTYiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjRURGMEU2Ii8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iI0VERjBFNiIvPjwvZz48L3N2Zz4K" alt="" width="22" height="22">v1.5</button></div></div></div>
+<div id="info" class="layer" hidden><div class="sheet"><h2>Fuga dal Cenone</h2><p id="vst">Versione 1.5</p><div id="firma"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBpTEthSmlObyDigJQgZmlybWEgY29tdW5lIGRlbGxlIGFwcC4gU2Vnbm8gZGlzZWduYXRvIGEgbWFubzsgc2NyaXR0YSBpbiBBcmNoaXZvIEV4dHJhQm9sZCAoU0lMIE9GTCAxLjEpIGNvbnZlcnRpdGEgaW4gdHJhY2NpYXRpLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImlMS2FKaU5vIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjE3IiByPSI5IiBmaWxsPSIjQTg3MTFBIi8+PHJlY3QgeD0iMjAiIHk9IjMzIiB3aWR0aD0iMTQiIGhlaWdodD0iNTciIGZpbGw9IiMxRjNBMkUiLz48cG9seWdvbiBwb2ludHM9IjM0LDYwIDYyLDMzIDgxLDMzIDM0LDc5IiBmaWxsPSIjMUYzQTJFIi8+PHBvbHlnb24gcG9pbnRzPSI0Nyw2MiA1OSw1MiA4Niw5MCA2Nyw5MCIgZmlsbD0iIzFGM0EyRSIvPjwvZz48L3N2Zz4K" alt="iK" width="56" height="56"><b>Made by iLKaJiNo</b><span>Zero calorie, tanti sensi di colpa.<br>No ads, no tracking, no OGM.</span></div><button id="infok">Chiudi</button></div></div>
+<div id="bigl" class="layer" hidden role="dialog" aria-label="Biglietto nascosto"><div class="sheet"><h2>Tombola!</h2><div id="cart" aria-hidden="true"></div><p><b>Made by iLKaJiNo</b>, fra ’o primmo e ’o sicondo.<br>Buon Natale, e buona digestione.</p><button id="biglk">Chiudi</button></div></div>
 <div id="ios" class="layer" hidden><div class="sheet"><h2 id="iost"></h2><div id="iosb"></div><button id="iosok"></button><button id="iosno">Gioca qui senza installare</button></div></div>
 
 <style>
@@ -5062,7 +5069,7 @@ function direct() {
 
 /* comandi */
 function act(a) {
-  if (G.state === 'title' && $('ios').hidden && $('info').hidden && (a === 'left' || a === 'right')) return choose(a === 'left' ? 1 : -1);
+  if (G.state === 'title' && $('ios').hidden && $('info').hidden && $('bigl').hidden && (a === 'left' || a === 'right')) return choose(a === 'left' ? 1 : -1);
   if (G.state !== 'run') return;
   if (a === 'left' || a === 'right') { const n = clamp(P.lane + (a === 'left' ? -1 : 1), 0, 2); if (n !== P.lane) { P.fromX = P.x; P.lane = n; P.lt = 0; P.changed = 0; Snd.play('lane'); } else P.tilt = a === 'left' ? .2 : -.2; }
   if (a === 'up') { if (P.air) P.buf = .18; else jump(); }
@@ -5078,7 +5085,7 @@ function slide() { P.slide = .68; Snd.play('slide'); }
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => id = null);
   for (const t of ['touchmove', 'touchstart']) el.addEventListener(t, e => { if (e.cancelable && !e.target.closest('button,.scroll,#lnk')) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', e => e.preventDefault());
-  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (G.state === 'title' && $('ios').hidden && $('info').hidden && (k === 'left' || k === 'right') && !e.target.closest?.('.sheet')) { e.preventDefault(); choose(k === 'left' ? -1 : 1); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
+  addEventListener('keydown', e => { const k = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down' }[e.key]; if (e.key === 'Escape' || e.key === 'p') { G.state === 'pause' ? resume() : pause(); return; } if (G.state === 'title' && $('ios').hidden && $('info').hidden && $('bigl').hidden && (k === 'left' || k === 'right') && !e.target.closest?.('.sheet')) { e.preventDefault(); choose(k === 'left' ? -1 : 1); return; } if (k && G.state === 'run') { e.preventDefault(); if (!e.repeat) act(k); } });
 }
 
 /* interfaccia */
@@ -5342,10 +5349,30 @@ if (window.__TEST) Object.assign(window, { G, P, step, act, start, finish, pause
 $('ver').onclick = async () => {
   $('info').hidden = false; let t = 'dalla rete';
   if (!location.protocol.startsWith('http')) t = 'aperta come file';
-  else try { const c = await caches.open('cenone-1.4'); if (await c.match('./')) t = 'pronta anche senza rete'; } catch (e) {}
-  $('vst').textContent = 'Versione 1.4 · ' + t;
+  else try { const c = await caches.open('cenone-1.5'); if (await c.match('./')) t = 'pronta anche senza rete'; } catch (e) {}
+  $('vst').textContent = 'Versione 1.5 · ' + t;
 };
 $('infok').onclick = () => $('info').hidden = true;
+
+/* ───────────────────────── IL RITO ─────────────────────────
+   Sette tocchi sul titolo o sulla firma: una cartella della tombola che si riempie di fagioli fino al 25. Niente suoni. */
+{
+  const CART = [[4, 0, 22, 0, 48, 0, 60, 0, 82], [0, 10, 25, 32, 0, 55, 0, 77, 0], [7, 14, 0, 37, 0, 0, 65, 0, 90]];
+  const ORD = [55, 4, 90, 14, 32, 60, 7, 82, 37, 10, 48, 77, 22, 65]; // il 25 esce per ultimo
+  let n = 0, last = 0, back = false;
+  const open = () => {
+    $('cart').innerHTML = CART.flat().map(v => v === 25 ? '<i class="n">25</i>' : v ? `<i class="f" style="--d:${(.35 + ORD.indexOf(v) * .14).toFixed(2)}s;--r:${v * 37 % 50 - 25}deg">${v}</i>` : '<i class="v"></i>').join('');
+    $('bigl').hidden = false; try { history.pushState({ bigl: 1 }, ''); back = true; } catch (e) { back = false; }
+  };
+  const shut = () => { if ($('bigl').hidden) return; $('bigl').hidden = true; if (back) { back = false; history.back(); } };
+  addEventListener('popstate', () => { back = false; $('bigl').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  $('biglk').onclick = shut;
+  for (const el of [document.querySelector('#title h1'), $('firma')]) el.addEventListener('pointerup', () => {
+    const t = performance.now(); n = t - last < 1200 ? n + 1 : 1; last = t; if (n < 7) return;
+    n = 0; buzz([60, 90, 60]); open();
+  });
+}
 
 } catch (err) { console.error(err); document.getElementById('load').hidden = false; document.getElementById('load').textContent = 'Questo telefono non riesce ad avviare il 3D.'; }
 })();
