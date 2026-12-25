@@ -1,7 +1,7 @@
 /* ───────────────────────── «ASSETTATE!»: a tavola con Nonna ─────────────────────────
    Tieni premuto per far sparire il cibo (destra = 'o cane, sinistra = 'o cugino), lascia prima che Nonna si giri.
    T.st: 'away' ai fornelli · 'warn' sta per girarsi (o finge) · 'look' guarda · 'serve' arriva il piatto · 'ask' domanda della zia */
-const T = {}, MENU = [1, 4, 0, 6, 5, 2, 3, 7], HIDE = { ciro: 1, nunzia: 1.2, tonino: .85, pulcinella: 1.3 }, FAME = { ciro: 1, nunzia: 1.18, tonino: .84, pulcinella: 1.35 }; // velocità di mano e appetito
+const T = {}, MENU = [1, 0, 4, 6, 5, 2, 3, 7], HIDE = { ciro: 1, nunzia: 1.2, tonino: .85, pulcinella: 1.3 }, FAME = { ciro: 1, nunzia: 1.18, tonino: .84, pulcinella: 1.35 }; // velocità di mano e appetito
 
 const TQ = {
   warn: ['Mmh?', 'Che è stu rummore?', 'Guagliù…'], look: ['Magna, magna.', 'Te piace?', 'Mastica buono!', 'Staje magnanno?'], fake: ['’O ssale…', 'Addò sta ’o mestolo?', 'Niente, niente.'],
@@ -13,7 +13,7 @@ const ZD = [ // domanda, risposta furba, risposta che ti rovina
   ['E ’o posto fisso?', 'È chisto, vicino a te!', 'Sto valutando nuove opportunità.'],
   ['E ’nu figlio, quanno?', 'Zi’, assaggia ’e struffole!', 'Stiamo bene anche così.'],
   ['Te veco sciupato!|Te veco sciupata!', 'È ’a luce, zi’.', 'Sono a dieta.'],
-  ['Tuo cugino s’è laureato!', 'E stu rraù chi l’ha fatto? Na poesia!', 'Io no, e allora?'],
+  ['Tuo cugino s’è laureato!', 'E sti vermicielle chi l’ha fatte? Na poesia!', 'Io no, e allora?'],
   ['Ancora in affitto staje?', 'Zi’, che bella pelliccia!', 'Eh, con questi mutui…'],
   ['Perché nun me chiamme maje?', 'Te stevo chiammanno mo’ mo’!', 'Ho sempre il silenzioso.'],
 ];
@@ -68,6 +68,7 @@ function makeDog() { // Babà, meticcio
 }
 
 /* stato e regole */
+const cu = (m, f) => CAST[T.cug].fem ? f : m; // chi siede accanto può essere cugino o cugina
 // difficoltà: [primo piatto, ultimo piatto]. Tarata con giocatori simulati: vince circa metà di chi ha riflessi medi
 const K = { size: [1.3, 2.7], away: [2.2, 1.3], warn: [.5, .3], look: [1.1, 1.8], eat: [5.8, 9.6], fake: [.15, .3], beck: 19, more: .7, clean: 4, pilo: 3, zia: [5, 12] };
 const kk = k => lerp(K[k][0], K[k][1], tHard());
@@ -76,14 +77,14 @@ function tableStart() {
   if (!room) makeRoom(); const first = !store.get('tvista', false); store.set('tvista', true);
   Object.assign(G, { state: 'table', mode: 'table', time: 0, panza: 12, vis: 12, score: 0, mult: 1, corno: false, caffe: 0, end: '', speed: 0, dist: 0 });
   Object.assign(T, { n: -1, food: 0, st: 'serve', t: 0, dur: 0, hold: '', lock: false, full: { cane: 0, cugino: 0 }, stuffed: { cane: false, cugino: false }, beck: 0, zie: 0, zieOk: 0, sayCug: 0, hid: 0, dogAte: 0, clean: true, away: 0, angry: 0, asks: [2, 4, 6], ask: null, endT: 0, end: '', shown: false, rot: Math.PI, chew: 0, tut: first ? 0 : 2, zs: [...ZD].sort(() => Math.random() - .5), feed: 0, fly: null, zia: null, snitch: 0 });
-  T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', 'Tieni premuto a destra per ’o cane, a sinistra per ’o cugino. Lascia prima che ti veda!'); cardT = 3.6; T.wait = first ? 3.4 : 2.4; tableHud();
+  T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', `Tieni premuto a destra per ’o cane, a sinistra per ${cu('’o cugino', '’a cugina')}. Lascia prima che ti veda!`); cardT = 3.6; $('cuginoN').textContent = cu('’O cugino', '’A cugina'); T.wait = first ? 3.4 : 2.4; tableHud();
 }
 function tableScene(on) {
   if (room) room.visible = on; street.visible = sky.visible = !on; for (const [, m] of live) m.visible = !on; for (const x of [ape, table]) x.visible = false; nonnaSay.visible = false;
   if (on) { clearObjs(); heroes.forEach((h, i) => { h.root.visible = i === who || i === T.cug; h.shield.visible = false; }); nonna.root.visible = true; scene.fog.near = 60; scene.fog.far = 200; hemi.color.set('#ffe0b8'); hemi.groundColor.set('#8a5a48'); U.rim.value.set('#ffb070'); U.bend.value.set(0, 0); moon.position.set(-3, 7, -6); shake = 0; }
   else { scene.fog.near = 26; scene.fog.far = 105; moon.position.set(-4, 8, 5); skyS = null; $('hud').classList.remove('tav'); $('eye').style.opacity = 0; $('ask').hidden = true; for (const h of heroes) { h.root.position.set(0, 0, 0); h.body.rotation.set(0, 0, 0); } nonna.head.rotation.y = 0; nonna.root.position.set(1.15, 0, 2); nonna.root.scale.setScalar(1); }
 }
-function tableHud() { set('clk', 't', Math.min(MENU.length, Math.max(1, T.n + 1)) + '/' + MENU.length); set('sc', 't', Math.floor(G.score).toLocaleString('it-IT')); set('mx', 't', '×' + G.mult); set('belt', 'w', (G.vis / 100).toFixed(3)); set('pz', 't', Math.round(G.panza) + '%'); set('dish', 't', T.n >= 0 && T.n < MENU.length ? FOODS[MENU[T.n]][1] : ''); $('belt').classList.toggle('hot', G.panza >= 70); for (const k of ['cane', 'cugino']) { $(k).classList.toggle('on', T.hold === k); $(k).classList.toggle('no', T.stuffed[k]); set(k, 'w', T.full[k].toFixed(2)); set(k + 'S', 't', T.stuffed[k] ? 'È sazio' : k === 'cane' ? 'Lento ma muto' : 'Veloce ma fa ’a spia'); } }
+function tableHud() { set('clk', 't', Math.min(MENU.length, Math.max(1, T.n + 1)) + '/' + MENU.length); set('sc', 't', Math.floor(G.score).toLocaleString('it-IT')); set('mx', 't', '×' + G.mult); set('belt', 'w', (G.vis / 100).toFixed(3)); set('pz', 't', Math.round(G.panza) + '%'); set('dish', 't', T.n >= 0 && T.n < MENU.length ? FOODS[MENU[T.n]][1] : ''); $('belt').classList.toggle('hot', G.panza >= 70); for (const k of ['cane', 'cugino']) { $(k).classList.toggle('on', T.hold === k); $(k).classList.toggle('no', T.stuffed[k]); set(k, 'w', T.full[k].toFixed(2)); set(k + 'S', 't', T.stuffed[k] ? (k === 'cane' ? 'È sazio' : cu('È sazio', 'È sazia')) : k === 'cane' ? 'Lento ma muto' : 'Veloce ma fa ’a spia'); } }
 function go(st, dur) { T.st = st; T.t = 0; T.dur = dur; }
 function serve() { T.n++; T.clean = true; if (T.n >= MENU.length) return tableEnd('win'); T.size = kk('size'); T.food = T.size; foodM.geometry = T.geo[MENU[T.n]]; T.fly = 0; go('serve', .95); Snd.play('throw'); tSay(pick(TQ.serve), 1.3); }
 function goAway() { go('away', T.tut < 2 ? 3.4 : kk('away') * rnd(.6, 1.4)); }
@@ -93,7 +94,7 @@ function caught() {
   T.beck++; T.clean = false; T.lock = true; G.mult = 1; T.angry = 1; T.food = Math.min(3.4, T.food + K.more); shake = calm ? 0 : .5; buzz([70, 40, 70]); Snd.play('hit'); tSay(pick(TQ.beck), 1.6); toast('T’ha visto!|T’ha vista!'.split('|')[C0.fem ? 1 : 0], 'Doppia porzione', 'bad'); crumbs(0, 1.2, -1.3, ['#ffcf4a', '#d7263d', '#fff3d9'], 16, 3, .1); go('look', 1.9); addPanza(K.beck);
 }
 function tableEnd(k) { if (T.end) return; T.end = k; G.end = k; G.state = 'tend'; T.endT = 0; T.hold = ''; $('ask').hidden = true; $('hint').hidden = $('card').hidden = true; $('eye').style.opacity = 0; $('hud').classList.add('off'); Snd.muffle(false); if (k === 'win') { Snd.play('five'); Snd.play('bell'); tSay('Mo’ ’o ccafè!', 60); } else { Snd.mode = 'idle'; Snd.play('burst'); } }
-function askNow() { const q = T.zs[T.zie % T.zs.length], z = T.zia = askZia[Math.floor(rnd(4))]; z.visible = true; T.ask = { q, flip: rnd() < .5, t: 0 }; go('ask', 6.5); $('aq').textContent = g(q[0]); const a = [q[1], q[2]]; if (T.ask.flip) a.reverse(); $('a1').textContent = g(a[0]); $('a2').textContent = g(a[1]); $('ask').hidden = false; anim($('ask'), 'in'); Snd.play('kiss'); T.hold = ''; }
+function askNow() { const q = T.zs[T.zie % T.zs.length], z = T.zia = askZia[Math.floor(rnd(4))]; z.visible = true; T.ask = { q, flip: rnd() < .5, t: 0 }; go('ask', 6.5); $('aq').textContent = q[0].startsWith('Tuo cugino') ? cu(q[0], 'Tua cugina s’è laureata!') : g(q[0]); const a = [q[1], q[2]]; if (T.ask.flip) a.reverse(); $('a1').textContent = g(a[0]); $('a2').textContent = g(a[1]); $('ask').hidden = false; anim($('ask'), 'in'); Snd.play('kiss'); T.hold = ''; }
 function answer(i) { if (T.st !== 'ask' || !T.ask || T.ask.done) return; const ok = i >= 0 && (i === 0) !== T.ask.flip; T.ask.done = true; T.zie++; $('ask').hidden = true; if (ok) { T.zieOk = T.zieOk + 1; G.score += 300 * G.mult; G.panza = Math.max(0, G.panza - K.zia[0]); toast('Zia sistemata!', 'Panza −' + K.zia[0] + '%', 'good'); Snd.play('five'); burst(-1.45, 1.6, .2, '#ffcf4a', 24, 3.5, .3); } else { toast(i < 0 ? 'E che, si’ muto?|E che, si’ muta?'.split('|')[C0.fem ? 1 : 0] : 'Uh Maronna!', 'Magna, ca te passa', 'bad'); Snd.play('hit'); addPanza(K.zia[1]); if (T.end) return; } go('bye', .8); }
 function tableStep(dt) {
   G.time += dt; G.vis = lerp(G.vis, G.panza, Math.min(1, dt * 6)); shake = Math.max(0, shake - dt * 1.4); T.angry = Math.max(0, T.angry - dt * .55); T.chew = Math.max(0, T.chew - dt);
@@ -105,7 +106,7 @@ function tableStep(dt) {
   if (can) {
     const k = T.hold, r = (k === 'cane' ? .5 : .78) * (HIDE[C0.id] || 1) * dt, d = Math.min(r, T.food); T.food -= d; T.hid += d; if (k === 'cane') T.dogAte += d; G.score += d * 260 * G.mult; T.full[k] += dt * (k === 'cane' ? .3 : .42); T.feed -= dt;
     if (T.feed <= 0) { T.feed = .11; const m = morsels.find(m => m.t >= 1); if (m) { m.t = 0; m.k = k; } Snd.play('munch'); }
-    if (T.full[k] >= 1) { T.full[k] = 1; T.stuffed[k] = true; toast(k === 'cane' ? 'Babà è sazio!' : 'Il cugino è sazio!', k === 'cane' ? 'Prova col cugino' : 'Prova col cane'); Snd.play('burp'); }
+    if (T.full[k] >= 1) { T.full[k] = 1; T.stuffed[k] = true; toast(k === 'cane' ? 'Babà è sazio!' : cu('Il cugino è sazio!', 'La cugina è sazia!'), k === 'cane' ? cu('Prova col cugino', 'Prova con la cugina') : 'Prova col cane'); Snd.play('burp'); }
     if (k === 'cugino' && T.st === 'away' && T.t > .5 && rnd() < dt * lerp(.16, .34, h)) { go('warn', .6); T.fake = false; T.snitch = 1.4; Snd.play('mm'); }
     if (T.st === 'look' && T.t > .13) return caught();
   }

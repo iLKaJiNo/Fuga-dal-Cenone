@@ -7,7 +7,7 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e)
 // battute con due forme: maschile|femminile
 const g = s => { const [m, f] = s.split('|'); return f && C0.fem ? f : m; };
 const ZQ = ['Ma quando ti sposi?', 'E ’o posto fisso?', 'Quanto guadagni?', 'E ’nu figlio, quanno?', 'Te veco sciupato!|Te veco sciupata!', 'Vien’ ccà, fatte vasà!', 'T’aggio visto nascere!', 'E ’a fidanzata?|E ’o fidanzato?', 'Comme si’ fatto gruosso!|Comme si’ fatta grossa!', 'Tuo cugino s’è laureato!', 'Nun me chiamme maje!', 'Ancora in affitto staje?', 'Te ricuorde ’e me?', 'Ma che lavoro è, ’o digitale?'];
-const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’a parmigiana!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!|MAGNA, PICCERÈ!'] };
+const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’o capitone!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!|MAGNA, PICCERÈ!'] };
 const HITQ = { Z: 'M’ha fatt’ na capa tanta!', C: 'Maronna, ’o capitone!', E: 'Maronna, ’o capitone!', T: '’O servizio buono!', K: '’E mandarine!', B: 'Chi l’ha miso ccà?!', M: 'Vaje contromano!', L: '’E mutande d’ ’a nonna!' };
 const EATQ = ['Gnam. Tradito dalla forchetta.|Gnam. Tradita dalla forchetta.', 'E chi ’o digerisce, mo’?', 'Uno ne tira n’ato.', '’A cinta ha chiesto pietà.', 'Era pure buono, mannaggia.'];
 

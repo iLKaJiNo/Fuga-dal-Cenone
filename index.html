@@ -99,7 +99,7 @@ button.gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #c98a1c}b
  <div id="belt"><div class="fill"></div><u style="left:19%"></u><u style="left:37%"></u><u style="left:55%"></u><u style="left:73%"></u><u style="left:91%"></u><div class="buckle"></div></div>
  <div class="bl"><span>Panza&nbsp; <span id="pz">0%</span></span><div id="slots" aria-label="Tombola"></div><span id="dish"></span></div>
  <div id="bossbar" hidden><span>Nonna Assunta</span></div><div id="pw" hidden></div>
- <div id="pads"><div id="cugino" class="pad"><b>’O cugino</b><span id="cuginoS"></span></div><div id="cane" class="pad"><b>’O cane</b><span id="caneS"></span></div></div>
+ <div id="pads"><div id="cugino" class="pad"><b id="cuginoN">’O cugino</b><span id="cuginoS"></span></div><div id="cane" class="pad"><b>’O cane</b><span id="caneS"></span></div></div>
  <div id="ask" hidden><p id="aq"></p><button id="a1"></button><button id="a2" class="alt"></button></div>
  <div id="toast" hidden><span id="ta"></span><span id="tb"></span></div>
  <div id="card" hidden><p id="ck"></p><p id="cn"></p><p id="cd"></p></div>
@@ -4740,7 +4740,7 @@ const FOODS = [
   ['roccoco', '’O roccocò', b => { plate(b); b.tor('#b06a2c', 0, .1, 0, .24, .12, { rx: Math.PI / 2, d: 14 }); for (let i = 0; i < 9; i++) { const a = i * .7; b.ball('#f3dcae', Math.cos(a) * .24, .21, Math.sin(a) * .24, .055, .03, .03, { ry: -a, d: 8 }); } }],
   ['baccala', '’O baccalà fritto', b => { plate(b); b.lathe('#6fae3c', 0, -.05, 0, [[.4, 0], [.42, .05], [.2, .06]], { d: 9 }); for (let i = 0; i < 6; i++) b.rbox(i % 2 ? '#e79a2b' : '#f2b346', Math.cos(i * 1.1) * .17, .08 + (i > 3 ? .13 : 0), Math.sin(i * 1.1) * .15, .3, .13, .18, .055, { ry: i * .9, rz: .1 }); b.ball('#ffe14a', .28, .1, .22, .13, .05, .12, { rx: .5 }); }],
   ['rinforzo', '’A ’nzalata ’e rinforzo', b => { plate(b); for (let i = 0; i < 11; i++) b.ball('#fff6df', Math.cos(i * 2.4) * (.06 + i * .022), .22 - i * .012, Math.sin(i * 2.4) * (.06 + i * .022), .1, .09, .1, { d: 7 }); for (let i = 0; i < 5; i++) { b.rbox('#e01e37', Math.cos(i * 1.3) * .24, .17, Math.sin(i * 1.3) * .24, .2, .04, .07, .018, { ry: i, rz: .3 }); b.ball(i % 2 ? '#2a1420' : '#7a9d2c', Math.cos(i * 1.3 + .6) * .28, .13, Math.sin(i * 1.3 + .6) * .28, .055, .05, .05, { d: 8 }); } }],
-  ['parmigiana', '’A parmigiana ’e mulignane', b => { plate(b); for (let i = 0; i < 4; i++) { b.rbox(i % 2 ? '#c4261d' : '#4b2346', 0, .0 + i * .08, 0, .54 - i * .015, .085, .42, .035); } b.rbox('#f7d98b', 0, .32, 0, .5, .05, .4, .02); for (const [x, z] of [[-.2, .22], [.05, .22], [.18, .22], [-.27, -.05], [.27, .05]]) b.cap('#f7d98b', x, .24, z, .03, .1); b.ball('#2f9e4f', 0, .37, 0, .1, .02, .05, { ry: .5 }); b.ball('#2f9e4f', .06, .37, .06, .08, .02, .04, { ry: -.8 }); }],
+  ['capitone', '’O capitone fritto', b => { plate(b); for (let i = 0; i < 3; i++) b.ball('#3d7a3f', Math.cos(i * 2.1 + .4) * .33, .05, Math.sin(i * 2.1 + .4) * .31, .13, .015, .055, { ry: -i * 2.1 }); for (let i = 0; i < 7; i++) { const a = i * 1.05, t = i > 4, r = t ? .1 : .21; b.push(Math.cos(a) * r, .1 + (t ? .16 : 0), Math.sin(a) * r, { rx: -.75 + Math.sin(i * 3) * .3, ry: a, rz: Math.cos(i * 2) * .3 }); b.cyl('#d98a35', 0, 0, 0, .125, .125, .17, { d: 12 }); b.tor('#b9691f', 0, .08, 0, .115, .022, { rx: Math.PI / 2, d: 12 }); b.cyl('#fff0cf', 0, .087, 0, .1, .1, .012, { d: 12 }); b.ball('#e3c08a', 0, .095, 0, .026, .012, .026, { d: 6 }); b.pop(); } b.ball('#ffe14a', -.3, .1, -.2, .13, .05, .12, { rx: -.5 }); }],
   ['mustacciuoli', '’E mustacciuole', b => { plate(b); for (let i = 0; i < 5; i++) b.rbox(i % 2 ? '#5b2c17' : '#6e371d', Math.cos(i * 1.6) * .15, .03 + i * .055, Math.sin(i * 1.6) * .13, .32, .08, .32, .035, { ry: Math.PI / 4 + i * .3 }); b.ball('#fff6df', 0, .33, 0, .06, .02, .06); }],
 ];
 const foodGeo = FOODS.map(f => mg(f[2]));
@@ -4930,7 +4930,7 @@ function makeSky() {
   m.u = u; m.vesuvio = v; return m;
 }
 const STAGES = [
-  { name: 'Antipasto', place: 'Quartieri Spagnoli', dish: 'Fritturina, salame e «assaggia sulo nu poco»', len: 620, sky: ['#0f1240', '#33307e', '#a4528f'], fog: '#5c3f82', hemi: ['#8f97ff', '#5a3450'], rim: '#9aa8ff' },
+  { name: 'Antipasto', place: 'Quartieri Spagnoli', dish: 'Alici fritte, zeppulelle e «assaggia sulo nu poco»', len: 620, sky: ['#0f1240', '#33307e', '#a4528f'], fog: '#5c3f82', hemi: ['#8f97ff', '#5a3450'], rim: '#9aa8ff' },
   { name: 'Primo', place: 'Il mercato del pesce', dish: 'Vermicelli a vongole. E il bis.', len: 680, sky: ['#071b45', '#155a8f', '#4fb0b5'], fog: '#21608a', hemi: ['#86c4ff', '#31415f'], rim: '#8fe0ff' },
   { name: 'Secondo', place: 'San Gregorio Armeno', dish: 'Baccalà fritto, capitone e insalata di rinforzo', len: 740, sky: ['#250d3c', '#7a2352', '#f0803f'], fog: '#93374f', hemi: ['#ffa3b0', '#5a2d50'], rim: '#ffb09a' },
   { name: 'Dolce', place: 'Il lungomare', dish: 'Struffoli, roccocò, frutta secca e ammazzacaffè', len: 800, sky: ['#050b30', '#1b2c7a', '#6b6fd0'], fog: '#34408f', hemi: ['#8fa8ff', '#363667'], rim: '#a9c0ff' },
@@ -4982,7 +4982,7 @@ const Snd = {
 /* ───────────────────────── «ASSETTATE!»: a tavola con Nonna ─────────────────────────
    Tieni premuto per far sparire il cibo (destra = 'o cane, sinistra = 'o cugino), lascia prima che Nonna si giri.
    T.st: 'away' ai fornelli · 'warn' sta per girarsi (o finge) · 'look' guarda · 'serve' arriva il piatto · 'ask' domanda della zia */
-const T = {}, MENU = [1, 4, 0, 6, 5, 2, 3, 7], HIDE = { ciro: 1, nunzia: 1.2, tonino: .85, pulcinella: 1.3 }, FAME = { ciro: 1, nunzia: 1.18, tonino: .84, pulcinella: 1.35 }; // velocità di mano e appetito
+const T = {}, MENU = [1, 0, 4, 6, 5, 2, 3, 7], HIDE = { ciro: 1, nunzia: 1.2, tonino: .85, pulcinella: 1.3 }, FAME = { ciro: 1, nunzia: 1.18, tonino: .84, pulcinella: 1.35 }; // velocità di mano e appetito
 
 const TQ = {
   warn: ['Mmh?', 'Che è stu rummore?', 'Guagliù…'], look: ['Magna, magna.', 'Te piace?', 'Mastica buono!', 'Staje magnanno?'], fake: ['’O ssale…', 'Addò sta ’o mestolo?', 'Niente, niente.'],
@@ -4994,7 +4994,7 @@ const ZD = [ // domanda, risposta furba, risposta che ti rovina
   ['E ’o posto fisso?', 'È chisto, vicino a te!', 'Sto valutando nuove opportunità.'],
   ['E ’nu figlio, quanno?', 'Zi’, assaggia ’e struffole!', 'Stiamo bene anche così.'],
   ['Te veco sciupato!|Te veco sciupata!', 'È ’a luce, zi’.', 'Sono a dieta.'],
-  ['Tuo cugino s’è laureato!', 'E stu rraù chi l’ha fatto? Na poesia!', 'Io no, e allora?'],
+  ['Tuo cugino s’è laureato!', 'E sti vermicielle chi l’ha fatte? Na poesia!', 'Io no, e allora?'],
   ['Ancora in affitto staje?', 'Zi’, che bella pelliccia!', 'Eh, con questi mutui…'],
   ['Perché nun me chiamme maje?', 'Te stevo chiammanno mo’ mo’!', 'Ho sempre il silenzioso.'],
 ];
@@ -5049,6 +5049,7 @@ function makeDog() { // Babà, meticcio
 }
 
 /* stato e regole */
+const cu = (m, f) => CAST[T.cug].fem ? f : m; // chi siede accanto può essere cugino o cugina
 // difficoltà: [primo piatto, ultimo piatto]. Tarata con giocatori simulati: vince circa metà di chi ha riflessi medi
 const K = { size: [1.3, 2.7], away: [2.2, 1.3], warn: [.5, .3], look: [1.1, 1.8], eat: [5.8, 9.6], fake: [.15, .3], beck: 19, more: .7, clean: 4, pilo: 3, zia: [5, 12] };
 const kk = k => lerp(K[k][0], K[k][1], tHard());
@@ -5057,14 +5058,14 @@ function tableStart() {
   if (!room) makeRoom(); const first = !store.get('tvista', false); store.set('tvista', true);
   Object.assign(G, { state: 'table', mode: 'table', time: 0, panza: 12, vis: 12, score: 0, mult: 1, corno: false, caffe: 0, end: '', speed: 0, dist: 0 });
   Object.assign(T, { n: -1, food: 0, st: 'serve', t: 0, dur: 0, hold: '', lock: false, full: { cane: 0, cugino: 0 }, stuffed: { cane: false, cugino: false }, beck: 0, zie: 0, zieOk: 0, sayCug: 0, hid: 0, dogAte: 0, clean: true, away: 0, angry: 0, asks: [2, 4, 6], ask: null, endT: 0, end: '', shown: false, rot: Math.PI, chew: 0, tut: first ? 0 : 2, zs: [...ZD].sort(() => Math.random() - .5), feed: 0, fly: null, zia: null, snitch: 0 });
-  T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', 'Tieni premuto a destra per ’o cane, a sinistra per ’o cugino. Lascia prima che ti veda!'); cardT = 3.6; T.wait = first ? 3.4 : 2.4; tableHud();
+  T.cug = who === 0 ? 1 : 0; tableScene(true); for (const e of ['toast', 'hint', 'pop', 'card', 'pw', 'bossbar', 'ask']) $(e).hidden = true; $('hud').classList.add('tav'); card('Assettate!', 'Fai sparire il cibo quando Nonna è girata', `Tieni premuto a destra per ’o cane, a sinistra per ${cu('’o cugino', '’a cugina')}. Lascia prima che ti veda!`); cardT = 3.6; $('cuginoN').textContent = cu('’O cugino', '’A cugina'); T.wait = first ? 3.4 : 2.4; tableHud();
 }
 function tableScene(on) {
   if (room) room.visible = on; street.visible = sky.visible = !on; for (const [, m] of live) m.visible = !on; for (const x of [ape, table]) x.visible = false; nonnaSay.visible = false;
   if (on) { clearObjs(); heroes.forEach((h, i) => { h.root.visible = i === who || i === T.cug; h.shield.visible = false; }); nonna.root.visible = true; scene.fog.near = 60; scene.fog.far = 200; hemi.color.set('#ffe0b8'); hemi.groundColor.set('#8a5a48'); U.rim.value.set('#ffb070'); U.bend.value.set(0, 0); moon.position.set(-3, 7, -6); shake = 0; }
   else { scene.fog.near = 26; scene.fog.far = 105; moon.position.set(-4, 8, 5); skyS = null; $('hud').classList.remove('tav'); $('eye').style.opacity = 0; $('ask').hidden = true; for (const h of heroes) { h.root.position.set(0, 0, 0); h.body.rotation.set(0, 0, 0); } nonna.head.rotation.y = 0; nonna.root.position.set(1.15, 0, 2); nonna.root.scale.setScalar(1); }
 }
-function tableHud() { set('clk', 't', Math.min(MENU.length, Math.max(1, T.n + 1)) + '/' + MENU.length); set('sc', 't', Math.floor(G.score).toLocaleString('it-IT')); set('mx', 't', '×' + G.mult); set('belt', 'w', (G.vis / 100).toFixed(3)); set('pz', 't', Math.round(G.panza) + '%'); set('dish', 't', T.n >= 0 && T.n < MENU.length ? FOODS[MENU[T.n]][1] : ''); $('belt').classList.toggle('hot', G.panza >= 70); for (const k of ['cane', 'cugino']) { $(k).classList.toggle('on', T.hold === k); $(k).classList.toggle('no', T.stuffed[k]); set(k, 'w', T.full[k].toFixed(2)); set(k + 'S', 't', T.stuffed[k] ? 'È sazio' : k === 'cane' ? 'Lento ma muto' : 'Veloce ma fa ’a spia'); } }
+function tableHud() { set('clk', 't', Math.min(MENU.length, Math.max(1, T.n + 1)) + '/' + MENU.length); set('sc', 't', Math.floor(G.score).toLocaleString('it-IT')); set('mx', 't', '×' + G.mult); set('belt', 'w', (G.vis / 100).toFixed(3)); set('pz', 't', Math.round(G.panza) + '%'); set('dish', 't', T.n >= 0 && T.n < MENU.length ? FOODS[MENU[T.n]][1] : ''); $('belt').classList.toggle('hot', G.panza >= 70); for (const k of ['cane', 'cugino']) { $(k).classList.toggle('on', T.hold === k); $(k).classList.toggle('no', T.stuffed[k]); set(k, 'w', T.full[k].toFixed(2)); set(k + 'S', 't', T.stuffed[k] ? (k === 'cane' ? 'È sazio' : cu('È sazio', 'È sazia')) : k === 'cane' ? 'Lento ma muto' : 'Veloce ma fa ’a spia'); } }
 function go(st, dur) { T.st = st; T.t = 0; T.dur = dur; }
 function serve() { T.n++; T.clean = true; if (T.n >= MENU.length) return tableEnd('win'); T.size = kk('size'); T.food = T.size; foodM.geometry = T.geo[MENU[T.n]]; T.fly = 0; go('serve', .95); Snd.play('throw'); tSay(pick(TQ.serve), 1.3); }
 function goAway() { go('away', T.tut < 2 ? 3.4 : kk('away') * rnd(.6, 1.4)); }
@@ -5074,7 +5075,7 @@ function caught() {
   T.beck++; T.clean = false; T.lock = true; G.mult = 1; T.angry = 1; T.food = Math.min(3.4, T.food + K.more); shake = calm ? 0 : .5; buzz([70, 40, 70]); Snd.play('hit'); tSay(pick(TQ.beck), 1.6); toast('T’ha visto!|T’ha vista!'.split('|')[C0.fem ? 1 : 0], 'Doppia porzione', 'bad'); crumbs(0, 1.2, -1.3, ['#ffcf4a', '#d7263d', '#fff3d9'], 16, 3, .1); go('look', 1.9); addPanza(K.beck);
 }
 function tableEnd(k) { if (T.end) return; T.end = k; G.end = k; G.state = 'tend'; T.endT = 0; T.hold = ''; $('ask').hidden = true; $('hint').hidden = $('card').hidden = true; $('eye').style.opacity = 0; $('hud').classList.add('off'); Snd.muffle(false); if (k === 'win') { Snd.play('five'); Snd.play('bell'); tSay('Mo’ ’o ccafè!', 60); } else { Snd.mode = 'idle'; Snd.play('burst'); } }
-function askNow() { const q = T.zs[T.zie % T.zs.length], z = T.zia = askZia[Math.floor(rnd(4))]; z.visible = true; T.ask = { q, flip: rnd() < .5, t: 0 }; go('ask', 6.5); $('aq').textContent = g(q[0]); const a = [q[1], q[2]]; if (T.ask.flip) a.reverse(); $('a1').textContent = g(a[0]); $('a2').textContent = g(a[1]); $('ask').hidden = false; anim($('ask'), 'in'); Snd.play('kiss'); T.hold = ''; }
+function askNow() { const q = T.zs[T.zie % T.zs.length], z = T.zia = askZia[Math.floor(rnd(4))]; z.visible = true; T.ask = { q, flip: rnd() < .5, t: 0 }; go('ask', 6.5); $('aq').textContent = q[0].startsWith('Tuo cugino') ? cu(q[0], 'Tua cugina s’è laureata!') : g(q[0]); const a = [q[1], q[2]]; if (T.ask.flip) a.reverse(); $('a1').textContent = g(a[0]); $('a2').textContent = g(a[1]); $('ask').hidden = false; anim($('ask'), 'in'); Snd.play('kiss'); T.hold = ''; }
 function answer(i) { if (T.st !== 'ask' || !T.ask || T.ask.done) return; const ok = i >= 0 && (i === 0) !== T.ask.flip; T.ask.done = true; T.zie++; $('ask').hidden = true; if (ok) { T.zieOk = T.zieOk + 1; G.score += 300 * G.mult; G.panza = Math.max(0, G.panza - K.zia[0]); toast('Zia sistemata!', 'Panza −' + K.zia[0] + '%', 'good'); Snd.play('five'); burst(-1.45, 1.6, .2, '#ffcf4a', 24, 3.5, .3); } else { toast(i < 0 ? 'E che, si’ muto?|E che, si’ muta?'.split('|')[C0.fem ? 1 : 0] : 'Uh Maronna!', 'Magna, ca te passa', 'bad'); Snd.play('hit'); addPanza(K.zia[1]); if (T.end) return; } go('bye', .8); }
 function tableStep(dt) {
   G.time += dt; G.vis = lerp(G.vis, G.panza, Math.min(1, dt * 6)); shake = Math.max(0, shake - dt * 1.4); T.angry = Math.max(0, T.angry - dt * .55); T.chew = Math.max(0, T.chew - dt);
@@ -5086,7 +5087,7 @@ function tableStep(dt) {
   if (can) {
     const k = T.hold, r = (k === 'cane' ? .5 : .78) * (HIDE[C0.id] || 1) * dt, d = Math.min(r, T.food); T.food -= d; T.hid += d; if (k === 'cane') T.dogAte += d; G.score += d * 260 * G.mult; T.full[k] += dt * (k === 'cane' ? .3 : .42); T.feed -= dt;
     if (T.feed <= 0) { T.feed = .11; const m = morsels.find(m => m.t >= 1); if (m) { m.t = 0; m.k = k; } Snd.play('munch'); }
-    if (T.full[k] >= 1) { T.full[k] = 1; T.stuffed[k] = true; toast(k === 'cane' ? 'Babà è sazio!' : 'Il cugino è sazio!', k === 'cane' ? 'Prova col cugino' : 'Prova col cane'); Snd.play('burp'); }
+    if (T.full[k] >= 1) { T.full[k] = 1; T.stuffed[k] = true; toast(k === 'cane' ? 'Babà è sazio!' : cu('Il cugino è sazio!', 'La cugina è sazia!'), k === 'cane' ? cu('Prova col cugino', 'Prova con la cugina') : 'Prova col cane'); Snd.play('burp'); }
     if (k === 'cugino' && T.st === 'away' && T.t > .5 && rnd() < dt * lerp(.16, .34, h)) { go('warn', .6); T.fake = false; T.snitch = 1.4; Snd.play('mm'); }
     if (T.st === 'look' && T.t > .13) return caught();
   }
@@ -5171,7 +5172,7 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e)
 // battute con due forme: maschile|femminile
 const g = s => { const [m, f] = s.split('|'); return f && C0.fem ? f : m; };
 const ZQ = ['Ma quando ti sposi?', 'E ’o posto fisso?', 'Quanto guadagni?', 'E ’nu figlio, quanno?', 'Te veco sciupato!|Te veco sciupata!', 'Vien’ ccà, fatte vasà!', 'T’aggio visto nascere!', 'E ’a fidanzata?|E ’o fidanzato?', 'Comme si’ fatto gruosso!|Comme si’ fatta grossa!', 'Tuo cugino s’è laureato!', 'Nun me chiamme maje!', 'Ancora in affitto staje?', 'Te ricuorde ’e me?', 'Ma che lavoro è, ’o digitale?'];
-const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’a parmigiana!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!|MAGNA, PICCERÈ!'] };
+const NQ = { start: ['Addò vaje?! Nun he mangiato niente!', 'Assettate! Avimmo appena accumminciato!'], chase: ['’O sicondo se fa friddo!', 'Nu poco sulo! Assaggia!', 'T’aggio fatto ’o capitone!', 'Chi nun magna fa peccato!', 'Statte ccà ca t’acchiappo!'], boss: ['Nun he mangiato niente!', 'E ’o bis? ’O bis nun ’o vuò?', 'MAGNA, GUAGLIÒ!|MAGNA, PICCERÈ!'] };
 const HITQ = { Z: 'M’ha fatt’ na capa tanta!', C: 'Maronna, ’o capitone!', E: 'Maronna, ’o capitone!', T: '’O servizio buono!', K: '’E mandarine!', B: 'Chi l’ha miso ccà?!', M: 'Vaje contromano!', L: '’E mutande d’ ’a nonna!' };
 const EATQ = ['Gnam. Tradito dalla forchetta.|Gnam. Tradita dalla forchetta.', 'E chi ’o digerisce, mo’?', 'Uno ne tira n’ato.', '’A cinta ha chiesto pietà.', 'Era pure buono, mannaggia.'];
 

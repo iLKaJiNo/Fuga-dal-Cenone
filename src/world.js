@@ -92,7 +92,7 @@ function makeSky() {
   m.u = u; m.vesuvio = v; return m;
 }
 const STAGES = [
-  { name: 'Antipasto', place: 'Quartieri Spagnoli', dish: 'Fritturina, salame e «assaggia sulo nu poco»', len: 620, sky: ['#0f1240', '#33307e', '#a4528f'], fog: '#5c3f82', hemi: ['#8f97ff', '#5a3450'], rim: '#9aa8ff' },
+  { name: 'Antipasto', place: 'Quartieri Spagnoli', dish: 'Alici fritte, zeppulelle e «assaggia sulo nu poco»', len: 620, sky: ['#0f1240', '#33307e', '#a4528f'], fog: '#5c3f82', hemi: ['#8f97ff', '#5a3450'], rim: '#9aa8ff' },
   { name: 'Primo', place: 'Il mercato del pesce', dish: 'Vermicelli a vongole. E il bis.', len: 680, sky: ['#071b45', '#155a8f', '#4fb0b5'], fog: '#21608a', hemi: ['#86c4ff', '#31415f'], rim: '#8fe0ff' },
   { name: 'Secondo', place: 'San Gregorio Armeno', dish: 'Baccalà fritto, capitone e insalata di rinforzo', len: 740, sky: ['#250d3c', '#7a2352', '#f0803f'], fog: '#93374f', hemi: ['#ffa3b0', '#5a2d50'], rim: '#ffb09a' },
   { name: 'Dolce', place: 'Il lungomare', dish: 'Struffoli, roccocò, frutta secca e ammazzacaffè', len: 800, sky: ['#050b30', '#1b2c7a', '#6b6fd0'], fog: '#34408f', hemi: ['#8fa8ff', '#363667'], rim: '#a9c0ff' },
