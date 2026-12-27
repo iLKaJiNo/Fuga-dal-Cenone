@@ -167,10 +167,13 @@ function take(o) {
 function finish(kind) { G.end = kind; G.state = 'end'; G.endT = 0; G.shown = false; P.slide = 0; for (const e of ['toast', 'hint', 'pop', 'card']) $(e).hidden = true; $('hud').classList.add('off'); Snd.mode = kind === 'win' ? 'run' : 'idle'; if (kind === 'burst') Snd.play('burst'); if (kind === 'caught') Snd.play('lose'); if (kind === 'win') { Snd.play('bell'); Snd.play('five'); } for (const o of objs) if (o.z > -14) o.dead = true; }
 
 const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone|La fuggitiva del cenone'], [50, 'Nu bravo guaglione|Na brava guagliona'], [70, '’Na bona furchetta'], [101, 'Miracolato di Natale|Miracolata di Natale']];
+// il titolo del conto sta sempre su una riga: se è lungo si rimpicciolisce
+function fitTitle() { const h = $('bt'); h.style.fontSize = ''; const max = Math.min(innerWidth - 24, h.parentElement.clientWidth - 24), wide = innerWidth > innerHeight && innerHeight < 560 ? 356 : max, w = h.scrollWidth; if (w > wide) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * wide / w * 10) / 10 + 'px'; }
+addEventListener('resize', () => { if (!$('bill').hidden) fitTitle(); });
 function fillBill({ w, tot, key, title, sub, lines, note }) {
   const rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); $('bt').textContent = g(title); $('bs').textContent = g(sub);
   $('bl').innerHTML = lines.map(([a, b]) => `<li><span>${g(a)}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
-  $('bn').textContent = note; $('bill').hidden = false; anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
+  $('bn').textContent = note; $('bill').hidden = false; fitTitle(); anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
 }
 function bill() {
   const w = G.end === 'win', f = Math.round(G.panza), bonus = w ? 5000 + (100 - f) * 40 : 0; if (w) store.set('done', save.done = true);
@@ -187,7 +190,7 @@ addEventListener('popstate', () => { if (!deep) return; deep = false; if (G.stat
 function start(mode) { dive(); Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
 function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
 function resume() { dive(); G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
-function home() { if (deep) { deep = false; history.back(); } if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
+function home() { shake = 0; if (deep) { deep = false; history.back(); } if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
 let turn = 0;
 function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h.root.visible = i === who); $('hn').textContent = C0.name; $('hp').textContent = C0.perk; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === who)); }
 function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
@@ -345,6 +348,8 @@ function timers(dt) { for (const [n, id] of [['toastT', 'toast'], ['popT', 'pop'
 function step(dt) {
   if (G.state === 'pause') return;
   if (G.state === 'table' || G.state === 'tend') return tableFrame(dt);
+  // lo scossone si smorza sempre, non solo in corsa: altrimenti dopo una sconfitta la vista trema all'infinito
+  if (G.state !== 'run') shake = Math.max(0, shake - dt * 1.4);
   if (G.state === 'title') { G.time += dt; G.speed = 8; G.dist += dt * 6.5; G.panza = 12; G.vis = 12; objs.length && clearObjs(); if (G.dist > 400) G.dist = 0; }
   else if (G.state === 'end') { const e = G.endT; G.endT += dt; G.time += dt; const v = G.end === 'win' ? 5 * Math.max(0, 1 - e / 1.2) + 0 : 8 * Math.max(0, 1 - e / .5); G.dist += v * dt; G.speed = Math.max(4, v); if (P.y > 0) P.y = Math.max(0, P.y - dt * 6); P.air = false; P.lt = 1; P.fromX = P.x; P.x = lerp(P.x, 0, Math.min(1, dt * 5)); P.lane = 1; P.squash = lerp(P.squash, 0, dt * 5);
     if (G.end === 'burst' && e < .95 && G.endT >= .95) { shake = calm ? 0 : .7; crumbs(P.x, 1.1, -.6, ['#ffcf4a', '#fff3d9', '#d7263d', '#fff'], 60, 7, .13, 3); burst(P.x, 1.1, -.6, '#ffcf4a', 60, 9, .5); buzz(180); } if (G.end !== 'win' && e < 1.1 && G.endT >= 1.1) nonnaSays(G.end === 'burst' ? 'E ’a frutta secca?!' : 'Mo’ accumminciammo!', 60); if (G.end === 'win' && e < 1.4 && G.endT >= 1.4) crumbs(0, 3, -.5, BULB, 90, 6, .14, 4);
