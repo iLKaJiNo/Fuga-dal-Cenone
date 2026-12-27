@@ -180,10 +180,14 @@ function bill() {
     lines: [['Metri di fuga', Math.floor(G.dist).toLocaleString('it-IT')], ['Piatti mangiati', G.ate], ['Zie scansate', G.dodged], ['Numeri di tombola', G.toks], ['Panza finale', f + '%'], ...(w ? [['Mancia di mezzanotte', '+' + bonus.toLocaleString('it-IT')]] : [])],
     note: w ? 'Ma dimane ce sta ’o pranzo ’e Natale: tredici portate.' : 'Coperto, pane e sensi di colpa inclusi.' });
 }
-function start(mode) { Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
+// tasto indietro del telefono: in partita mette in pausa, sul conto torna al menù; dalla pausa o dal menù si esce
+let deep = false;
+function dive() { if (!deep) try { history.pushState({ gioco: 1 }, ''); deep = true; } catch (e) {} }
+addEventListener('popstate', () => { if (!deep) return; deep = false; if (G.state === 'run' || G.state === 'table') pause(); else if (G.state !== 'title') home(); });
+function start(mode) { dive(); Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
 function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
-function resume() { G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
-function home() { if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
+function resume() { dive(); G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
+function home() { if (deep) { deep = false; history.back(); } if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
 let turn = 0;
 function wear() { hero = heroes[who]; C0 = CAST[who]; heroes.forEach((h, i) => h.root.visible = i === who); $('hn').textContent = C0.name; $('hp').textContent = C0.perk; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === who)); }
 function choose(d) { who = (who + d + CAST.length) % CAST.length; store.set('chi', CAST[who].id); wear(); turn = d; P.squash = -.3; if (Snd.ac) Snd.play('lane'); burst(P.x, 1, -.2, '#ffcf4a', 16, 3.5, .3); anim($('plate'), 'in'); }
