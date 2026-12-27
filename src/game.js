@@ -171,6 +171,8 @@ const RANKS = [[10, 'L’incubo delle nonne'], [30, 'Il fuggitivo del cenone|La 
 function fitTitle() { const h = $('bt'); h.style.fontSize = ''; const max = Math.min(innerWidth - 24, h.parentElement.clientWidth - 24), wide = innerWidth > innerHeight && innerHeight < 560 ? 356 : max, w = h.scrollWidth; if (w > wide) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * wide / w * 10) / 10 + 'px'; }
 addEventListener('resize', () => { if (!$('bill').hidden) fitTitle(); });
 function fillBill({ w, tot, key, title, sub, lines, note }) {
+  // le due modalità si rincorrono: chi perde la fuga può sedersi a tavola, chi è a tavola può alzarsi e scappare
+  const tav = G.mode === 'table', to = tav ? 'story' : w ? '' : 'table', L = $('link'); L.hidden = !to; L.dataset.to = to; L.className = tav ? 'rosso' : 'gold'; L.textContent = tav ? 'E mo’ fuje!' : 'E mo’ assettate!'; $('bill').classList.toggle('lega', !!to); $('again').classList.toggle('gold', tav);
   const rec = tot > save[key]; if (rec) store.set(key, save[key] = tot); $('bt').textContent = g(title); $('bs').textContent = g(sub);
   $('bl').innerHTML = lines.map(([a, b]) => `<li><span>${g(a)}</span><b>${b}</b></li>`).join(''); $('btot').textContent = tot.toLocaleString('it-IT'); $('brec').textContent = rec ? 'Nuovo record!' : 'Record: ' + save[key].toLocaleString('it-IT');
   $('bn').textContent = note; $('bill').hidden = false; fitTitle(); anim($('bill'), 'in'); nonnaSay.visible = false; if (keyb) $('again').focus({ preventScroll: true });
@@ -188,7 +190,7 @@ let deep = false;
 function dive() { if (!deep) try { history.pushState({ gioco: 1 }, ''); deep = true; } catch (e) {} }
 addEventListener('popstate', () => { if (!deep) return; deep = false; if (G.state === 'run' || G.state === 'table') pause(); else if (G.state !== 'title') home(); });
 function start(mode) { dive(); Snd.init(); Snd.mode = 'run'; Snd.up = 0; Snd.tempo = 1; Snd.step = 0; Snd.muffle(false); if (room && room.visible) tableScene(false); reset(mode); if (mode === 'table') tableStart(); for (const e of ['title', 'bill', 'pause']) $(e).hidden = true; $('hud').classList.remove('off'); $('hud').hidden = false; G.tut = 0; store.set('seen', true); }
-function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
+function pause() { if (G.state !== 'run' && G.state !== 'table') return; if (G.state === 'table') release(); G.was = G.state; G.state = 'pause'; Snd.muffle(true); $('go').textContent = G.was === 'table' ? 'Torna a tavola' : 'Continua a fuì'; $('pause').hidden = false; if (keyb) $('go').focus({ preventScroll: true }); }
 function resume() { dive(); G.state = G.was || 'run'; Snd.init(); Snd.muffle(false); $('pause').hidden = true; }
 function home() { shake = 0; if (deep) { deep = false; history.back(); } if (room && room.visible) tableScene(false); reset('story'); G.state = 'title'; $('hud').hidden = true; for (const e of ['bill', 'pause', 'toast', 'card', 'hint', 'pop', 'pw']) $(e).hidden = true; $('title').hidden = false; titleInfo(); Snd.mode = 'title'; Snd.muffle(true); nonnaSay.visible = false; camPose.snap = true; }
 let turn = 0;
@@ -198,7 +200,7 @@ $('dots').innerHTML = CAST.map(() => '<i></i>').join(''); $('prev').onclick = ()
 function titleInfo() { wear();  $('rec').textContent = save.best ? 'Record: ' + save.best.toLocaleString('it-IT') + (save.bestT ? ' · A tavola: ' + save.bestT.toLocaleString('it-IT') : '') : save.bestT ? 'Record a tavola: ' + save.bestT.toLocaleString('it-IT') : ''; }
 function togg() { for (const [id, k, on, off] of [['mus', 'music', 'Musica: sì', 'Musica: no'], ['sfx', 'fx', 'Effetti: sì', 'Effetti: no']]) { $(id).textContent = Snd[k] ? on : off; $(id).setAttribute('aria-pressed', Snd[k]); }  const on = Snd.music || Snd.fx; $('vol').setAttribute('aria-pressed', on); $('vol').setAttribute('aria-label', on ? 'Spegni l’audio' : 'Accendi l’audio'); $('vol').classList.toggle('no', !on); }
 $('vol').onclick = () => { const on = !(Snd.music || Snd.fx); Snd.music = Snd.fx = on; store.set('music', on); store.set('fx', on); Snd.vol(); togg(); };
-$('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
+$('play').onclick = () => start('story'); $('endless').onclick = () => start('endless'); $('again').onclick = () => start(G.mode); $('link').onclick = () => start($('link').dataset.to); $('restart').onclick = () => start(G.mode); $('home').onclick = $('home2').onclick = home; $('pb').onclick = pause; $('go').onclick = resume;
 $('mus').onclick = () => { Snd.music = !Snd.music; store.set('music', Snd.music); Snd.vol(); togg(); }; $('sfx').onclick = () => { Snd.fx = !Snd.fx; store.set('fx', Snd.fx); Snd.vol(); togg(); };
 // su iPhone l'audio può restare sospeso dopo una telefonata o un cambio app: lo risveglia il primo tocco
 // e nel menù la musica parte col primo tocco qualsiasi, già ovattata: prima il browser non lo permette
@@ -300,7 +302,7 @@ function shiftView(y) { shiftY = y; if (Math.abs(y) < .5) { shiftY = 0; if (cam.
 function camera(dt) {
   const pt = aspect < .8, nar = clamp(1 - aspect, 0, .6); let shy = 0, fov = lerp(52, 66, nar / .55), k = Math.min(1, dt * 3.2);
   if (G.state === 'title') { const a = Math.sin(G.time * .35) * .35; cp.set((pt ? .9 : 1.3) + a, 1.2, pt ? -5.6 : -4.6); cl.set(pt ? .5 : 1.7, pt ? 1.6 : 1.25, 1); fov = pt ? 58 : 46; k = 1; if (pt) { const B = freeBand(), f = innerHeight / 2 / Math.tan(fov * Math.PI / 360), d = Math.max(2.3 * f / Math.max(120, B.b - B.t), 2.45 * f / (innerWidth * .8)); cp.set(.53 + a * .3, 1.05, -d); cl.set(.53, 1.05, 1); shy = innerHeight / 2 - (B.b - 1.05 * f / d - ((B.b - B.t) - 2.3 * f / d) * .5); } else if (innerHeight < 560) { cl.x = -1.5; cl.y = 1.75; } }
-  else if (G.state === 'end' && G.endT > .5) { const a = Math.sin(G.time * .4) * .5; cp.set(P.x * .5 + a, G.end === 'win' ? 1.5 : 2.35, pt ? -7.4 : -5.6); cl.set(P.x * .5, pt ? .1 : .9, 0); k = Math.min(1, dt * 2.6); fov = 56; }
+  else if (G.state === 'end' && G.endT > .5) { const a = Math.sin(G.time * .4) * .5; cp.set(P.x * .5 + a, G.end === 'win' ? 1.5 : 2.35, pt ? -7.4 : -5.6); cl.set(P.x * .5, pt ? (G.end === 'win' ? .1 : lerp(.1, -.75, smooth((G.endT - 2) / 1.2))) : .9, 0); k = Math.min(1, dt * 2.6); fov = 56; }
   else { const c = G.caffe > 0 ? 1 : 0; const fx = pt ? .84 : .62; cp.set(P.x * fx, 3.75 + P.y * .22, 6.1 + c * .4); cl.set(P.x * (pt ? .8 : .78), 1.25 + P.y * .25, -6.5); fov += c * 9; k = Math.min(1, dt * (G.time < 1.6 ? 3.4 : 11)); }
   if (camPose.snap) { k = 1; camPose.snap = false; }
   camPose.p.lerp(cp, k); camPose.l.lerp(cl, k); if (Math.abs(cam.fov - fov) > .05) { cam.fov = lerp(cam.fov, fov, Math.min(1, dt * 5)); cam.updateProjectionMatrix(); }

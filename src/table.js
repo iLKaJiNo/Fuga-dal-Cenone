@@ -160,7 +160,7 @@ function tableDraw(dt) {
   if (nonnaSay.visible) { sayT -= dt; if (sayT <= 0) nonnaSay.visible = false; if (T.sayCug > 0) nonnaSay.position.set(aspect < .8 ? .72 : 1.2, 2.2, -.3); else nonnaSay.position.set(aspect < .8 ? -.45 : -.8, 2.5, 2.2); nonnaSay.scale.setScalar(T.sayCug > 0 ? .75 : 1); nonnaSay.quaternion.copy(cam.quaternion); } T.sayCug = Math.max(0, (T.sayCug || 0) - dt);
   $('eye').style.opacity = look ? .95 : T.st === 'warn' && !end ? .4 * warnK : 0; $('eye').classList.toggle('w', T.st === 'warn');
   // camera
-  const pt = aspect < .8, z = pt ? lerp(-9.5, -7.6, clamp((aspect - .45) / .25, 0, 1)) : -6.3; cam.position.set(Math.sin(t * .3) * .12 + (end ? Math.sin(t * .5) * .4 : 0), pt ? 3.0 : 2.7, z + (end ? 1 : 0)); if (shake > 0) { cam.position.x += rnd(-1, 1) * shake * .2; cam.position.y += rnd(-1, 1) * shake * .2; } const low = !pt && innerHeight < 560, fv = pt ? 44 : low ? 46 : 40; if (cam.fov !== fv) { cam.fov = fv; cam.updateProjectionMatrix(); } cam.lookAt(pt ? .12 : 0, pt ? (end ? lerp(1.32, .35, smooth((T.endT - 1.2) / 1.2)) : 1.32) : low ? 1.55 : 1.4, 0);
+  const pt = aspect < .8, z = pt ? lerp(-9.5, -7.6, clamp((aspect - .45) / .25, 0, 1)) : -6.3; cam.position.set(Math.sin(t * .3) * .12 + (end ? Math.sin(t * .5) * .4 : 0), pt ? 3.0 : 2.7, z + (end ? 1 : 0)); if (shake > 0) { cam.position.x += rnd(-1, 1) * shake * .2; cam.position.y += rnd(-1, 1) * shake * .2; } const low = !pt && innerHeight < 560, fv = pt ? 44 : low ? 46 : 40; if (cam.fov !== fv) { cam.fov = fv; cam.updateProjectionMatrix(); } cam.lookAt(pt ? .12 : 0, pt ? (end ? lerp(1.32, -.05, smooth((T.endT - 1.2) / 1.6)) : 1.32) : low ? 1.55 : 1.4, 0);
   particles(dt);
 }
 function cugSay(t) { if (T.sayCug > 0) return; nonnaSays(t, 1.2); T.sayCug = 1.2; }
